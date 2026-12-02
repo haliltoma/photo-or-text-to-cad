@@ -1,0 +1,30 @@
+{
+ "part": "19-snap-fit-latch",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "mcp_text_chars": 13582,
+ "images_viewed": 2,
+ "duration_s": 44,
+ "unseen_items": [],
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "visual_seconds": 10,
+ "notes": "Kontrol grubu. numeric_verify 1 kez halted: section.hook_ramp beklenen 27.5, olculen 31.25. Hata BENIM ozetimdeydi (rampa z=19.5te x=2.125, ben 2.75 hesaplamistim); model dogruydu. Kapi mesaji nokta/duzlem ve sapma yuzdesini verdi ve nedenin ozet olabilecegini soyledi; ozeti duzeltip rerun analysis yaptim, ikinci onay karti geldi (questions_asked=2), model yeniden gonderilmedi (model_submissions=1). Bu gercek bir yanlis alarm degil: kapi benim hesap hatami yakaladi. tol_rel 0.02 ile kok filletini (22.68 mm2 kesit) korumak calisti.",
+ "silent_error": false
+}

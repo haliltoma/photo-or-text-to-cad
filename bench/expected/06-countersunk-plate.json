@@ -1,0 +1,258 @@
+{
+ "part": "06-countersunk-plate",
+ "units": "mm",
+ "volume": {
+  "value": 13827.445,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 6.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [26.85, 14.0, 2.0],
+   "label": "bore 0 rim 0"
+  },
+  {
+   "p": [21.15, 14.0, 2.0],
+   "label": "bore 0 rim 1"
+  },
+  {
+   "p": [24.0, 16.85, 2.0],
+   "label": "bore 0 rim 2"
+  },
+  {
+   "p": [24.0, 11.15, 2.0],
+   "label": "bore 0 rim 3"
+  },
+  {
+   "p": [19.5, 14.0, 4.5],
+   "label": "cone flank 0"
+  },
+  {
+   "p": [24.0, 17.5, 3.0],
+   "label": "under cone 0"
+  },
+  {
+   "p": [18.5, 14.0, 5.4],
+   "label": "top face beside cone 0"
+  },
+  {
+   "p": [-21.15, 14.0, 2.0],
+   "label": "bore 1 rim 0"
+  },
+  {
+   "p": [-26.85, 14.0, 2.0],
+   "label": "bore 1 rim 1"
+  },
+  {
+   "p": [-24.0, 16.85, 2.0],
+   "label": "bore 1 rim 2"
+  },
+  {
+   "p": [-24.0, 11.15, 2.0],
+   "label": "bore 1 rim 3"
+  },
+  {
+   "p": [-19.5, 14.0, 4.5],
+   "label": "cone flank 1"
+  },
+  {
+   "p": [-24.0, 17.5, 3.0],
+   "label": "under cone 1"
+  },
+  {
+   "p": [-18.5, 14.0, 5.4],
+   "label": "top face beside cone 1"
+  },
+  {
+   "p": [26.85, -14.0, 2.0],
+   "label": "bore 2 rim 0"
+  },
+  {
+   "p": [21.15, -14.0, 2.0],
+   "label": "bore 2 rim 1"
+  },
+  {
+   "p": [24.0, -11.15, 2.0],
+   "label": "bore 2 rim 2"
+  },
+  {
+   "p": [24.0, -16.85, 2.0],
+   "label": "bore 2 rim 3"
+  },
+  {
+   "p": [19.5, -14.0, 4.5],
+   "label": "cone flank 2"
+  },
+  {
+   "p": [24.0, -10.5, 3.0],
+   "label": "under cone 2"
+  },
+  {
+   "p": [18.5, -14.0, 5.4],
+   "label": "top face beside cone 2"
+  },
+  {
+   "p": [-21.15, -14.0, 2.0],
+   "label": "bore 3 rim 0"
+  },
+  {
+   "p": [-26.85, -14.0, 2.0],
+   "label": "bore 3 rim 1"
+  },
+  {
+   "p": [-24.0, -11.15, 2.0],
+   "label": "bore 3 rim 2"
+  },
+  {
+   "p": [-24.0, -16.85, 2.0],
+   "label": "bore 3 rim 3"
+  },
+  {
+   "p": [-19.5, -14.0, 4.5],
+   "label": "cone flank 3"
+  },
+  {
+   "p": [-24.0, -10.5, 3.0],
+   "label": "under cone 3"
+  },
+  {
+   "p": [-18.5, -14.0, 5.4],
+   "label": "top face beside cone 3"
+  },
+  {
+   "p": [0.0, 0.0, 3.0],
+   "label": "plate centre"
+  },
+  {
+   "p": [0.0, 17.0, 3.0],
+   "label": "plate +y strip"
+  },
+  {
+   "p": [0.0, -17.0, 3.0],
+   "label": "plate -y strip"
+  },
+  {
+   "p": [27.0, 0.0, 3.0],
+   "label": "plate +x strip"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [24.0, 14.0, 2.0],
+   "label": "bore 0 axis"
+  },
+  {
+   "p": [25.65, 14.0, 2.0],
+   "label": "bore 0 inner 0"
+  },
+  {
+   "p": [22.35, 14.0, 2.0],
+   "label": "bore 0 inner 1"
+  },
+  {
+   "p": [24.0, 15.65, 2.0],
+   "label": "bore 0 inner 2"
+  },
+  {
+   "p": [24.0, 12.35, 2.0],
+   "label": "bore 0 inner 3"
+  },
+  {
+   "p": [21.0, 14.0, 5.9],
+   "label": "cone void 0"
+  },
+  {
+   "p": [-24.0, 14.0, 2.0],
+   "label": "bore 1 axis"
+  },
+  {
+   "p": [-22.35, 14.0, 2.0],
+   "label": "bore 1 inner 0"
+  },
+  {
+   "p": [-25.65, 14.0, 2.0],
+   "label": "bore 1 inner 1"
+  },
+  {
+   "p": [-24.0, 15.65, 2.0],
+   "label": "bore 1 inner 2"
+  },
+  {
+   "p": [-24.0, 12.35, 2.0],
+   "label": "bore 1 inner 3"
+  },
+  {
+   "p": [-21.0, 14.0, 5.9],
+   "label": "cone void 1"
+  },
+  {
+   "p": [24.0, -14.0, 2.0],
+   "label": "bore 2 axis"
+  },
+  {
+   "p": [25.65, -14.0, 2.0],
+   "label": "bore 2 inner 0"
+  },
+  {
+   "p": [22.35, -14.0, 2.0],
+   "label": "bore 2 inner 1"
+  },
+  {
+   "p": [24.0, -12.35, 2.0],
+   "label": "bore 2 inner 2"
+  },
+  {
+   "p": [24.0, -15.65, 2.0],
+   "label": "bore 2 inner 3"
+  },
+  {
+   "p": [21.0, -14.0, 5.9],
+   "label": "cone void 2"
+  },
+  {
+   "p": [-24.0, -14.0, 2.0],
+   "label": "bore 3 axis"
+  },
+  {
+   "p": [-22.35, -14.0, 2.0],
+   "label": "bore 3 inner 0"
+  },
+  {
+   "p": [-25.65, -14.0, 2.0],
+   "label": "bore 3 inner 1"
+  },
+  {
+   "p": [-24.0, -12.35, 2.0],
+   "label": "bore 3 inner 2"
+  },
+  {
+   "p": [-24.0, -15.65, 2.0],
+   "label": "bore 3 inner 3"
+  },
+  {
+   "p": [-21.0, -14.0, 5.9],
+   "label": "cone void 3"
+  },
+  {
+   "p": [0.0, 0.0, 8.0],
+   "label": "above plate"
+  },
+  {
+   "p": [0.0, 0.0, -2.0],
+   "label": "below plate"
+  }
+ ],
+ "meta": {
+  "level": "easy",
+  "brep_volume": 13827.445,
+  "stl_volume": 13827.587,
+  "stl_vs_brep_rel": 1e-05,
+  "analytic_volume": 13827.445,
+  "analytic_vs_brep_rel": 0.0
+ }
+}

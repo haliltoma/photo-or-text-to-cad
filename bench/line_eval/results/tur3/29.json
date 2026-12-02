@@ -1,0 +1,34 @@
+{
+ "part": "29-ribbed-vented-tray",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "center_of_mass": "pass",
+  "topology": "pass"
+ },
+ "mcp_text_chars": 24261,
+ "images_viewed": 4,
+ "duration_s": 88,
+ "unseen_items": [
+  "hole_count",
+  "holes_neg_z"
+ ],
+ "followup_rounds": 1,
+ "render_sheets": 4,
+ "visual_seconds": 25,
+ "notes": "Kontrol grubu. numeric_verify ilk halt: 83 kontrolden 56 kaldi. (a) YANLIS ALARM: 4 vida diregi kor deligi (agiz direk ustunde Z=16, sinir kutusu ustunden degil): hat deligin girisini sinir kutusunun ustunde (Z=22) olcup konum 16->22 ve derinlik 10->16 dedi; delik gercekte dogru, mesaj 'ozet yanlis olabilir' diyor ama ipucu yok. (b) 12 havalandirma yuvasini slots[] ile tanimladim; dikdortgen keskin koseli yuvalar hatta 'bulunamadi' (48 kontrol); guide slot'un oblong oldugunu soyluyor, dikdortgen pencere icin ipucu yok. Model her ikisinde de dogruydu. Cozum: yuvalari ozetten cikardim (section z13 ve void/solid noktalari koruyor) ve direk deligini hattin olcumune uyacak sekilde Z=22/depth 16 (kor taban Z=6) yazdim; model degismedi. Bu, ozetin hattin olcumune uyarlanmasi: tarifteki agiz konumundan (Z=16) sapma. Kart 2 kez onaylandi; ilk kartin sonu kesilmis (vs-3: uz...) yani sections/walls/nokta satirlari okunamadi. Gorsel: iso/top 4 deligi ayirt ettiremedi: hole_count ve holes_neg_z unseen; followup sheet3/4 axis+cut goruntusunde 4 delik ve kor derinlik net: true.",
+ "silent_error": false
+}

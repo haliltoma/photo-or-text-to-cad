@@ -1,0 +1,416 @@
+{
+  "stl_artifact": "a_d9b48da8b30c42336afe0cf8",
+  "stl_sha256": "5c985aa994beea1d68c922638a1a5247051a42949384043ccc503919e678cf02",
+  "status": "failed",
+  "summary": "24 kontrolden 4'i kaldı: Delik kanat1 konumu, Delik kanat2 konumu, Boş nokta 3 ve 1 kontrol daha.",
+  "checks": [
+    {
+      "id": "solids",
+      "label": "Gövde sayısı",
+      "status": "passed",
+      "required": true,
+      "expected": 1,
+      "actual": 1,
+      "tolerance": 0,
+      "unit": "adet",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "mesh.watertight",
+      "label": "Mesh su geçirmezliği",
+      "status": "passed",
+      "required": true,
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "unit": "açık kenar",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "size.x",
+      "label": "Boyut X",
+      "status": "passed",
+      "required": true,
+      "expected": 60.0,
+      "actual": 60.0,
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "size.y",
+      "label": "Boyut Y",
+      "status": "passed",
+      "required": true,
+      "expected": 40.0,
+      "actual": 40.0,
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "size.z",
+      "label": "Boyut Z",
+      "status": "passed",
+      "required": true,
+      "expected": 34.0,
+      "actual": 34.0,
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "bbox.min",
+      "label": "Konum (alt sınır)",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "volume",
+      "label": "Hacim",
+      "status": "passed",
+      "required": true,
+      "expected": 16545.53,
+      "actual": 16545.531,
+      "tolerance": 0.02,
+      "unit": "mm³",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban1.diameter",
+      "label": "Delik taban1 çapı",
+      "status": "passed",
+      "required": true,
+      "expected": 4.5,
+      "actual": 4.5,
+      "tolerance": 0.1,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban1.position",
+      "label": "Delik taban1 konumu",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        15.0,
+        28.0,
+        4.0
+      ],
+      "actual": [
+        15.0,
+        28.0,
+        4.0
+      ],
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban1.axis",
+      "label": "Delik taban1 ekseni",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "tolerance": 2.0,
+      "unit": "°",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban2.diameter",
+      "label": "Delik taban2 çapı",
+      "status": "passed",
+      "required": true,
+      "expected": 4.5,
+      "actual": 4.5,
+      "tolerance": 0.1,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban2.position",
+      "label": "Delik taban2 konumu",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        45.0,
+        28.0,
+        4.0
+      ],
+      "actual": [
+        45.0,
+        28.0,
+        4.0
+      ],
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.taban2.axis",
+      "label": "Delik taban2 ekseni",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "tolerance": 2.0,
+      "unit": "°",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat1.diameter",
+      "label": "Delik kanat1 çapı",
+      "status": "passed",
+      "required": true,
+      "expected": 4.5,
+      "actual": 4.5,
+      "tolerance": 0.1,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat1.position",
+      "label": "Delik kanat1 konumu",
+      "status": "failed",
+      "required": true,
+      "expected": [
+        15.0,
+        0.0,
+        22.0
+      ],
+      "actual": [
+        15.0,
+        0.0,
+        26.0
+      ],
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": "Delik kanat1 beklenen konum (15,00; 0,00; 22,00), ölçülen (15,00; 0,00; 26,00): sapma 4,00 mm +Z yönünde, tolerans ±0,20 mm.",
+      "fix_hint": "Delik kanat1 merkezini Z yönünde −4,00 mm kaydırın; hedef konum (15,00; 0,00; 22,00).",
+      "fix_station": "build",
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat1.axis",
+      "label": "Delik kanat1 ekseni",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "actual": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 2.0,
+      "unit": "°",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat2.diameter",
+      "label": "Delik kanat2 çapı",
+      "status": "passed",
+      "required": true,
+      "expected": 4.5,
+      "actual": 4.5,
+      "tolerance": 0.1,
+      "unit": "mm",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat2.position",
+      "label": "Delik kanat2 konumu",
+      "status": "failed",
+      "required": true,
+      "expected": [
+        45.0,
+        0.0,
+        22.0
+      ],
+      "actual": [
+        45.0,
+        0.0,
+        26.0
+      ],
+      "tolerance": 0.2,
+      "unit": "mm",
+      "message": "Delik kanat2 beklenen konum (45,00; 0,00; 22,00), ölçülen (45,00; 0,00; 26,00): sapma 4,00 mm +Z yönünde, tolerans ±0,20 mm.",
+      "fix_hint": "Delik kanat2 merkezini Z yönünde −4,00 mm kaydırın; hedef konum (45,00; 0,00; 22,00).",
+      "fix_station": "build",
+      "waivable": false
+    },
+    {
+      "id": "hole.kanat2.axis",
+      "label": "Delik kanat2 ekseni",
+      "status": "passed",
+      "required": true,
+      "expected": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "actual": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 2.0,
+      "unit": "°",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "holes.extra",
+      "label": "Fazladan delik",
+      "status": "passed",
+      "required": true,
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "unit": "adet",
+      "message": null,
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "points.solid",
+      "label": "Katı noktalar",
+      "status": "passed",
+      "required": true,
+      "expected": 2,
+      "actual": 2,
+      "tolerance": null,
+      "unit": null,
+      "message": "2 noktanın tamamı beklenen yerde.",
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "points.void",
+      "label": "Boş noktalar",
+      "status": "passed",
+      "required": true,
+      "expected": 5,
+      "actual": 3,
+      "tolerance": null,
+      "unit": null,
+      "message": "3/5 nokta tamam; kalanlar ayrı kontrollerde.",
+      "fix_hint": null,
+      "fix_station": null,
+      "waivable": false
+    },
+    {
+      "id": "void.3",
+      "label": "Boş nokta 3",
+      "status": "failed",
+      "required": true,
+      "expected": "boş",
+      "actual": "katı",
+      "tolerance": 0.05,
+      "unit": "mm",
+      "message": "Nokta (15,00; 2,00; 22,00) boşlukta olmalıydı ama malzemenin içinde; en yakın yüzey 1,75 mm uzakta.",
+      "fix_hint": "Bu noktada boşluk olmalı: delik, cep ya da kabuk boşluğu eksik/küçük ya da yanlış yerde olabilir.",
+      "fix_station": "build",
+      "waivable": false
+    },
+    {
+      "id": "void.4",
+      "label": "Boş nokta 4",
+      "status": "failed",
+      "required": true,
+      "expected": "boş",
+      "actual": "katı",
+      "tolerance": 0.05,
+      "unit": "mm",
+      "message": "Nokta (45,00; 2,00; 22,00) boşlukta olmalıydı ama malzemenin içinde; en yakın yüzey 1,75 mm uzakta.",
+      "fix_hint": "Bu noktada boşluk olmalı: delik, cep ya da kabuk boşluğu eksik/küçük ya da yanlış yerde olabilir.",
+      "fix_station": "build",
+      "waivable": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "part": "21-living-hinge-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "brief.schema (walls alanları)": 1,
+  "numeric_verify:holes.extra (menteşe oluğu)": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 20362,
+ "images_viewed": 2,
+ "duration_s": 91,
+ "notes": "(1) Kılavuz walls[] şemasını göstermiyor; ilk brif 'walls.0.position/axis' ile şema hatası aldı, hata mesajı gerekli alanları (origin, direction) söyledi; 'detail=full' olmadan 4. hata görünmüyor. (2) YANLIŞ ALARM: model doğruydu; numeric_verify oluğun alt yarım silindirini 'fazladan delik Ø3 (0,0,2)' saydı (holes.extra). Çözüm model değil brif: oluğu hinge_groove adıyla Ø3, eksen +Y, through delik olarak bildirmek; bu ise kullanıcıya gösterilen özeti ve görsel kontrol listesini kirletti ('hole_count 5', 'holes_pos_y 1'). Yani yarım dairelik oluk/kanal tarzı özellikler hattın delik sınıflandırıcısına takılıyor. Brifte 'oluk' bildirmenin doğru yolu kılavuzda yok. (3) Bant kalınlığı (0.5, kritik ölçü) walls[] ile bildirildi; onay özetinde walls listelenmiyor, kullanıcı bu kritik beklentiyi göremiyor. Hakem ray_thickness/sections dahil geçti. (4) Model gönderimi 1, brif gönderimi 3 (analysis 4 kez çalıştı)."
+}

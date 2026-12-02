@@ -1,0 +1,450 @@
+{
+ "part": "18-flange-housing",
+ "units": "mm",
+ "volume": {
+  "value": 36643.405,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-35.0, -35.0, 0.0],
+  "max": [35.0, 35.0, 28.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [32.35, 0.0, 3.0],
+   "label": "bolt hole 0 rim 0"
+  },
+  {
+   "p": [25.65, 0.0, 3.0],
+   "label": "bolt hole 0 rim 1"
+  },
+  {
+   "p": [29.0, 3.35, 3.0],
+   "label": "bolt hole 0 rim 2"
+  },
+  {
+   "p": [29.0, -3.35, 3.0],
+   "label": "bolt hole 0 rim 3"
+  },
+  {
+   "p": [27.7128, 16.0, 3.0],
+   "label": "flange between bolts 0"
+  },
+  {
+   "p": [17.85, 25.1147, 3.0],
+   "label": "bolt hole 1 rim 0"
+  },
+  {
+   "p": [11.15, 25.1147, 3.0],
+   "label": "bolt hole 1 rim 1"
+  },
+  {
+   "p": [14.5, 28.4647, 3.0],
+   "label": "bolt hole 1 rim 2"
+  },
+  {
+   "p": [14.5, 21.7647, 3.0],
+   "label": "bolt hole 1 rim 3"
+  },
+  {
+   "p": [0.0, 32.0, 3.0],
+   "label": "flange between bolts 1"
+  },
+  {
+   "p": [-11.15, 25.1147, 3.0],
+   "label": "bolt hole 2 rim 0"
+  },
+  {
+   "p": [-17.85, 25.1147, 3.0],
+   "label": "bolt hole 2 rim 1"
+  },
+  {
+   "p": [-14.5, 28.4647, 3.0],
+   "label": "bolt hole 2 rim 2"
+  },
+  {
+   "p": [-14.5, 21.7647, 3.0],
+   "label": "bolt hole 2 rim 3"
+  },
+  {
+   "p": [-27.7128, 16.0, 3.0],
+   "label": "flange between bolts 2"
+  },
+  {
+   "p": [-25.65, 0.0, 3.0],
+   "label": "bolt hole 3 rim 0"
+  },
+  {
+   "p": [-32.35, 0.0, 3.0],
+   "label": "bolt hole 3 rim 1"
+  },
+  {
+   "p": [-29.0, 3.35, 3.0],
+   "label": "bolt hole 3 rim 2"
+  },
+  {
+   "p": [-29.0, -3.35, 3.0],
+   "label": "bolt hole 3 rim 3"
+  },
+  {
+   "p": [-27.7128, -16.0, 3.0],
+   "label": "flange between bolts 3"
+  },
+  {
+   "p": [-11.15, -25.1147, 3.0],
+   "label": "bolt hole 4 rim 0"
+  },
+  {
+   "p": [-17.85, -25.1147, 3.0],
+   "label": "bolt hole 4 rim 1"
+  },
+  {
+   "p": [-14.5, -21.7647, 3.0],
+   "label": "bolt hole 4 rim 2"
+  },
+  {
+   "p": [-14.5, -28.4647, 3.0],
+   "label": "bolt hole 4 rim 3"
+  },
+  {
+   "p": [-0.0, -32.0, 3.0],
+   "label": "flange between bolts 4"
+  },
+  {
+   "p": [17.85, -25.1147, 3.0],
+   "label": "bolt hole 5 rim 0"
+  },
+  {
+   "p": [11.15, -25.1147, 3.0],
+   "label": "bolt hole 5 rim 1"
+  },
+  {
+   "p": [14.5, -21.7647, 3.0],
+   "label": "bolt hole 5 rim 2"
+  },
+  {
+   "p": [14.5, -28.4647, 3.0],
+   "label": "bolt hole 5 rim 3"
+  },
+  {
+   "p": [27.7128, -16.0, 3.0],
+   "label": "flange between bolts 5"
+  },
+  {
+   "p": [15.5, 2.25, 14.0],
+   "label": "set screw 0 rim 0"
+  },
+  {
+   "p": [15.5, -2.25, 14.0],
+   "label": "set screw 0 rim 1"
+  },
+  {
+   "p": [15.5, 0.0, 16.25],
+   "label": "set screw 0 rim 2"
+  },
+  {
+   "p": [15.5, 0.0, 11.75],
+   "label": "set screw 0 rim 3"
+  },
+  {
+   "p": [2.25, 15.5, 14.0],
+   "label": "set screw 1 rim 0"
+  },
+  {
+   "p": [-2.25, 15.5, 14.0],
+   "label": "set screw 1 rim 1"
+  },
+  {
+   "p": [0.0, 15.5, 16.25],
+   "label": "set screw 1 rim 2"
+  },
+  {
+   "p": [0.0, 15.5, 11.75],
+   "label": "set screw 1 rim 3"
+  },
+  {
+   "p": [2.25, -15.5, 14.0],
+   "label": "set screw 2 rim 0"
+  },
+  {
+   "p": [-2.25, -15.5, 14.0],
+   "label": "set screw 2 rim 1"
+  },
+  {
+   "p": [0.0, -15.5, 16.25],
+   "label": "set screw 2 rim 2"
+  },
+  {
+   "p": [0.0, -15.5, 11.75],
+   "label": "set screw 2 rim 3"
+  },
+  {
+   "p": [12.7, 12.7, 14.0],
+   "label": "hub wall 45deg"
+  },
+  {
+   "p": [-17.0, 0.0, 9.0],
+   "label": "hub wall -x"
+  },
+  {
+   "p": [17.0, 0.0, 24.0],
+   "label": "hub above counterbore ring"
+  },
+  {
+   "p": [0.0, -17.0, 24.0],
+   "label": "hub top ring -y"
+  },
+  {
+   "p": [13.0, 0.0, 19.2],
+   "label": "under counterbore floor"
+  },
+  {
+   "p": [0.0, 13.0, 19.2],
+   "label": "under counterbore floor +y"
+  },
+  {
+   "p": [17.5803, 10.15, 6.3],
+   "label": "fillet fill"
+  },
+  {
+   "p": [-15.0, 0.0, 3.0],
+   "label": "flange inner ring"
+  },
+  {
+   "p": [-13.0, -13.0, 3.0],
+   "label": "flange inner ring 2"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [29.0, 0.0, 3.0],
+   "label": "bolt hole 0 axis"
+  },
+  {
+   "p": [31.15, 0.0, 3.0],
+   "label": "bolt hole 0 inner 0"
+  },
+  {
+   "p": [26.85, 0.0, 3.0],
+   "label": "bolt hole 0 inner 1"
+  },
+  {
+   "p": [29.0, 2.15, 3.0],
+   "label": "bolt hole 0 inner 2"
+  },
+  {
+   "p": [29.0, -2.15, 3.0],
+   "label": "bolt hole 0 inner 3"
+  },
+  {
+   "p": [14.5, 25.1147, 3.0],
+   "label": "bolt hole 1 axis"
+  },
+  {
+   "p": [16.65, 25.1147, 3.0],
+   "label": "bolt hole 1 inner 0"
+  },
+  {
+   "p": [12.35, 25.1147, 3.0],
+   "label": "bolt hole 1 inner 1"
+  },
+  {
+   "p": [14.5, 27.2647, 3.0],
+   "label": "bolt hole 1 inner 2"
+  },
+  {
+   "p": [14.5, 22.9647, 3.0],
+   "label": "bolt hole 1 inner 3"
+  },
+  {
+   "p": [-14.5, 25.1147, 3.0],
+   "label": "bolt hole 2 axis"
+  },
+  {
+   "p": [-12.35, 25.1147, 3.0],
+   "label": "bolt hole 2 inner 0"
+  },
+  {
+   "p": [-16.65, 25.1147, 3.0],
+   "label": "bolt hole 2 inner 1"
+  },
+  {
+   "p": [-14.5, 27.2647, 3.0],
+   "label": "bolt hole 2 inner 2"
+  },
+  {
+   "p": [-14.5, 22.9647, 3.0],
+   "label": "bolt hole 2 inner 3"
+  },
+  {
+   "p": [-29.0, 0.0, 3.0],
+   "label": "bolt hole 3 axis"
+  },
+  {
+   "p": [-26.85, 0.0, 3.0],
+   "label": "bolt hole 3 inner 0"
+  },
+  {
+   "p": [-31.15, 0.0, 3.0],
+   "label": "bolt hole 3 inner 1"
+  },
+  {
+   "p": [-29.0, 2.15, 3.0],
+   "label": "bolt hole 3 inner 2"
+  },
+  {
+   "p": [-29.0, -2.15, 3.0],
+   "label": "bolt hole 3 inner 3"
+  },
+  {
+   "p": [-14.5, -25.1147, 3.0],
+   "label": "bolt hole 4 axis"
+  },
+  {
+   "p": [-12.35, -25.1147, 3.0],
+   "label": "bolt hole 4 inner 0"
+  },
+  {
+   "p": [-16.65, -25.1147, 3.0],
+   "label": "bolt hole 4 inner 1"
+  },
+  {
+   "p": [-14.5, -22.9647, 3.0],
+   "label": "bolt hole 4 inner 2"
+  },
+  {
+   "p": [-14.5, -27.2647, 3.0],
+   "label": "bolt hole 4 inner 3"
+  },
+  {
+   "p": [14.5, -25.1147, 3.0],
+   "label": "bolt hole 5 axis"
+  },
+  {
+   "p": [16.65, -25.1147, 3.0],
+   "label": "bolt hole 5 inner 0"
+  },
+  {
+   "p": [12.35, -25.1147, 3.0],
+   "label": "bolt hole 5 inner 1"
+  },
+  {
+   "p": [14.5, -22.9647, 3.0],
+   "label": "bolt hole 5 inner 2"
+  },
+  {
+   "p": [14.5, -27.2647, 3.0],
+   "label": "bolt hole 5 inner 3"
+  },
+  {
+   "p": [15.5, 0.0, 14.0],
+   "label": "set screw 0 axis"
+  },
+  {
+   "p": [15.5, 1.05, 14.0],
+   "label": "set screw 0 inner 0"
+  },
+  {
+   "p": [15.5, -1.05, 14.0],
+   "label": "set screw 0 inner 1"
+  },
+  {
+   "p": [15.5, 0.0, 15.05],
+   "label": "set screw 0 inner 2"
+  },
+  {
+   "p": [15.5, 0.0, 12.95],
+   "label": "set screw 0 inner 3"
+  },
+  {
+   "p": [0.0, 15.5, 14.0],
+   "label": "set screw 1 axis"
+  },
+  {
+   "p": [1.05, 15.5, 14.0],
+   "label": "set screw 1 inner 0"
+  },
+  {
+   "p": [-1.05, 15.5, 14.0],
+   "label": "set screw 1 inner 1"
+  },
+  {
+   "p": [0.0, 15.5, 15.05],
+   "label": "set screw 1 inner 2"
+  },
+  {
+   "p": [0.0, 15.5, 12.95],
+   "label": "set screw 1 inner 3"
+  },
+  {
+   "p": [0.0, -15.5, 14.0],
+   "label": "set screw 2 axis"
+  },
+  {
+   "p": [1.05, -15.5, 14.0],
+   "label": "set screw 2 inner 0"
+  },
+  {
+   "p": [-1.05, -15.5, 14.0],
+   "label": "set screw 2 inner 1"
+  },
+  {
+   "p": [0.0, -15.5, 15.05],
+   "label": "set screw 2 inner 2"
+  },
+  {
+   "p": [0.0, -15.5, 12.95],
+   "label": "set screw 2 inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 14.0],
+   "label": "bore"
+  },
+  {
+   "p": [0.0, 0.0, 3.0],
+   "label": "bore low"
+  },
+  {
+   "p": [0.0, 0.0, 30.0],
+   "label": "above"
+  },
+  {
+   "p": [13.0, 0.0, 24.0],
+   "label": "counterbore ring"
+  },
+  {
+   "p": [0.0, -13.0, 24.0],
+   "label": "counterbore ring -y"
+  },
+  {
+   "p": [13.0, 0.0, 20.8],
+   "label": "just above counterbore floor"
+  },
+  {
+   "p": [19.0526, 11.0, 8.0],
+   "label": "fillet void"
+  },
+  {
+   "p": [25.0, 0.0, 10.0],
+   "label": "outside hub"
+  },
+  {
+   "p": [-31.6099, 18.25, 3.0],
+   "label": "outside flange"
+  },
+  {
+   "p": [0.0, 0.0, -2.0],
+   "label": "below"
+  }
+ ],
+ "meta": {
+  "level": "hard",
+  "brep_volume": 36643.405,
+  "stl_volume": 36639.808,
+  "stl_vs_brep_rel": -9.8e-05,
+  "analytic_volume": 36643.812,
+  "analytic_vs_brep_rel": 1.1e-05
+ }
+}

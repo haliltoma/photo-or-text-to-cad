@@ -1,0 +1,21 @@
+{
+ "part": "28-dimpled-sleeve",
+ "line_completed": true,
+ "model_submissions": 3,
+ "failed_gates": {
+  "build": 1,
+  "numeric_verify": 2,
+  "visual_verify": "crash x5"
+ },
+ "questions_asked": 4,
+ "bench_pass": true,
+ "bench_checks": "all 10 pass",
+ "silent_error": false,
+ "mcp_text_chars": 37129,
+ "images_viewed": 2,
+ "duration_s": 5400,
+ "unseen_items": 5,
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "notes": "(1) build.ok: tangential/vertical-pole sphere booleans gave invalid B-rep; my model problem, hat message pointed to place correctly. (2) numeric_verify holes.extra: listed 6 radial holes + features_exhaustive true; the pipe bore (Ø28 through) was reported as an extra hole. Fair per guide, but misleading for a tube. (3) HAT BUG: after I answered ok:\"unseen\" (hole_count, 4 oblique), the visual_verify follow-up crashed deterministically: ValueError: axis bore is not a valid View (later axis h1, axis r1). The unseen state persisted: line retry, rerun visual_verify, rerun build, rerun analysis with renamed hole ids all crashed again immediately. Run unrecoverable; I had to open a NEW run in the same project and resubmit the same model (counted as 1 submission). So the guide documented unseen path (axis hN views) does not work in this build. (4) The visual checklist lines are truncated with an ellipsis (oblique holes: cannot tell which hole each item is) and lack the [sN:view] hints the guide describes; I could not map holes_oblique items to angles. (5) Render sheets are PNG files named overview.png/section.png (not sheet ids/view names); legible, axis triad and mm labels fine, section sheet cut at Y=0 (120 deg hole only visible small on inner far wall in iso). In the 2nd run the identical render_id rv_4d450b288d came back; I reused the images from run 1. (6) Build for 36 spheres takes ~2 min, wait returned after tool timeout. (7) rerun analysis re-asks approval each time (fine)."
+}

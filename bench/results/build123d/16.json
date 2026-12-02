@@ -1,0 +1,15 @@
+{
+  "part": "16-handle-sweep",
+  "kernel": "build123d",
+  "submissions": 2,
+  "passed": true,
+  "final_checks": {
+    "watertight": "pass",
+    "volume": "pass",
+    "bbox": "pass",
+    "solid_points": "pass",
+    "void_points": "pass"
+  },
+  "duration_s": 300.0,
+  "notes": "ilk gönderim ajan hatası: yol BuildLine(Plane.XZ) ile XY'de kaldı (düzlem Line(2-tuple)'a uygulanmadı) ve path.wire() fonksiyon çağrılmadan verildi; düzeltilmemiş STL gönderildi (bbox/watertight fail). Düzeltme: BuildLine() XY'de çiz, wire().rotate(Axis.X,90). Süre yaklaşık."
+}

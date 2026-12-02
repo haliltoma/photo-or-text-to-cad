@@ -1,0 +1,19 @@
+{
+ "part": "14-fluted-knob",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "visual_verify": "crash (unseen follow-up)"
+ },
+ "questions_asked": 1,
+ "bench_pass": null,
+ "bench_checks": null,
+ "silent_error": false,
+ "mcp_text_chars": 19214,
+ "images_viewed": 1,
+ "duration_s": 2400,
+ "unseen_items": 2,
+ "followup_rounds": 0,
+ "render_sheets": 1,
+ "notes": "hat tamamlanamadi. Numeric gate passed first time (expected bbox 29.85 because the 12 flutes trim the extremes of the diameter; card shows X 29,85). The only render sheet (iso, front, top, right) has no bottom view, yet the only hole (D-shaft blind hole) enters from Z=0: hole_count and holes_pos_z cannot be seen; I answered unseen as the guide says. HAT BUG (same as part 28): the follow-up crashes with ValueError: axis h1 is not a valid View; line retry, rerun visual_verify and a brand new run (same crash on the same unseen verdict) all fail, so the unseen path is not usable. The view planner did not pick a bottom view for a hole whose entry is on the bottom face (view selection did not fit the feature). Model was built once, same model source resubmitted in 2nd run. No independent referee run because the line never delivered."
+}

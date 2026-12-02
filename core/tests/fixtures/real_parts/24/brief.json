@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "title": "M3 havşalı ve M4/M5 delikli plaka",
+  "summary": "70x40x6 plaka; iki M3 havşalı delik, M4 geçiş deliği ve alttan altıgen somun cebi (s=7,2 x 3,5 derin), Y yönünde M5 uzun delik.",
+  "route": "parametric",
+  "placement": {
+    "description": "Plaka X -35..35, Y -20..20, Z 0..6; havşalar üstte, somun cebi altta (Z=0)"
+  },
+  "parameters": [
+    {
+      "name": "px",
+      "label": "Plaka X",
+      "dim": {
+        "value": 70.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "py",
+      "label": "Plaka Y",
+      "dim": {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "pt",
+      "label": "Plaka kalınlığı",
+      "dim": {
+        "value": 6.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "m3_clear",
+      "label": "M3 geçiş çapı",
+      "dim": {
+        "value": 3.4,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "standard",
+        "confirmed": false,
+        "critical": true,
+        "note": "ISO 10642"
+      }
+    },
+    {
+      "name": "m3_head",
+      "label": "M3 havşa üst çapı",
+      "dim": {
+        "value": 6.7,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "standard",
+        "confirmed": false,
+        "critical": true,
+        "note": "ISO 10642"
+      }
+    },
+    {
+      "name": "m4_clear",
+      "label": "M4 geçiş çapı",
+      "dim": {
+        "value": 4.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "standard",
+        "confirmed": false,
+        "critical": true,
+        "note": "ISO 273"
+      }
+    },
+    {
+      "name": "nut_af",
+      "label": "Somun cebi anahtar genişliği",
+      "dim": {
+        "value": 7.2,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "derived",
+        "confirmed": false,
+        "critical": true,
+        "note": "s + 0.2 = 7.0 + 0.2"
+      }
+    },
+    {
+      "name": "nut_depth",
+      "label": "Somun cebi derinliği",
+      "dim": {
+        "value": 3.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "derived",
+        "confirmed": false,
+        "critical": true,
+        "note": "m + 0.3 = 3.2 + 0.3"
+      }
+    },
+    {
+      "name": "m5_clear",
+      "label": "M5 geçiş çapı (uzun delik genişliği)",
+      "dim": {
+        "value": 5.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "standard",
+        "confirmed": false,
+        "critical": true,
+        "note": "ISO 273"
+      }
+    },
+    {
+      "name": "slot_half",
+      "label": "Uzun delik merkez yarı mesafe",
+      "dim": {
+        "value": 4.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 70.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 6.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    ],
+    "bbox_min": [
+      -35.0,
+      -20.0,
+      0.0
+    ],
+    "volume_mm3": 16049.12,
+    "volume_tol_rel": 0.02,
+    "solids": 1,
+    "holes": [
+      {
+        "id": "c1",
+        "diameter": {
+          "value": 3.4,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 10642 geçiş deliği"
+        },
+        "position": [
+          -25.0,
+          10.0,
+          6.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": {
+          "kind": "countersink",
+          "diameter": {
+            "value": 6.7,
+            "tol": 0.2,
+            "unit": "mm",
+            "source": "standard",
+            "confirmed": false,
+            "critical": true,
+            "note": "ISO 10642 havşa üst çapı"
+          },
+          "depth": {
+            "value": 1.65,
+            "tol": 0.2,
+            "unit": "mm",
+            "source": "derived",
+            "confirmed": false,
+            "critical": true,
+            "note": "(6.7-3.4)/2, 90 derece"
+          },
+          "angle_deg": 90.0
+        }
+      },
+      {
+        "id": "c2",
+        "diameter": {
+          "value": 3.4,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 10642 geçiş deliği"
+        },
+        "position": [
+          -25.0,
+          -10.0,
+          6.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": {
+          "kind": "countersink",
+          "diameter": {
+            "value": 6.7,
+            "tol": 0.2,
+            "unit": "mm",
+            "source": "standard",
+            "confirmed": false,
+            "critical": true,
+            "note": "ISO 10642 havşa üst çapı"
+          },
+          "depth": {
+            "value": 1.65,
+            "tol": 0.2,
+            "unit": "mm",
+            "source": "derived",
+            "confirmed": false,
+            "critical": true,
+            "note": "(6.7-3.4)/2, 90 derece"
+          },
+          "angle_deg": 90.0
+        }
+      },
+      {
+        "id": "n1",
+        "diameter": {
+          "value": 4.5,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 M4 orta seri"
+        },
+        "position": [
+          0.0,
+          0.0,
+          6.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      }
+    ],
+    "slots": [
+      {
+        "id": "s1",
+        "width": {
+          "value": 5.5,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 M5"
+        },
+        "length": null,
+        "centers": [
+          [
+            25.0,
+            -4.0,
+            6.0
+          ],
+          [
+            25.0,
+            4.0,
+            6.0
+          ]
+        ],
+        "position": null,
+        "direction": null,
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "mouth": null,
+        "position_from": []
+      }
+    ],
+    "features_exhaustive": true,
+    "solid_points": [
+      [
+        0.0,
+        12.0,
+        3.0
+      ],
+      [
+        10.0,
+        0.0,
+        3.0
+      ],
+      [
+        -25.0,
+        0.0,
+        3.0
+      ]
+    ],
+    "void_points": [
+      [
+        -25.0,
+        10.0,
+        3.0
+      ],
+      [
+        0.0,
+        0.0,
+        5.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.5
+      ],
+      [
+        3.2,
+        0.0,
+        1.5
+      ],
+      [
+        25.0,
+        0.0,
+        3.0
+      ],
+      [
+        25.0,
+        4.0,
+        3.0
+      ]
+    ],
+    "sections": [
+      {
+        "id": "z2",
+        "point": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 2669.19,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "z5",
+        "point": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 2681.64,
+        "tol_rel": 0.03
+      }
+    ],
+    "walls": [
+      {
+        "id": "w_hexflat",
+        "origin": [
+          0.0,
+          3.6,
+          1.5
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "thickness": {
+          "value": 16.4,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "derived",
+          "confirmed": false,
+          "critical": true,
+          "note": "20 - 3.6 (altıgen düz yüzü Y=3.6)"
+        }
+      }
+    ],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Standart bağlantı elemanları için delikli plaka",
+    "load": null,
+    "fit": "none",
+    "mates_with": null,
+    "material_hint": null,
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [],
+  "open_questions": []
+}

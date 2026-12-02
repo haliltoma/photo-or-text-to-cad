@@ -1,0 +1,144 @@
+/* cadai-maker — tasarım belirteçleri (design tokens)
+ *
+ * Tek kaynak. Bileşenler ham renk/boyut yazmaz, yalnızca bu değişkenleri kullanır.
+ * Açık/koyu tema `light-dark()` ile tek yerde tanımlı: ilk değer açık, ikinci değer koyu.
+ * Tema seçimi: <html data-theme="light|dark"> ; öznitelik yoksa işletim sistemi tercihi.
+ * Kontrast oranları SPEC.md'de; tools/contrast.py bu dosyayı okuyup yeniden hesaplar.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Yüzeyler: soğuk, hafif yeşilimsi tezgâh grisi ---------- */
+  --surface-canvas:   light-dark(#dce1de, #0f1412); /* pencere zemini, paneller arası */
+  --surface-panel:    light-dark(#eef1ef, #171e1b); /* ana paneller */
+  --surface-raised:   light-dark(#fafbfa, #1f2825); /* kart, girdi alanı, açılır katman */
+  --surface-sunken:   light-dark(#e2e6e4, #0c100f); /* girdi içi, tablo başlığı */
+  --surface-viewport: light-dark(#cdd4d1, #0a0e0d); /* 3D alanı */
+  --surface-overlay:  light-dark(rgb(250 251 250 / .92), rgb(23 30 27 / .92)); /* 3D üstü araçlar */
+
+  /* ---------- Çizgiler ---------- */
+  --line-subtle:  light-dark(#d0d6d3, #28332f); /* ayırıcı */
+  --line-default: light-dark(#b4beb9, #3a4742); /* kart ve panel kenarı */
+  --line-strong:  light-dark(#7c8a84, #6b7a74); /* girdi/düğme kenarı (>= 3:1) */
+
+  /* ---------- Metin ---------- */
+  --text-primary:   light-dark(#16201c, #e8eeeb);
+  --text-secondary: light-dark(#3c4944, #bac5bf);
+  --text-tertiary:  light-dark(#56635d, #93a09a); /* yardımcı metin; yine de >= 4.5:1 */
+  --text-disabled:  light-dark(#8a9791, #5d6a64); /* yalnızca devre dışı öğe (kontrast muaf) */
+
+  /* ---------- Vurgu: ölçü mürekkebi (camgöbeği). Etkileşim, odak, "çalışıyor" ---------- */
+  --accent:         light-dark(#00687a, #4fc3d6);
+  --accent-hover:   light-dark(#00566a, #7ad3e2);
+  --accent-active:  light-dark(#004555, #a3e1ec);
+  --accent-subtle:  light-dark(#d4ecf0, #12343b);
+  --text-on-accent: light-dark(#ffffff, #04181c);
+  --focus-ring:     light-dark(#00687a, #7ad3e2);
+
+  /* ---------- Durum renkleri (anlamsal) ----------
+   * Her durum: -fg (metin/ikon), -bg (zemin), -edge (kenar).
+   * Renk tek başına anlam taşımaz: her durumun kendine ait ikon silueti ve metni vardır.
+   *   passed=dolu daire+onay  failed=dolu kare+çarpı  waiting=dolu eşkenar dörtgen+?
+   *   running=yay (dönen)     unchecked=kesikli daire+çizgi  skipped=üstü çizili daire  pending=boş halka */
+  --status-passed:        light-dark(#17703a, #5fd48c);
+  --status-passed-bg:     light-dark(#dcefe2, #14301f);
+  --status-passed-edge:   light-dark(#8cc4a0, #2f7a4b);
+
+  --status-failed:        light-dark(#b3261e, #ff8a80);
+  --status-failed-bg:     light-dark(#f9ddda, #3a1715);
+  --status-failed-edge:   light-dark(#e29a94, #8f3a35);
+
+  --status-waiting:       light-dark(#8a5300, #f4b94a);
+  --status-waiting-bg:    light-dark(#fbe7bf, #3a2a0c);
+  --status-waiting-edge:  light-dark(#e0b25f, #8a6420);
+
+  --status-running:       var(--accent);
+  --status-running-bg:    var(--accent-subtle);
+  --status-running-edge:  light-dark(#73b4c0, #2c7d8c);
+
+  /* "Kontrol edilmedi": geçti DEĞİL. Mor + kesikli kenar + tarama deseni + metin. */
+  --status-unchecked:       light-dark(#61459a, #bca4f2);
+  --status-unchecked-bg:    light-dark(#e9e2f5, #2a2040);
+  --status-unchecked-edge:  light-dark(#b7a5dc, #6a56a0);
+
+  --status-skipped:       light-dark(#56635d, #93a09a);
+  --status-skipped-bg:    transparent;
+  --status-skipped-edge:  var(--line-default);
+
+  --status-pending:       light-dark(#56635d, #93a09a);
+  --status-pending-bg:    transparent;
+  --status-pending-edge:  var(--line-default);
+
+  /* ---------- 3D alanı ---------- */
+  --model-face:      light-dark(#aeb9b4, #566259);
+  --model-face-side: light-dark(#8e9b95, #414c47);
+  --model-edge:      light-dark(#33403b, #c3cec8);
+  --grid-line:       light-dark(#bcc5c1, #18211e);
+  --dim-line:        light-dark(#00687a, #4fc3d6); /* ölçü etiketi çizgisi */
+  --overhang-ok:     light-dark(#4f9a6c, #3f8f60);
+  --overhang-warn:   light-dark(#d9a23a, #d9a23a);
+  --overhang-bad:    light-dark(#c8453d, #e0564d);
+
+  /* ---------- Tipografi ----------
+   * IBM Plex Sans / Mono (OFL, Türkçe ğ ş ı İ ö ç destekli) kuruluysa kullanılır;
+   * uygulama paketinde woff2 olarak gömülmesi önerilir (SPEC.md). Yoksa sistem yığını. */
+  --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+               "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas,
+               "DejaVu Sans Mono", monospace;
+
+  --text-xs:   .75rem;    /* 12  yardımcı satır, etiket */
+  --text-sm:   .8125rem;  /* 13  varsayılan arayüz metni */
+  --text-md:   .875rem;   /* 14  vurgulu gövde, düğme */
+  --text-lg:   1rem;      /* 16  panel başlığı */
+  --text-xl:   1.25rem;   /* 20  durak kartı başlığı */
+  --text-num:  1.5rem;    /* 24  beklenen/ölçülen büyük sayı */
+  --leading-tight: 1.25;
+  --leading-base:  1.45;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-strong:  600;
+
+  /* ---------- Boşluk (4 px taban) ---------- */
+  --space-1: .25rem;  --space-2: .5rem;   --space-3: .75rem;  --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+
+  /* ---------- Yarıçap: hiyerarşiye göre, hepsi aynı değil ---------- */
+  --radius-1: 2px;   /* rozet, etiket, tablo hücresi */
+  --radius-2: 4px;   /* düğme, girdi, satır */
+  --radius-3: 8px;   /* kart, durak kartı, açılır katman */
+  --radius-pill: 999px;
+
+  /* ---------- Gölge: yalnızca üstte yüzen şeyler; paneller çizgiyle ayrılır ---------- */
+  --shadow-float: 0 1px 0 rgb(0 0 0 / .04), 0 6px 18px -4px light-dark(rgb(22 32 28 / .28), rgb(0 0 0 / .6));
+  --shadow-dock:  0 -1px 0 var(--line-default), 0 -10px 24px -14px light-dark(rgb(22 32 28 / .35), rgb(0 0 0 / .7));
+
+  /* ---------- Hareket ---------- */
+  --dur-instant: 80ms;   /* basma, hover */
+  --dur-fast:    140ms;  /* düğme, sekme */
+  --dur-base:    220ms;  /* açılır bölüm, durum değişimi */
+  --dur-slow:    360ms;  /* durak kartı belirmesi (tek vurgulu an) */
+  --ease-out:    cubic-bezier(.2, .7, .2, 1);
+  --ease-in:     cubic-bezier(.5, 0, .8, .3);
+  --ease-std:    cubic-bezier(.4, 0, .2, 1);
+
+  /* ---------- Yerleşim ---------- */
+  --topbar-h: 44px;
+  --statusbar-h: 26px;
+  --line-panel-w: 17rem;   /* hat paneli */
+  --side-panel-w: 22rem;   /* sağ panel */
+  --hit-min: 32px;         /* masaüstü işaretçi hedefi alt sınırı (dokunmatik: 44) */
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (min-width: 1280px) { :root { --line-panel-w: 18rem; --side-panel-w: 24rem; } }
+@media (min-width: 1680px) { :root { --line-panel-w: 20rem; --side-panel-w: 28rem; } }
+
+@media (pointer: coarse) { :root { --hit-min: 44px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}

@@ -1,0 +1,357 @@
+{
+ "part": "13-vented-enclosure",
+ "units": "mm",
+ "volume": {
+  "value": 20485.305,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-35.0, -25.0, -0.0],
+  "max": [35.0, 25.0, 30.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [26.0, 14.0, 9.0],
+   "label": "boss hole 0 rim 0"
+  },
+  {
+   "p": [22.0, 14.0, 9.0],
+   "label": "boss hole 0 rim 1"
+  },
+  {
+   "p": [24.0, 16.0, 9.0],
+   "label": "boss hole 0 rim 2"
+  },
+  {
+   "p": [24.0, 12.0, 9.0],
+   "label": "boss hole 0 rim 3"
+  },
+  {
+   "p": [24.0, 14.0, 3.0],
+   "label": "boss under hole 0"
+  },
+  {
+   "p": [-22.0, 14.0, 9.0],
+   "label": "boss hole 1 rim 0"
+  },
+  {
+   "p": [-26.0, 14.0, 9.0],
+   "label": "boss hole 1 rim 1"
+  },
+  {
+   "p": [-24.0, 16.0, 9.0],
+   "label": "boss hole 1 rim 2"
+  },
+  {
+   "p": [-24.0, 12.0, 9.0],
+   "label": "boss hole 1 rim 3"
+  },
+  {
+   "p": [-24.0, 14.0, 3.0],
+   "label": "boss under hole 1"
+  },
+  {
+   "p": [26.0, -14.0, 9.0],
+   "label": "boss hole 2 rim 0"
+  },
+  {
+   "p": [22.0, -14.0, 9.0],
+   "label": "boss hole 2 rim 1"
+  },
+  {
+   "p": [24.0, -12.0, 9.0],
+   "label": "boss hole 2 rim 2"
+  },
+  {
+   "p": [24.0, -16.0, 9.0],
+   "label": "boss hole 2 rim 3"
+  },
+  {
+   "p": [24.0, -14.0, 3.0],
+   "label": "boss under hole 2"
+  },
+  {
+   "p": [-22.0, -14.0, 9.0],
+   "label": "boss hole 3 rim 0"
+  },
+  {
+   "p": [-26.0, -14.0, 9.0],
+   "label": "boss hole 3 rim 1"
+  },
+  {
+   "p": [-24.0, -12.0, 9.0],
+   "label": "boss hole 3 rim 2"
+  },
+  {
+   "p": [-24.0, -16.0, 9.0],
+   "label": "boss hole 3 rim 3"
+  },
+  {
+   "p": [-24.0, -14.0, 3.0],
+   "label": "boss under hole 3"
+  },
+  {
+   "p": [-16.0, 24.0, 15.0],
+   "label": "between slots"
+  },
+  {
+   "p": [0.0, 24.0, 15.0],
+   "label": "between slots mid"
+  },
+  {
+   "p": [4.0, 24.0, 22.0],
+   "label": "above slot"
+  },
+  {
+   "p": [4.0, 24.0, 8.0],
+   "label": "below slot"
+  },
+  {
+   "p": [24.0, 24.0, 15.0],
+   "label": "beyond last slot"
+  },
+  {
+   "p": [0.0, 0.0, 1.0],
+   "label": "floor"
+  },
+  {
+   "p": [34.0, 0.0, 15.0],
+   "label": "wall +x"
+  },
+  {
+   "p": [-34.0, 0.0, 15.0],
+   "label": "wall -x"
+  },
+  {
+   "p": [0.0, -24.0, 15.0],
+   "label": "wall -y (no vents)"
+  },
+  {
+   "p": [33.41, 0.0, 1.59],
+   "label": "bottom fillet wall"
+  },
+  {
+   "p": [32.83, 22.83, 15.0],
+   "label": "vertical corner wall"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [24.0, 14.0, 9.0],
+   "label": "boss hole 0 axis"
+  },
+  {
+   "p": [24.8, 14.0, 9.0],
+   "label": "boss hole 0 inner 0"
+  },
+  {
+   "p": [23.2, 14.0, 9.0],
+   "label": "boss hole 0 inner 1"
+  },
+  {
+   "p": [24.0, 14.8, 9.0],
+   "label": "boss hole 0 inner 2"
+  },
+  {
+   "p": [24.0, 13.2, 9.0],
+   "label": "boss hole 0 inner 3"
+  },
+  {
+   "p": [24.0, 14.0, 5.0],
+   "label": "boss hole bottom 0"
+  },
+  {
+   "p": [24.0, 14.0, 13.0],
+   "label": "boss hole top 0"
+  },
+  {
+   "p": [-24.0, 14.0, 9.0],
+   "label": "boss hole 1 axis"
+  },
+  {
+   "p": [-23.2, 14.0, 9.0],
+   "label": "boss hole 1 inner 0"
+  },
+  {
+   "p": [-24.8, 14.0, 9.0],
+   "label": "boss hole 1 inner 1"
+  },
+  {
+   "p": [-24.0, 14.8, 9.0],
+   "label": "boss hole 1 inner 2"
+  },
+  {
+   "p": [-24.0, 13.2, 9.0],
+   "label": "boss hole 1 inner 3"
+  },
+  {
+   "p": [-24.0, 14.0, 5.0],
+   "label": "boss hole bottom 1"
+  },
+  {
+   "p": [-24.0, 14.0, 13.0],
+   "label": "boss hole top 1"
+  },
+  {
+   "p": [24.0, -14.0, 9.0],
+   "label": "boss hole 2 axis"
+  },
+  {
+   "p": [24.8, -14.0, 9.0],
+   "label": "boss hole 2 inner 0"
+  },
+  {
+   "p": [23.2, -14.0, 9.0],
+   "label": "boss hole 2 inner 1"
+  },
+  {
+   "p": [24.0, -13.2, 9.0],
+   "label": "boss hole 2 inner 2"
+  },
+  {
+   "p": [24.0, -14.8, 9.0],
+   "label": "boss hole 2 inner 3"
+  },
+  {
+   "p": [24.0, -14.0, 5.0],
+   "label": "boss hole bottom 2"
+  },
+  {
+   "p": [24.0, -14.0, 13.0],
+   "label": "boss hole top 2"
+  },
+  {
+   "p": [-24.0, -14.0, 9.0],
+   "label": "boss hole 3 axis"
+  },
+  {
+   "p": [-23.2, -14.0, 9.0],
+   "label": "boss hole 3 inner 0"
+  },
+  {
+   "p": [-24.8, -14.0, 9.0],
+   "label": "boss hole 3 inner 1"
+  },
+  {
+   "p": [-24.0, -13.2, 9.0],
+   "label": "boss hole 3 inner 2"
+  },
+  {
+   "p": [-24.0, -14.8, 9.0],
+   "label": "boss hole 3 inner 3"
+  },
+  {
+   "p": [-24.0, -14.0, 5.0],
+   "label": "boss hole bottom 3"
+  },
+  {
+   "p": [-24.0, -14.0, 13.0],
+   "label": "boss hole top 3"
+  },
+  {
+   "p": [-20.0, 24.0, 15.0],
+   "label": "slot -20"
+  },
+  {
+   "p": [-20.0, 24.0, 10.0],
+   "label": "slot -20 low"
+  },
+  {
+   "p": [-20.0, 24.0, 20.0],
+   "label": "slot -20 high"
+  },
+  {
+   "p": [-12.0, 24.0, 15.0],
+   "label": "slot -12"
+  },
+  {
+   "p": [-12.0, 24.0, 10.0],
+   "label": "slot -12 low"
+  },
+  {
+   "p": [-12.0, 24.0, 20.0],
+   "label": "slot -12 high"
+  },
+  {
+   "p": [-4.0, 24.0, 15.0],
+   "label": "slot -4"
+  },
+  {
+   "p": [-4.0, 24.0, 10.0],
+   "label": "slot -4 low"
+  },
+  {
+   "p": [-4.0, 24.0, 20.0],
+   "label": "slot -4 high"
+  },
+  {
+   "p": [4.0, 24.0, 15.0],
+   "label": "slot 4"
+  },
+  {
+   "p": [4.0, 24.0, 10.0],
+   "label": "slot 4 low"
+  },
+  {
+   "p": [4.0, 24.0, 20.0],
+   "label": "slot 4 high"
+  },
+  {
+   "p": [12.0, 24.0, 15.0],
+   "label": "slot 12"
+  },
+  {
+   "p": [12.0, 24.0, 10.0],
+   "label": "slot 12 low"
+  },
+  {
+   "p": [12.0, 24.0, 20.0],
+   "label": "slot 12 high"
+  },
+  {
+   "p": [20.0, 24.0, 15.0],
+   "label": "slot 20"
+  },
+  {
+   "p": [20.0, 24.0, 10.0],
+   "label": "slot 20 low"
+  },
+  {
+   "p": [20.0, 24.0, 20.0],
+   "label": "slot 20 high"
+  },
+  {
+   "p": [0.0, 0.0, 10.0],
+   "label": "cavity"
+  },
+  {
+   "p": [0.0, 0.0, 31.5],
+   "label": "above"
+  },
+  {
+   "p": [34.8, 0.0, 0.4],
+   "label": "outside bottom fillet"
+  },
+  {
+   "p": [34.5, 24.5, 15.0],
+   "label": "outside vertical corner"
+  },
+  {
+   "p": [31.0, 21.0, 15.0],
+   "label": "cavity corner"
+  },
+  {
+   "p": [0.0, 0.0, 20.0],
+   "label": "cavity high"
+  }
+ ],
+ "meta": {
+  "level": "hard",
+  "brep_volume": 20485.305,
+  "stl_volume": 20484.817,
+  "stl_vs_brep_rel": -2.4e-05,
+  "analytic_volume": null
+ }
+}

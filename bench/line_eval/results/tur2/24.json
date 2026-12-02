@@ -1,0 +1,17 @@
+{
+ "part": "24-m3-countersunk-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": "all 10 pass",
+ "silent_error": false,
+ "mcp_text_chars": 9492,
+ "images_viewed": 2,
+ "duration_s": 600,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "notes": "Clean pass. Standard-derived values (1.65 csk depth, AF 7.2, depth 3.5) given as derived/standard dims. The Ø4.5 hole declared through:true with a hex pocket from the bottom passed (unlike part 11 where a through bore meeting a round socket failed the through check): inconsistent step handling. Hex orientation (corners on X) cannot be discriminated by void/solid points because of the 0.5 mm rule, so I guarded it with a wall check (Y=3.6 flat, 16.4 thickness); the visual checklist does not show the hex shape (section view shows the pocket only as a step). Nut pocket has no entry in holes/slots (not round), so it is protected only by sections, wall and points."
+}

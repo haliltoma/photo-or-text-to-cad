@@ -1,0 +1,25 @@
+{
+ "part": "29-ribbed-vented-tray",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "center_of_mass": "pass",
+  "topology": "pass"
+ },
+ "images_viewed": 2,
+ "duration_s": 200,
+ "notes": "Sorunsuz, ilk gonderimde gecti. Brife shapely ile (bagimsiz dilim integrali) hacim 13697.6, kesit alani, 12 yuva void noktasi, kor delikler ve min_wall koydum. Onay ozeti yuva sayisi/konumunu parametre listesine donusturmuyor (yalniz metin ozetinde). Kapi yuvalari dikdortgen delik olarak ayri saymiyor; yuva sayisi/yeri yalniz void_point ve hacimle korunuyor.",
+ "mcp_text_chars": 13942,
+ "silent_error": false
+}

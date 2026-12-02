@@ -1,0 +1,138 @@
+{
+ "part": "11-pipe-adapter",
+ "units": "mm",
+ "volume": {
+  "value": 9531.069,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-14.0, -14.0, 0.0],
+  "max": [14.0, 14.0, 34.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [6.6, 0.0, 20.0],
+   "label": "bore rim 0"
+  },
+  {
+   "p": [-6.6, 0.0, 20.0],
+   "label": "bore rim 1"
+  },
+  {
+   "p": [0.0, 6.6, 20.0],
+   "label": "bore rim 2"
+  },
+  {
+   "p": [0.0, -6.6, 20.0],
+   "label": "bore rim 3"
+  },
+  {
+   "p": [11.5, 0.0, 4.0],
+   "label": "lower wall"
+  },
+  {
+   "p": [0.0, -11.5, 4.0],
+   "label": "lower wall -y"
+  },
+  {
+   "p": [10.0, 0.0, 10.0],
+   "label": "wall above counterbore"
+  },
+  {
+   "p": [9.0, 0.0, 17.0],
+   "label": "cone wall"
+  },
+  {
+   "p": [7.5, 0.0, 32.0],
+   "label": "top wall"
+  },
+  {
+   "p": [0.0, 7.5, 25.0],
+   "label": "top wall below groove"
+  },
+  {
+   "p": [6.75, 0.0, 29.0],
+   "label": "groove floor material"
+  },
+  {
+   "p": [7.0, 0.0, 8.8],
+   "label": "above counterbore ceiling"
+  },
+  {
+   "p": [0.0, -8.0, 26.0],
+   "label": "below groove"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, 0.0, 20.0],
+   "label": "bore axis"
+  },
+  {
+   "p": [5.4, 0.0, 20.0],
+   "label": "bore inner 0"
+  },
+  {
+   "p": [-5.4, 0.0, 20.0],
+   "label": "bore inner 1"
+  },
+  {
+   "p": [0.0, 5.4, 20.0],
+   "label": "bore inner 2"
+  },
+  {
+   "p": [0.0, -5.4, 20.0],
+   "label": "bore inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 30.0],
+   "label": "bore top"
+  },
+  {
+   "p": [0.0, 0.0, 4.0],
+   "label": "counterbore centre"
+  },
+  {
+   "p": [7.0, 0.0, 4.0],
+   "label": "counterbore annulus"
+  },
+  {
+   "p": [7.0, 0.0, 7.2],
+   "label": "just under counterbore ceiling"
+  },
+  {
+   "p": [13.0, 0.0, 17.0],
+   "label": "outside cone"
+  },
+  {
+   "p": [12.0, 0.0, 30.0],
+   "label": "outside top"
+  },
+  {
+   "p": [8.25, 0.0, 29.0],
+   "label": "groove"
+  },
+  {
+   "p": [0.0, -8.25, 29.0],
+   "label": "groove -y"
+  },
+  {
+   "p": [0.0, 0.0, 36.0],
+   "label": "above"
+  },
+  {
+   "p": [17.0, 0.0, 5.0],
+   "label": "outside base"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 9531.069,
+  "stl_volume": 9529.025,
+  "stl_vs_brep_rel": -0.000214,
+  "analytic_volume": 9531.069,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

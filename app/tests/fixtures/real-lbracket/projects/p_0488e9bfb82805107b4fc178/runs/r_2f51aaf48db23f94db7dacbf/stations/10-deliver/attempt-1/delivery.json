@@ -1,0 +1,119 @@
+{
+  "title": "L braket 60x40x34, M4",
+  "directory": "deliverables",
+  "files": [
+    {
+      "name": "l_braket_60x40x34_m4.py",
+      "label": "CAD kaynağı",
+      "kind": "cad_source",
+      "artifact": "a_bd93a890e215cffa048b8c09",
+      "path": "deliverables/l_braket_60x40x34_m4.py",
+      "sha256": "595ec064141270ef89ad8d71517adf4b54c3a4e9c18169d14a42ec2036612cc8",
+      "size_bytes": 693
+    },
+    {
+      "name": "l_braket_60x40x34_m4.step",
+      "label": "STEP",
+      "kind": "step",
+      "artifact": "a_e34431eef9bac9da580d8a7b",
+      "path": "deliverables/l_braket_60x40x34_m4.step",
+      "sha256": "946cbfb7c2b4df18df61438fae9071fd9132ba3125fee8edb28878c423659eae",
+      "size_bytes": 36772
+    },
+    {
+      "name": "l_braket_60x40x34_m4.stl",
+      "label": "STL",
+      "kind": "stl",
+      "artifact": "a_c63c85e4dd9f69791ce28d2e",
+      "path": "deliverables/l_braket_60x40x34_m4.stl",
+      "sha256": "2034f746ec73279c3546421aa9ef3546283ab7f5dbc5a01d8e44285402574d79",
+      "size_bytes": 102684
+    },
+    {
+      "name": "l_braket_60x40x34_m4.glb",
+      "label": "GLB (önizleme)",
+      "kind": "glb",
+      "artifact": "a_228f60972f97349a00bd2b5d",
+      "path": "deliverables/l_braket_60x40x34_m4.glb",
+      "sha256": "f39064d640f03435d8f9cc8e26b15a423c17f434ef74548fcf5500fec11be4d1",
+      "size_bytes": 84676
+    }
+  ],
+  "volume_mm3": {
+    "measured": 16545.53099505922,
+    "expected": 16545.53
+  },
+  "stations": [
+    {
+      "id": "intake",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "analysis",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "route",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "build",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "numeric_verify",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "visual_verify",
+      "status": "passed",
+      "skipped_reason": null,
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "mesh_prep",
+      "status": "skipped",
+      "skipped_reason": "Yalnızca mesh yolunda çalışır",
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "printability",
+      "status": "skipped",
+      "skipped_reason": "Faz 3'te eklenecek",
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "slice",
+      "status": "skipped",
+      "skipped_reason": "Faz 3'te eklenecek",
+      "waivers": [],
+      "warnings": []
+    },
+    {
+      "id": "feedback",
+      "status": "skipped",
+      "skipped_reason": "Faz 3'te eklenecek",
+      "waivers": [],
+      "warnings": []
+    }
+  ],
+  "ok": true
+}

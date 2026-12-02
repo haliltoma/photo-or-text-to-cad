@@ -1,0 +1,24 @@
+{
+ "part": "11-pipe-adapter",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "mcp_text_chars": 10328,
+ "images_viewed": 2,
+ "duration_s": 35,
+ "unseen_items": [],
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "visual_seconds": 10,
+ "notes": "Kontrol grubu: sorunsuz gecti. Bagimsiz hakem bu parcada yalniz 5 kontrol uyguladi. Z0 yuzde yuva (blind depth 8) ve O-ring kanali sections/walls ile korundu. Gorsel: holes_pos_z maddesi s1:bottom gosteriyor ama bottom gorunumde yalniz eş merkezli daireler var, derinlik/yon sheet2 kesitinden okundu (unseen vermedim, notta belirttim).",
+ "silent_error": false
+}

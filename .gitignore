@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec.bak
+# Node
+node_modules/
+out/
+# Models, caches, downloads
+.cache/
+hf-cache/
+*.safetensors
+*.ckpt
+spikes/**/downloads/
+spikes/**/slicers/
+# OS
+.DS_Store
+# Outputs
+*.gcode
+*.3mf
+!bench/**/*.3mf
+
+# Benchmark outputs and local tools
+bench/results/**/stl/
+bench/tools/
+.demo-data/
+graphify-out/
+
+# Logs and run outputs
+*.log
+spikes/**/*.out
+spikes/**/results/
+spikes/0.7-image-to-3d/inputs/
+# Local scratch
+.demo-data/
+graphify-out/

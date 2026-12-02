@@ -1,0 +1,276 @@
+{
+ "part": "26-compression-spring",
+ "units": "mm",
+ "volume": {
+  "value": 563.211,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-7.9, -7.9, -0.8942],
+  "max": [7.8998, 7.9, 25.8942],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [0.0, 7.0, 1.25],
+   "label": "wire centre t=0.5pi"
+  },
+  {
+   "p": [-7.0, 0.0, 2.5],
+   "label": "wire centre t=1.0pi"
+  },
+  {
+   "p": [-0.0, -7.0, 3.75],
+   "label": "wire centre t=1.5pi"
+  },
+  {
+   "p": [7.0, -0.0, 5.0],
+   "label": "wire centre t=2.0pi"
+  },
+  {
+   "p": [-7.0, 0.0, 7.5],
+   "label": "wire centre t=3.0pi"
+  },
+  {
+   "p": [7.0, -0.0, 10.0],
+   "label": "wire centre t=4.0pi"
+  },
+  {
+   "p": [-7.0, 0.0, 12.5],
+   "label": "wire centre t=5.0pi"
+  },
+  {
+   "p": [7.0, -0.0, 15.0],
+   "label": "wire centre t=6.0pi"
+  },
+  {
+   "p": [-0.0, -7.0, 18.75],
+   "label": "wire centre t=7.5pi"
+  },
+  {
+   "p": [7.0, -0.0, 20.0],
+   "label": "wire centre t=8.0pi"
+  },
+  {
+   "p": [-0.0, -7.0, 23.75],
+   "label": "wire centre t=9.5pi"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, 0.0, 10.0],
+   "label": "axis mid"
+  },
+  {
+   "p": [0.0, 0.0, 0.0],
+   "label": "axis bottom"
+  },
+  {
+   "p": [0.0, 0.0, 25.0],
+   "label": "axis top"
+  },
+  {
+   "p": [7.0, 0.0, 2.5],
+   "label": "gap right"
+  },
+  {
+   "p": [7.0, 0.0, 7.5],
+   "label": "gap right 2"
+  },
+  {
+   "p": [-7.0, 0.0, 5.0],
+   "label": "gap left"
+  },
+  {
+   "p": [-7.0, 0.0, 15.0],
+   "label": "gap left 2"
+  },
+  {
+   "p": [10.0, 0.0, 10.0],
+   "label": "outside"
+  },
+  {
+   "p": [3.0, 0.0, 12.5],
+   "label": "inside"
+  },
+  {
+   "p": [7.0, 0.0, 30.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, -3.0],
+   "label": "below"
+  },
+  {
+   "p": [0.0, 7.0, 8.75],
+   "label": "gap +y"
+  }
+ ],
+ "sections": [
+  {
+   "label": "meridian cut, all coils right",
+   "origin": [0.0, 0.0, 0.0],
+   "normal": [-0.642788, 0.766044, 0.0],
+   "u": [0.0, 0.0, 1.0],
+   "window": [-2.0, 5.5, 28.0, 8.5],
+   "area": 12.8057,
+   "tol_area": 0.5,
+   "perimeter": 28.3658,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "meridian cut, all coils left",
+   "origin": [0.0, 0.0, 0.0],
+   "normal": [-0.642788, 0.766044, 0.0],
+   "u": [0.0, 0.0, 1.0],
+   "window": [-2.0, -8.5, 28.0, -5.5],
+   "area": 12.8057,
+   "tol_area": 0.5,
+   "perimeter": 28.3658,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "meridian cut, coil right k=2",
+   "origin": [0.0, 0.0, 0.0],
+   "normal": [-0.642788, 0.766044, 0.0],
+   "u": [0.0, 0.0, 1.0],
+   "window": [9.4056, 5.5, 11.7056, 8.5],
+   "area": 2.5612,
+   "tol_area": 0.12,
+   "perimeter": 5.6732,
+   "tol_perimeter": 0.12
+  },
+  {
+   "label": "meridian cut, coil left k=1",
+   "origin": [0.0, 0.0, 0.0],
+   "normal": [-0.642788, 0.766044, 0.0],
+   "u": [0.0, 0.0, 1.0],
+   "window": [6.9056, -8.5, 9.2056, -5.5],
+   "area": 2.5611,
+   "tol_area": 0.12,
+   "perimeter": 5.6732,
+   "tol_perimeter": 0.12
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "across left coil z=2.5",
+   "origin": [-30.0, 0.0, 2.5],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [1.8],
+   "tol": 0.06,
+   "first_hit": 22.1
+  },
+  {
+   "label": "across left coil z=3.0",
+   "origin": [-30.0, 0.0, 3.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [1.501],
+   "tol": 0.06,
+   "first_hit": 22.2497
+  },
+  {
+   "label": "across left coil z=7.5",
+   "origin": [-30.0, 0.0, 7.5],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [1.8],
+   "tol": 0.06,
+   "first_hit": 22.1
+  },
+  {
+   "label": "across right coil z=10",
+   "origin": [-30.0, 0.0, 10.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [1.8],
+   "tol": 0.06,
+   "first_hit": 36.1
+  },
+  {
+   "label": "down the left side x=-7",
+   "origin": [-7.0, 0.0, 40.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116],
+   "tol": 0.06,
+   "first_hit": 16.5942
+  },
+  {
+   "label": "down the 40deg line",
+   "origin": [5.3623, 4.4995, 40.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116],
+   "tol": 0.06,
+   "first_hit": 18.5386
+  },
+  {
+   "label": "down the 220deg line",
+   "origin": [-5.3623, -4.4995, 40.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116, 3.1884, 1.8116],
+   "tol": 0.06,
+   "first_hit": 16.0386
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [-7.9, 0.0, 2.5],
+   "label": "outer equator t=1.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-6.1, 0.0, 2.5],
+   "label": "inner equator t=1.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-7.0, -0.1017, 1.6058],
+   "label": "wire side t=1.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-7.9, 0.0, 12.5],
+   "label": "outer equator t=5.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-6.1, 0.0, 12.5],
+   "label": "inner equator t=5.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-7.0, -0.1017, 11.6058],
+   "label": "wire side t=5.0pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-0.0, -7.9, 13.75],
+   "label": "outer equator t=5.5pi",
+   "tol": 0.04
+  },
+  {
+   "p": [-0.0, -6.1, 13.75],
+   "label": "inner equator t=5.5pi",
+   "tol": 0.04
+  },
+  {
+   "p": [0.1017, -7.0, 12.8558],
+   "label": "wire side t=5.5pi",
+   "tol": 0.04
+  }
+ ],
+ "center_of_mass": {
+  "value": [-0.0, -0.0, 12.5],
+  "tol": 0.15
+ },
+ "topology": {
+  "genus": 0
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 563.211,
+  "analytic_volume": 563.211,
+  "analytic_vs_brep_rel": 0.0,
+  "stl_volume": 561.501,
+  "stl_vs_brep_rel": -0.003035
+ }
+}

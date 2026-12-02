@@ -1,0 +1,19 @@
+{
+ "part": "20-print-in-place-pin",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "visual_verify": 1
+ },
+ "questions_asked": 1,
+ "bench_pass": null,
+ "bench_checks": null,
+ "silent_error": false,
+ "mcp_text_chars": 9990,
+ "images_viewed": 1,
+ "duration_s": 900,
+ "unseen_items": 2,
+ "followup_rounds": 0,
+ "render_sheets": 1,
+ "notes": "hat tamamlanamadi (görsel kapı). Numeric gate passed first time (volume, 2 solids, sections incl. x=0 section with tol_rel 0.01). Visual: single sheet iso/front/top/right; the Ø8.6 centre hole is filled by the pin and the 0.3 mm gap is invisible at this scale, so hole_count (3) and holes_neg_z (3) cannot be confirmed from the renders (no zoomed cut/section view was offered for a clearance fit whose whole point is the gap). I first tried ok:false with an explanatory note: the line halted and told me to answer unseen. Unseen was not tried here because it crashed deterministically in parts 28 and 14 (ValueError: axis hN is not a valid View). So this part is blocked between a verdict I cannot honestly give (true) and an unseen path that crashes. Also: a fused pin+block would look identical in these views; the line did not choose a section view for the clearance, even though the brief carried a section at x=0 and fit:clearance. No independent referee run (line did not deliver)."
+}

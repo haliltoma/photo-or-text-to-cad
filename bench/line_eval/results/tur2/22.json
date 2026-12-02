@@ -1,0 +1,17 @@
+{
+ "part": "22-insert-boss-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": "all 9 pass (watertight, volume, bbox, points, sections, ray_thickness, surface_points, topology)",
+ "silent_error": false,
+ "mcp_text_chars": 9485,
+ "images_viewed": 1,
+ "duration_s": 600,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 1,
+ "notes": "Clean pass. Stepped pocket declared as one blind hole per bore (pa1 with chamfer mouth, pa2 starting at the step floor) exactly as the brief_features guide says; accepted, in contrast to part 11 where a through bore meeting a wider socket needed to be declared blind. The base fillet and the pocket depths are only protected by my sections (z=4 section guards the R1.5 fillet); the visual checklist only counts holes and direction, so fillet, chamfer and pilot depth are not visually checked by the line."
+}

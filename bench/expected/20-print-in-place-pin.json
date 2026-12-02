@@ -1,0 +1,386 @@
+{
+ "part": "20-print-in-place-pin",
+ "units": "mm",
+ "volume": {
+  "value": 12396.155,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-20.0, -15.0, -2.4],
+  "max": [20.0, 15.0, 12.4],
+  "tol": 0.3
+ },
+ "components": 2,
+ "solid_points": [
+  {
+   "p": [17.3, 0.0, 5.0],
+   "label": "mount 0 rim 0"
+  },
+  {
+   "p": [12.7, 0.0, 5.0],
+   "label": "mount 0 rim 1"
+  },
+  {
+   "p": [15.0, 2.3, 5.0],
+   "label": "mount 0 rim 2"
+  },
+  {
+   "p": [15.0, -2.3, 5.0],
+   "label": "mount 0 rim 3"
+  },
+  {
+   "p": [-12.7, 0.0, 5.0],
+   "label": "mount 1 rim 0"
+  },
+  {
+   "p": [-17.3, 0.0, 5.0],
+   "label": "mount 1 rim 1"
+  },
+  {
+   "p": [-15.0, 2.3, 5.0],
+   "label": "mount 1 rim 2"
+  },
+  {
+   "p": [-15.0, -2.3, 5.0],
+   "label": "mount 1 rim 3"
+  },
+  {
+   "p": [0.0, 0.0, 5.0],
+   "label": "pin shaft"
+  },
+  {
+   "p": [0.0, 0.0, -1.4],
+   "label": "pin flange"
+  },
+  {
+   "p": [0.0, 0.0, 11.4],
+   "label": "pin head"
+  },
+  {
+   "p": [5.5, 0.0, 11.4],
+   "label": "head rim area"
+  },
+  {
+   "p": [-5.5, 0.0, -1.4],
+   "label": "flange rim area"
+  },
+  {
+   "p": [4.9, 0.0, 5.0],
+   "label": "block beside bore"
+  },
+  {
+   "p": [-10.0, 8.0, 5.0],
+   "label": "block"
+  },
+  {
+   "p": [0.0, 10.0, 5.0],
+   "label": "block +y"
+  },
+  {
+   "p": [10.0, -8.0, 2.0],
+   "label": "block low"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [15.0, 0.0, 5.0],
+   "label": "mount 0 axis"
+  },
+  {
+   "p": [16.1, 0.0, 5.0],
+   "label": "mount 0 inner 0"
+  },
+  {
+   "p": [13.9, 0.0, 5.0],
+   "label": "mount 0 inner 1"
+  },
+  {
+   "p": [15.0, 1.1, 5.0],
+   "label": "mount 0 inner 2"
+  },
+  {
+   "p": [15.0, -1.1, 5.0],
+   "label": "mount 0 inner 3"
+  },
+  {
+   "p": [-15.0, 0.0, 5.0],
+   "label": "mount 1 axis"
+  },
+  {
+   "p": [-13.9, 0.0, 5.0],
+   "label": "mount 1 inner 0"
+  },
+  {
+   "p": [-16.1, 0.0, 5.0],
+   "label": "mount 1 inner 1"
+  },
+  {
+   "p": [-15.0, 1.1, 5.0],
+   "label": "mount 1 inner 2"
+  },
+  {
+   "p": [-15.0, -1.1, 5.0],
+   "label": "mount 1 inner 3"
+  },
+  {
+   "p": [12.0, 0.0, 11.0],
+   "label": "above block +x"
+  },
+  {
+   "p": [-12.0, 0.0, 11.0],
+   "label": "above block -x"
+  },
+  {
+   "p": [12.0, 0.0, -1.0],
+   "label": "below block"
+  },
+  {
+   "p": [25.0, 0.0, 5.0],
+   "label": "beyond +x"
+  },
+  {
+   "p": [0.0, 20.0, 5.0],
+   "label": "beyond +y"
+  },
+  {
+   "p": [0.0, 0.0, 14.0],
+   "label": "above head"
+  },
+  {
+   "p": [0.0, 0.0, -4.0],
+   "label": "below flange"
+  },
+  {
+   "p": [10.0, 10.0, 12.0],
+   "label": "above block corner"
+  }
+ ],
+ "sections": [
+  {
+   "label": "pin/gap/block y=0.37",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [2.5, -3.5, 8.0, 13.5],
+   "area": 71.1351,
+   "tol_area": 0.5,
+   "perimeter": 47.2271,
+   "tol_perimeter": 0.6
+  },
+  {
+   "label": "plan z=5.13",
+   "origin": [0.0, 0.0, 5.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 1174.019,
+   "tol_area": 2.0,
+   "perimeter": 213.5133,
+   "tol_perimeter": 1.0
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "across the pin along X z=5",
+   "origin": [-30.0, 0.0, 5.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [3.3, 3.4, 9.0, 0.3, 8.0, 0.3, 9.0, 3.4, 3.3],
+   "tol": 0.07,
+   "first_hit": 10.0
+  },
+  {
+   "label": "across the pin along Y z=5",
+   "origin": [0.0, -30.0, 5.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [10.7, 0.3, 8.0, 0.3, 10.7],
+   "tol": 0.07,
+   "first_hit": 15.0
+  },
+  {
+   "label": "through head, block, flange x=5.5",
+   "origin": [5.5, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.0, 0.4, 10.0, 0.4, 2.0],
+   "tol": 0.06,
+   "first_hit": 17.6
+  },
+  {
+   "label": "pin axis",
+   "origin": [0.0, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.8],
+   "tol": 0.06,
+   "first_hit": 17.6
+  },
+  {
+   "label": "down the radial gap x=4.15",
+   "origin": [4.15, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.0, 10.8, 2.0],
+   "tol": 0.06,
+   "first_hit": 17.6
+  },
+  {
+   "label": "down the radial gap x=-4.15",
+   "origin": [-4.15, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.0, 10.8, 2.0],
+   "tol": 0.06,
+   "first_hit": 17.6
+  },
+  {
+   "label": "mount 0 clear 0",
+   "origin": [15.0, -1.55, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 clear 1",
+   "origin": [15.0, 1.55, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 clear 2",
+   "origin": [13.45, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 clear 3",
+   "origin": [16.55, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 solid 0",
+   "origin": [15.0, -1.85, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 solid 1",
+   "origin": [15.0, 1.85, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 solid 2",
+   "origin": [13.15, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 0 solid 3",
+   "origin": [16.85, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 clear 0",
+   "origin": [-15.0, -1.55, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 clear 1",
+   "origin": [-15.0, 1.55, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 clear 2",
+   "origin": [-16.55, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 clear 3",
+   "origin": [-13.45, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 solid 0",
+   "origin": [-15.0, -1.85, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 solid 1",
+   "origin": [-15.0, 1.85, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 solid 2",
+   "origin": [-16.85, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  },
+  {
+   "label": "mount 1 solid 3",
+   "origin": [-13.15, 0.0, 22.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [5.0, 0.5, 12.4],
+   "label": "head top",
+   "tol": 0.05
+  },
+  {
+   "p": [5.5, 0.5, 10.4],
+   "label": "head underside",
+   "tol": 0.05
+  },
+  {
+   "p": [5.5, 0.5, -0.4],
+   "label": "flange top",
+   "tol": 0.05
+  },
+  {
+   "p": [10.0, 5.0, 10.0],
+   "label": "block top",
+   "tol": 0.05
+  },
+  {
+   "p": [3.4232, 2.6023, 5.0],
+   "label": "bore wall",
+   "tol": 0.06
+  },
+  {
+   "p": [3.1843, 2.4207, 5.0],
+   "label": "pin wall",
+   "tol": 0.06
+  }
+ ],
+ "topology": {
+  "genus": 3
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 12396.155,
+  "analytic_volume": 12396.155,
+  "analytic_vs_brep_rel": -0.0,
+  "stl_volume": 12396.114,
+  "stl_vs_brep_rel": -3e-06
+ }
+}

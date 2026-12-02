@@ -1,0 +1,20 @@
+{
+ "part": "17-finned-heatsink",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "images_viewed": 1,
+ "duration_s": 180,
+ "notes": "Sorunsuz; brife sections (kesit alani) ve fillet yakini solid/void noktalari koydum (Pappus ile hacim/alan hesaplandi), model ilk seferde gecti. Fillet varligini hat yalniz hacim/kesit/noktalarla dogruluyor. Ozette Kanat sayisi 7 mm diye gosteriliyor (birim kusuru).",
+ "mcp_text_chars": 13009,
+ "silent_error": false
+}

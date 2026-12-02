@@ -1,0 +1,210 @@
+{
+ "part": "02-l-bracket",
+ "units": "mm",
+ "volume": {
+  "value": 6694.381,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-0.0, -15.0, 0.0],
+  "max": [40.0, 15.0, 40.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [28.1, 8.0, 1.5],
+   "label": "base hole 0 rim 0"
+  },
+  {
+   "p": [21.9, 8.0, 1.5],
+   "label": "base hole 0 rim 1"
+  },
+  {
+   "p": [25.0, 11.1, 1.5],
+   "label": "base hole 0 rim 2"
+  },
+  {
+   "p": [25.0, 4.9, 1.5],
+   "label": "base hole 0 rim 3"
+  },
+  {
+   "p": [28.1, -8.0, 1.5],
+   "label": "base hole 1 rim 0"
+  },
+  {
+   "p": [21.9, -8.0, 1.5],
+   "label": "base hole 1 rim 1"
+  },
+  {
+   "p": [25.0, -4.9, 1.5],
+   "label": "base hole 1 rim 2"
+  },
+  {
+   "p": [25.0, -11.1, 1.5],
+   "label": "base hole 1 rim 3"
+  },
+  {
+   "p": [1.5, 11.1, 25.0],
+   "label": "wall hole 0 rim 0"
+  },
+  {
+   "p": [1.5, 4.9, 25.0],
+   "label": "wall hole 0 rim 1"
+  },
+  {
+   "p": [1.5, 8.0, 28.1],
+   "label": "wall hole 0 rim 2"
+  },
+  {
+   "p": [1.5, 8.0, 21.9],
+   "label": "wall hole 0 rim 3"
+  },
+  {
+   "p": [1.5, -4.9, 25.0],
+   "label": "wall hole 1 rim 0"
+  },
+  {
+   "p": [1.5, -11.1, 25.0],
+   "label": "wall hole 1 rim 1"
+  },
+  {
+   "p": [1.5, -8.0, 28.1],
+   "label": "wall hole 1 rim 2"
+  },
+  {
+   "p": [1.5, -8.0, 21.9],
+   "label": "wall hole 1 rim 3"
+  },
+  {
+   "p": [20.0, 0.0, 1.5],
+   "label": "base mid"
+  },
+  {
+   "p": [36.0, 12.0, 1.5],
+   "label": "base far corner"
+  },
+  {
+   "p": [1.5, 0.0, 33.0],
+   "label": "wall upper"
+  },
+  {
+   "p": [1.5, 12.0, 8.0],
+   "label": "wall low corner"
+  },
+  {
+   "p": [2.0, 0.0, 2.0],
+   "label": "inside corner"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [25.0, 8.0, 1.5],
+   "label": "base hole 0 axis"
+  },
+  {
+   "p": [26.9, 8.0, 1.5],
+   "label": "base hole 0 inner 0"
+  },
+  {
+   "p": [23.1, 8.0, 1.5],
+   "label": "base hole 0 inner 1"
+  },
+  {
+   "p": [25.0, 9.9, 1.5],
+   "label": "base hole 0 inner 2"
+  },
+  {
+   "p": [25.0, 6.1, 1.5],
+   "label": "base hole 0 inner 3"
+  },
+  {
+   "p": [25.0, -8.0, 1.5],
+   "label": "base hole 1 axis"
+  },
+  {
+   "p": [26.9, -8.0, 1.5],
+   "label": "base hole 1 inner 0"
+  },
+  {
+   "p": [23.1, -8.0, 1.5],
+   "label": "base hole 1 inner 1"
+  },
+  {
+   "p": [25.0, -6.1, 1.5],
+   "label": "base hole 1 inner 2"
+  },
+  {
+   "p": [25.0, -9.9, 1.5],
+   "label": "base hole 1 inner 3"
+  },
+  {
+   "p": [1.5, 8.0, 25.0],
+   "label": "wall hole 0 axis"
+  },
+  {
+   "p": [1.5, 9.9, 25.0],
+   "label": "wall hole 0 inner 0"
+  },
+  {
+   "p": [1.5, 6.1, 25.0],
+   "label": "wall hole 0 inner 1"
+  },
+  {
+   "p": [1.5, 8.0, 26.9],
+   "label": "wall hole 0 inner 2"
+  },
+  {
+   "p": [1.5, 8.0, 23.1],
+   "label": "wall hole 0 inner 3"
+  },
+  {
+   "p": [1.5, -8.0, 25.0],
+   "label": "wall hole 1 axis"
+  },
+  {
+   "p": [1.5, -6.1, 25.0],
+   "label": "wall hole 1 inner 0"
+  },
+  {
+   "p": [1.5, -9.9, 25.0],
+   "label": "wall hole 1 inner 1"
+  },
+  {
+   "p": [1.5, -8.0, 26.9],
+   "label": "wall hole 1 inner 2"
+  },
+  {
+   "p": [1.5, -8.0, 23.1],
+   "label": "wall hole 1 inner 3"
+  },
+  {
+   "p": [20.0, 0.0, 10.0],
+   "label": "above base"
+  },
+  {
+   "p": [35.0, 0.0, 20.0],
+   "label": "above base far"
+  },
+  {
+   "p": [10.0, 0.0, 25.0],
+   "label": "in front of wall"
+  },
+  {
+   "p": [-2.0, 0.0, 20.0],
+   "label": "behind wall"
+  },
+  {
+   "p": [1.5, 0.0, 41.5],
+   "label": "above wall"
+  }
+ ],
+ "meta": {
+  "level": "easy",
+  "brep_volume": 6694.381,
+  "stl_volume": 6694.405,
+  "stl_vs_brep_rel": 4e-06,
+  "analytic_volume": 6694.381,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font: 14px system-ui, sans-serif; background: #12151c; color: #e6eaf2; }
+.app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
+.line { padding: 16px; overflow: auto; border-right: 1px solid #2a3140; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+.controls { display: flex; gap: 8px; align-items: end; margin-bottom: 8px; }
+.controls label { display: grid; gap: 4px; flex: 1; }
+select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #3a4358; background: #1c2230; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.stations { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 4px; }
+.station { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #1c2230; border-left: 4px solid #4a5468; }
+.station.running { border-color: #e0b341; }
+.station.passed { border-color: #3fb27f; }
+.station.failed { border-color: #e5484d; background: #3a1d22; }
+.state { opacity: 0.8; }
+.failure { padding: 10px; border-radius: 6px; background: #3a1d22; border: 1px solid #e5484d; }
+.banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 10px 16px; background: #e5484d; color: white; font-weight: 600; }
+main { min-width: 0; }
+.viewer { width: 100%; height: 100%; }
+.viewer canvas { display: block; }

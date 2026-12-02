@@ -1,0 +1,17 @@
+{
+ "part": "25-chain-fillet-block",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": "all 10 pass",
+ "silent_error": false,
+ "mcp_text_chars": 8889,
+ "images_viewed": 2,
+ "duration_s": 600,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "notes": "Clean pass. Fillet radii (R6, R2 chain, 1x1 chamfer, R1 slot mouth) are protected only by my z=0.5, z=15.5 sections (areas computed analytically); the line has no fillet-radius check of its own, as the guide says, and the visual checklist (shape, proportions, placement, slot count, cavity) cannot judge radii; chamfer visible only as a thin dark line in front/right views. Slot mouth declared as slots[].mouth fillet; card rendered it as 'yuvarlatilmis agizli agiz (Ø10 mm, derinlik 1 mm)' (awkward wording, harmless)."
+}

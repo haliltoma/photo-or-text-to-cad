@@ -1,0 +1,218 @@
+{
+ "part": "07-enclosure-base",
+ "units": "mm",
+ "volume": {
+  "value": 14197.504,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 25.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [23.85, 12.0, 8.0],
+   "label": "boss hole 0 rim 0"
+  },
+  {
+   "p": [20.15, 12.0, 8.0],
+   "label": "boss hole 0 rim 1"
+  },
+  {
+   "p": [22.0, 13.85, 8.0],
+   "label": "boss hole 0 rim 2"
+  },
+  {
+   "p": [22.0, 10.15, 8.0],
+   "label": "boss hole 0 rim 3"
+  },
+  {
+   "p": [22.0, 12.0, 3.0],
+   "label": "boss under hole 0"
+  },
+  {
+   "p": [-20.15, 12.0, 8.0],
+   "label": "boss hole 1 rim 0"
+  },
+  {
+   "p": [-23.85, 12.0, 8.0],
+   "label": "boss hole 1 rim 1"
+  },
+  {
+   "p": [-22.0, 13.85, 8.0],
+   "label": "boss hole 1 rim 2"
+  },
+  {
+   "p": [-22.0, 10.15, 8.0],
+   "label": "boss hole 1 rim 3"
+  },
+  {
+   "p": [-22.0, 12.0, 3.0],
+   "label": "boss under hole 1"
+  },
+  {
+   "p": [23.85, -12.0, 8.0],
+   "label": "boss hole 2 rim 0"
+  },
+  {
+   "p": [20.15, -12.0, 8.0],
+   "label": "boss hole 2 rim 1"
+  },
+  {
+   "p": [22.0, -10.15, 8.0],
+   "label": "boss hole 2 rim 2"
+  },
+  {
+   "p": [22.0, -13.85, 8.0],
+   "label": "boss hole 2 rim 3"
+  },
+  {
+   "p": [22.0, -12.0, 3.0],
+   "label": "boss under hole 2"
+  },
+  {
+   "p": [-20.15, -12.0, 8.0],
+   "label": "boss hole 3 rim 0"
+  },
+  {
+   "p": [-23.85, -12.0, 8.0],
+   "label": "boss hole 3 rim 1"
+  },
+  {
+   "p": [-22.0, -10.15, 8.0],
+   "label": "boss hole 3 rim 2"
+  },
+  {
+   "p": [-22.0, -13.85, 8.0],
+   "label": "boss hole 3 rim 3"
+  },
+  {
+   "p": [-22.0, -12.0, 3.0],
+   "label": "boss under hole 3"
+  },
+  {
+   "p": [0.0, 0.0, 1.0],
+   "label": "floor"
+  },
+  {
+   "p": [29.0, 0.0, 5.0],
+   "label": "wall below port"
+  },
+  {
+   "p": [29.0, 0.0, 20.0],
+   "label": "wall above port"
+  },
+  {
+   "p": [29.0, 9.0, 13.0],
+   "label": "wall beside port"
+  },
+  {
+   "p": [0.0, 19.0, 12.0],
+   "label": "wall +y"
+  },
+  {
+   "p": [0.0, -19.0, 12.0],
+   "label": "wall -y"
+  },
+  {
+   "p": [-29.0, 0.0, 13.0],
+   "label": "wall -x (no port)"
+  },
+  {
+   "p": [28.2, 17.4, 12.0],
+   "label": "corner wall"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [22.0, 12.0, 8.0],
+   "label": "boss hole 0 axis"
+  },
+  {
+   "p": [22.0, 12.0, 5.0],
+   "label": "boss hole bottom 0"
+  },
+  {
+   "p": [22.0, 12.0, 11.2],
+   "label": "boss hole top 0"
+  },
+  {
+   "p": [-22.0, 12.0, 8.0],
+   "label": "boss hole 1 axis"
+  },
+  {
+   "p": [-22.0, 12.0, 5.0],
+   "label": "boss hole bottom 1"
+  },
+  {
+   "p": [-22.0, 12.0, 11.2],
+   "label": "boss hole top 1"
+  },
+  {
+   "p": [22.0, -12.0, 8.0],
+   "label": "boss hole 2 axis"
+  },
+  {
+   "p": [22.0, -12.0, 5.0],
+   "label": "boss hole bottom 2"
+  },
+  {
+   "p": [22.0, -12.0, 11.2],
+   "label": "boss hole top 2"
+  },
+  {
+   "p": [-22.0, -12.0, 8.0],
+   "label": "boss hole 3 axis"
+  },
+  {
+   "p": [-22.0, -12.0, 5.0],
+   "label": "boss hole bottom 3"
+  },
+  {
+   "p": [-22.0, -12.0, 11.2],
+   "label": "boss hole top 3"
+  },
+  {
+   "p": [0.0, 0.0, 10.0],
+   "label": "cavity"
+  },
+  {
+   "p": [0.0, 0.0, 20.0],
+   "label": "cavity high"
+  },
+  {
+   "p": [0.0, 0.0, 26.0],
+   "label": "above"
+  },
+  {
+   "p": [29.0, 0.0, 13.0],
+   "label": "port"
+  },
+  {
+   "p": [29.0, 4.8, 11.0],
+   "label": "port corner"
+  },
+  {
+   "p": [-31.0, 0.0, 10.0],
+   "label": "outside"
+  },
+  {
+   "p": [29.5, 19.5, 12.0],
+   "label": "outside corner"
+  },
+  {
+   "p": [27.0, 17.0, 12.0],
+   "label": "cavity corner"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 14197.504,
+  "stl_volume": 14197.303,
+  "stl_vs_brep_rel": -1.4e-05,
+  "analytic_volume": 14197.504,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "part": "01-mounting-plate",
+ "units": "mm",
+ "volume": {
+  "value": 15600.0,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-40.0, -25.0, 0.0],
+  "max": [40.0, 25.0, 4.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [35.1, 17.0, 2.0],
+   "label": "hole 0 rim 0"
+  },
+  {
+   "p": [28.9, 17.0, 2.0],
+   "label": "hole 0 rim 1"
+  },
+  {
+   "p": [32.0, 20.1, 2.0],
+   "label": "hole 0 rim 2"
+  },
+  {
+   "p": [32.0, 13.9, 2.0],
+   "label": "hole 0 rim 3"
+  },
+  {
+   "p": [-28.9, 17.0, 2.0],
+   "label": "hole 1 rim 0"
+  },
+  {
+   "p": [-35.1, 17.0, 2.0],
+   "label": "hole 1 rim 1"
+  },
+  {
+   "p": [-32.0, 20.1, 2.0],
+   "label": "hole 1 rim 2"
+  },
+  {
+   "p": [-32.0, 13.9, 2.0],
+   "label": "hole 1 rim 3"
+  },
+  {
+   "p": [35.1, -17.0, 2.0],
+   "label": "hole 2 rim 0"
+  },
+  {
+   "p": [28.9, -17.0, 2.0],
+   "label": "hole 2 rim 1"
+  },
+  {
+   "p": [32.0, -13.9, 2.0],
+   "label": "hole 2 rim 2"
+  },
+  {
+   "p": [32.0, -20.1, 2.0],
+   "label": "hole 2 rim 3"
+  },
+  {
+   "p": [-28.9, -17.0, 2.0],
+   "label": "hole 3 rim 0"
+  },
+  {
+   "p": [-35.1, -17.0, 2.0],
+   "label": "hole 3 rim 1"
+  },
+  {
+   "p": [-32.0, -13.9, 2.0],
+   "label": "hole 3 rim 2"
+  },
+  {
+   "p": [-32.0, -20.1, 2.0],
+   "label": "hole 3 rim 3"
+  },
+  {
+   "p": [0.0, 0.0, 2.0],
+   "label": "plate centre"
+  },
+  {
+   "p": [38.0, 22.0, 2.0],
+   "label": "inside corner arc"
+  },
+  {
+   "p": [-38.0, -22.0, 2.0],
+   "label": "inside corner arc 2"
+  },
+  {
+   "p": [0.0, 20.0, 2.0],
+   "label": "mid edge strip"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [32.0, 17.0, 2.0],
+   "label": "hole 0 axis"
+  },
+  {
+   "p": [33.9, 17.0, 2.0],
+   "label": "hole 0 inner 0"
+  },
+  {
+   "p": [30.1, 17.0, 2.0],
+   "label": "hole 0 inner 1"
+  },
+  {
+   "p": [32.0, 18.9, 2.0],
+   "label": "hole 0 inner 2"
+  },
+  {
+   "p": [32.0, 15.1, 2.0],
+   "label": "hole 0 inner 3"
+  },
+  {
+   "p": [-32.0, 17.0, 2.0],
+   "label": "hole 1 axis"
+  },
+  {
+   "p": [-30.1, 17.0, 2.0],
+   "label": "hole 1 inner 0"
+  },
+  {
+   "p": [-33.9, 17.0, 2.0],
+   "label": "hole 1 inner 1"
+  },
+  {
+   "p": [-32.0, 18.9, 2.0],
+   "label": "hole 1 inner 2"
+  },
+  {
+   "p": [-32.0, 15.1, 2.0],
+   "label": "hole 1 inner 3"
+  },
+  {
+   "p": [32.0, -17.0, 2.0],
+   "label": "hole 2 axis"
+  },
+  {
+   "p": [33.9, -17.0, 2.0],
+   "label": "hole 2 inner 0"
+  },
+  {
+   "p": [30.1, -17.0, 2.0],
+   "label": "hole 2 inner 1"
+  },
+  {
+   "p": [32.0, -15.1, 2.0],
+   "label": "hole 2 inner 2"
+  },
+  {
+   "p": [32.0, -18.9, 2.0],
+   "label": "hole 2 inner 3"
+  },
+  {
+   "p": [-32.0, -17.0, 2.0],
+   "label": "hole 3 axis"
+  },
+  {
+   "p": [-30.1, -17.0, 2.0],
+   "label": "hole 3 inner 0"
+  },
+  {
+   "p": [-33.9, -17.0, 2.0],
+   "label": "hole 3 inner 1"
+  },
+  {
+   "p": [-32.0, -15.1, 2.0],
+   "label": "hole 3 inner 2"
+  },
+  {
+   "p": [-32.0, -18.9, 2.0],
+   "label": "hole 3 inner 3"
+  },
+  {
+   "p": [39.0, 24.0, 2.0],
+   "label": "outside corner arc"
+  },
+  {
+   "p": [-39.0, -24.0, 2.0],
+   "label": "outside corner arc 2"
+  },
+  {
+   "p": [0.0, 0.0, 5.0],
+   "label": "above plate"
+  }
+ ],
+ "meta": {
+  "level": "easy",
+  "brep_volume": 15600.0,
+  "stl_volume": 15600.0,
+  "stl_vs_brep_rel": 0.0,
+  "analytic_volume": 15600.0,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

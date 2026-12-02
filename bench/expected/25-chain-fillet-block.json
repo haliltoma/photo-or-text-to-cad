@@ -1,0 +1,332 @@
+{
+ "part": "25-chain-fillet-block",
+ "units": "mm",
+ "volume": {
+  "value": 35043.374,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, -0.0],
+  "max": [30.0, 20.0, 16.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [0.0, 12.0, 8.0],
+   "label": "block +y"
+  },
+  {
+   "p": [20.0, 0.0, 8.0],
+   "label": "block +x"
+  },
+  {
+   "p": [-20.0, 0.0, 8.0],
+   "label": "block -x"
+  },
+  {
+   "p": [25.0, -10.0, 8.0],
+   "label": "block corner side"
+  },
+  {
+   "p": [29.0, 0.0, 14.0],
+   "label": "inside top fillet +x"
+  },
+  {
+   "p": [-29.0, 5.0, 14.0],
+   "label": "inside top fillet -x"
+  },
+  {
+   "p": [0.0, 4.6, 8.0],
+   "label": "slot wall +y"
+  },
+  {
+   "p": [0.0, -4.6, 8.0],
+   "label": "slot wall -y"
+  },
+  {
+   "p": [11.6, 0.0, 8.0],
+   "label": "slot end wall +x"
+  },
+  {
+   "p": [-11.6, 0.0, 8.0],
+   "label": "slot end wall -x"
+  },
+  {
+   "p": [29.0, 0.0, 0.8],
+   "label": "under chamfer +x"
+  },
+  {
+   "p": [29.4, 5.0, 8.0],
+   "label": "outer wall"
+  },
+  {
+   "p": [0.0, 10.0, 1.0],
+   "label": "floor"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, 0.0, 8.0],
+   "label": "slot centre"
+  },
+  {
+   "p": [7.0, 0.0, 8.0],
+   "label": "slot end centre +"
+  },
+  {
+   "p": [-7.0, 0.0, 8.0],
+   "label": "slot end centre -"
+  },
+  {
+   "p": [0.0, 2.5, 8.0],
+   "label": "slot +y"
+  },
+  {
+   "p": [0.0, 0.0, 18.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, -2.0],
+   "label": "below"
+  },
+  {
+   "p": [29.8, 19.8, 8.0],
+   "label": "outside corner"
+  },
+  {
+   "p": [29.9, 0.0, 15.9],
+   "label": "sharp top corner +x"
+  },
+  {
+   "p": [-29.9, 0.0, 15.9],
+   "label": "sharp top corner -x"
+  },
+  {
+   "p": [29.9, 0.0, 0.1],
+   "label": "sharp bottom corner"
+  },
+  {
+   "p": [35.0, 0.0, 8.0],
+   "label": "beyond"
+  }
+ ],
+ "sections": [
+  {
+   "label": "YZ x=5.37 through slot",
+   "origin": [5.37, 0.0, 0.0],
+   "normal": [1.0, 0.0, 0.0],
+   "u": [0.0, 1.0, 0.0],
+   "area": 508.854,
+   "tol_area": 0.12,
+   "perimeter": 124.2532,
+   "tol_perimeter": 0.15
+  },
+  {
+   "label": "XZ y=10.37 solid side",
+   "origin": [0.0, 10.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "area": 957.2832,
+   "tol_area": 0.1,
+   "perimeter": 149.1116,
+   "tol_perimeter": 0.15
+  },
+  {
+   "label": "XZ y=0.37 through slot",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "area": 605.4011,
+   "tol_area": 0.15,
+   "perimeter": 136.3201,
+   "tol_perimeter": 0.2
+  },
+  {
+   "label": "plan z=15.5",
+   "origin": [0.0, 0.0, 15.5],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 2072.6476,
+   "tol_area": 1.2,
+   "perimeter": 239.4191,
+   "tol_perimeter": 1.0
+  },
+  {
+   "label": "corner z=15.5",
+   "origin": [0.0, 0.0, 15.5],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [20.0, 10.0, 31.0, 21.0],
+   "area": 80.8357,
+   "tol_area": 0.5,
+   "perimeter": 16.3612,
+   "tol_perimeter": 0.3
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "top fillet scan x=29.0",
+   "origin": [29.0, 10.37, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.7321],
+   "tol": 0.05,
+   "first_hit": 14.2679
+  },
+  {
+   "label": "top fillet scan x=29.4",
+   "origin": [29.4, 10.37, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.0283],
+   "tol": 0.05,
+   "first_hit": 14.5717
+  },
+  {
+   "label": "top fillet scan x=29.8",
+   "origin": [29.8, 10.37, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0718],
+   "tol": 0.05,
+   "first_hit": 15.1282
+  },
+  {
+   "label": "slot rim scan y=4.15",
+   "origin": [2.3, 4.15, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.5268],
+   "tol": 0.04,
+   "first_hit": 14.4732
+  },
+  {
+   "label": "slot rim scan y=4.45",
+   "origin": [2.3, 4.45, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.8352],
+   "tol": 0.04,
+   "first_hit": 14.1648
+  },
+  {
+   "label": "slot rim scan y=4.8",
+   "origin": [2.3, 4.8, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.9798],
+   "tol": 0.04,
+   "first_hit": 14.0202
+  },
+  {
+   "label": "chamfer scan from below x=29.2",
+   "origin": [29.2, 10.37, -10.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [15.4],
+   "tol": 0.05,
+   "first_hit": 10.2
+  },
+  {
+   "label": "chamfer scan from below x=29.6",
+   "origin": [29.6, 10.37, -10.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [14.6],
+   "tol": 0.05,
+   "first_hit": 10.6
+  },
+  {
+   "label": "corner fillet scan r=4.8",
+   "origin": [27.3941, 17.3941, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.833],
+   "tol": 0.06,
+   "first_hit": 14.167
+  },
+  {
+   "label": "corner fillet scan r=5.4",
+   "origin": [27.8184, 17.8184, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [15.0283],
+   "tol": 0.06,
+   "first_hit": 14.5717
+  },
+  {
+   "label": "diagonal at z=8",
+   "origin": [48.2426, 38.2426, 8.0],
+   "dir": [-0.707107, -0.707107, 0.0],
+   "profile": [24.5291, 6.9267, 22.6274],
+   "tol": 0.08,
+   "first_hit": 28.2842
+  },
+  {
+   "label": "length at z=8",
+   "origin": [-45.0, 10.37, 8.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [60.0],
+   "tol": 0.05,
+   "first_hit": 15.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [29.4142, 10.0, 15.4142],
+   "label": "top fillet mid",
+   "tol": 0.05
+  },
+  {
+   "p": [27.8284, 17.8284, 15.4142],
+   "label": "corner top fillet mid",
+   "tol": 0.06
+  },
+  {
+   "p": [0.0, 4.2929, 15.7071],
+   "label": "slot rim fillet mid +y",
+   "tol": 0.05
+  },
+  {
+   "p": [0.0, -4.2929, 15.7071],
+   "label": "slot rim fillet mid -y",
+   "tol": 0.05
+  },
+  {
+   "p": [11.2929, 0.0, 15.7071],
+   "label": "slot end rim fillet mid",
+   "tol": 0.06
+  },
+  {
+   "p": [29.5, 10.0, 0.5],
+   "label": "chamfer mid +x",
+   "tol": 0.05
+  },
+  {
+   "p": [-29.5, -10.0, 0.5],
+   "label": "chamfer mid -x",
+   "tol": 0.05
+  },
+  {
+   "p": [15.0, 5.0, 16.0],
+   "label": "top face",
+   "tol": 0.05
+  },
+  {
+   "p": [10.0, 10.0, 0.0],
+   "label": "bottom face",
+   "tol": 0.05
+  },
+  {
+   "p": [28.2426, 18.2426, 8.0],
+   "label": "vertical corner surface",
+   "tol": 0.06
+  }
+ ],
+ "center_of_mass": {
+  "value": [0.0, -0.0, 7.9834],
+  "tol": 0.1
+ },
+ "topology": {
+  "genus": 1
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 35043.374,
+  "analytic_volume": 35043.374,
+  "analytic_vs_brep_rel": -0.0,
+  "stl_volume": 35043.191,
+  "stl_vs_brep_rel": -5e-06
+ }
+}

@@ -1,0 +1,162 @@
+# cadai-core
+
+Python core of cadai-maker: contracts, project store, line engine. Test with
+`uv run pytest -q`, lint with `uv run ruff check src tests`.
+
+## Hat motoru (line engine)
+
+`ProjectStore(root)` keeps everything on disk; `Engine(store, stations, policy, clock)`
+drives runs down the 11 stations (rules R1-R10 in `cadai_core/line/api.py`).
+
+```
+<root>/projects/<pid>/project.json
+<root>/projects/<pid>/runs/<rid>/run.json         current state (atomic replace)
+                              /events.jsonl       append-only, one event per line, fsync'd
+                              /answers.json       user answers, accumulated
+                              /artifacts.json     artifact manifest (id -> Artifact)
+                              /stations/<NN>-<station>/attempt-<k>/   files of one attempt
+```
+
+- Ids (`p_`, `r_`, `a_` + 24 hex) are random and filename-safe; anything else is rejected.
+- Whole-file writes go to a temp file in the same directory, then `os.replace`. A crash
+  leaves the old file or the new one, never half of one. A torn last line in
+  `events.jsonl` is dropped on read and repaired on the next append.
+- A state change = events appended, `run.json` written with `revision + 1`, then
+  subscribers are notified. Progress/artifact events take a `seq` but no revision.
+- Artifact paths are stored relative to the run directory (POSIX); paths that resolve
+  outside it (including through symlinks) are refused.
+
+Recovery (done in `Engine.__init__`, idempotent): a station left `RUNNING` by a crash
+becomes `FAILED` with `error="interrupted"` and the run `HALTED`; a run left `RUNNING`
+between two stations becomes `HALTED` too, and `advance` resumes it. Nothing is re-run
+automatically after a crash: the user (or AI) calls `retry`. Evidence is never deleted;
+interrupted attempt directories stay on disk.
+
+Concurrency: one lock per run serialises `advance/retry/rerun_from/answer/cancel`;
+`get`/`events` are lock-free. `cancel` lets the station in flight finish, then stops.
+
+`cadai_core/line/fakes.py` has `ScriptedStation`/`build_line` for tests and demos.
+
+## Daemon (HTTP + SSE)
+
+Contract: `API.md`. Code: `cadai_core/daemon/` (Starlette + uvicorn; `create_app(store, engine,
+token, port, allowed_origins)` is the factory the tests use).
+
+```
+uv run python -m cadai_core.daemon --demo-stations --data-dir /tmp/cadai   # try it
+```
+
+- stdout: one JSON line `{"port","token","pid","version"}`; the same object goes to
+  `<data_dir>/daemon.json` (0600, atomic, removed on clean exit; a stale one is replaced).
+- Flags: `--data-dir` (or `CADAI_DATA_DIR`), `--port` (0 = free), `--parent-watch` (exit on
+  stdin EOF), `--dev-origin http://localhost:PORT` (repeatable), `--demo-stations`,
+  `--demo-delay S`, `--demo-fail-at STATION` / `--demo-ask-at STATION` (or the env vars
+  `CADAI_DEMO_FAIL_AT` / `CADAI_DEMO_ASK_AT` / `CADAI_DEMO_DELAY`).
+- Exit codes: 0 clean, 1 error, 2 bad flags, 3 a healthy daemon already owns the data dir
+  (its JSON line is printed). A `flock` on `daemon.lock` settles simultaneous starts.
+- Line work runs on a worker pool, one job per run; a second mutating call while it runs is
+  409. `cancel` is the exception (it is not queued; it returns after the station in flight).
+- SIGTERM/SIGINT/stdin EOF: streams end, the gate file is removed, the process exits without
+  waiting for a running station; the engine recovers it as `failed`/`interrupted` on restart.
+- Heavy libraries load in a background thread (`Readiness`); `/v1/health` `ready` flips when done.
+
+## MCP
+
+`python -m cadai_core.mcp` is a stdio MCP server with two tools, `project` and `line`
+(contract: `API.md`, "MCP tools"). It finds the daemon through `<data_dir>/daemon.json` or
+starts one detached (it is left running when the MCP server exits). `--no-spawn` disables
+that; `--data-dir` / `CADAI_DATA_DIR` pick the data directory.
+
+```
+claude mcp add cadai -- uv run --directory /path/to/cadai-maker/core python -m cadai_core.mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "cadai": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/cadai-maker/core",
+               "python", "-m", "cadai_core.mcp"]
+    }
+  }
+}
+```
+
+Add `--daemon-arg=--demo-stations` to the args to try it against the scripted fake stations.
+
+### Sharing the daemon with the desktop app
+
+The MCP server and the app (`../app`) use the same daemon when they use the same data
+directory (`CADAI_DATA_DIR`). Whoever starts the daemon, it is started with `--idle-exit 600`:
+it keeps running while a line job runs, an event stream is open or any client talks to it, and
+exits by itself 10 minutes after the last use (change with `--daemon-arg=--idle-exit=<s>`).
+Closing the app therefore never kills a daemon that Claude is still using. While its session
+lives, the MCP server sends a heartbeat every `--heartbeat` seconds (default 5, `0` = off);
+the app shows it as "Claude oturumu açık (MCP)" via `GET /v1/clients`. The heartbeat never
+starts a daemon.
+
+## Geometri arka ucu (build123d)
+
+`cadai_core.backends.build123d_backend.Build123dBackend` (sözleşme: `backends/api.py`). Model kaynağı kuralı:
+
+- Düz Python + `build123d`; mm, Z yukarı. Betik dosya yazmaz, dışa aktarmayı arka uç yapar (STEP, STL, GLB).
+- Parametreler betiğin başında tek bir sabit sözlükte: `PARAMS = {"w": 40.0}`. `build(params={"w": 50})`
+  bunları geçersiz kılar; `PARAMS`'ta olmayan ad açık hatadır.
+- Sonuç `result` değişkeninde bir `Part`/`Solid`/`Compound` (hacmi > 0) olmalı.
+- `build` istisna fırlatmaz: `ok=False`, kısaltılmış `error` ve betikteki `error_line` döner.
+- `mesh_watertight` gerçek STL üzerinde sınanır (küre kutbundaki sıfır alanlı üçgen de "açık" sayılır).
+
+Sandbox (`backends/sandbox.py`): her betik ayrı, öldürülebilir bir süreçte çalışır (süreç grubu SIGKILL).
+
+- `seatbelt` (macOS, `sandbox-exec`): ağ yok, fork/exec yok, yalnızca çıktı/scratch klasörüne yazma,
+  başka sürece sinyal yok, `sysctl` ile süreç ortamı okunamaz, POSIX shm adlarının hiçbiri açık değil.
+  Okuma bir izin listesidir: Python çalışma zamanı + venv, `/usr/lib`, `/System/Library`, `/System/Cryptexes`,
+  `/Library/Apple`, `/Library/Fonts`, saat dilimi verisi, birkaç `/dev` düğümü, `read_dirs` ve yazılabilir
+  dizinler. Ev dizini, `/Volumes`, `/tmp`, `/etc`, `/opt`, `/Library/Preferences`, `/private/var/db` (dyld
+  önbelleği ve saat dilimi hariç) okunamaz ve listelenemez.
+  **Kalan açık yollar (gerekçeli):** (1) herhangi bir yolun `stat`/varlık bilgisi (`file-read-metadata`):
+  kapatınca yorumlayıcı yol çözümlemesi başlayamıyor; içerik ve dizin listesi kapalı. (2) `/` dizin listesi
+  (yalnızca üst düzey adlar): dyld bunsuz abort ediyor. (3) `/Library/Fonts`: build123d açılışta tarıyor ve
+  uyarı basıyor. (4) `/usr/lib`, `/System/Library`, `/System/Cryptexes`: dyld paylaşımlı önbelleği ve
+  sistem kütüphaneleri; kullanıcı verisi içermez. (5) `/Library/Apple`, `/private/var/db/dyld`,
+  `/private/var/db/timezone`, `/private/etc/localtime`, `/usr/share/icu`: platform verisi. (6) Python
+  kurulum kökü ve venv tümüyle okunabilir (alt dizin düzeyinde daraltmak, paket yükleme düzenini bozar).
+- `weak` (Linux/Windows, henüz çekirdek yalıtımı yok): yalnızca süreç sınırları. Ağ/dosya/süreç
+  erişimini ENGELLEMEZ. **Varsayılan olarak çalıştırılmaz:** `Build123dBackend()` güçlü sandbox bulamazsa
+  kurulur ama `build` hiçbir şey çalıştırmadan `ok=False` (açıklayıcı `error`) döner, diğer yöntemler
+  `BackendError` fırlatır. Zayıf kip yalnızca `Build123dBackend(allow_weak_sandbox=True)` ile açılır; her
+  `BuildResult.stdout_tail` yine `[sandbox=weak]` ile başlar ve günlüğe uyarı yazılır.
+  (`require_strong_sandbox` kurucu parametresi geriye uyum için durur, varsayılanı `True`; tek başına
+  `False` artık `ValueError` verir.)
+- Her kipte: duvar saati zaman aşımı, süreç ağacı RSS tavanı (varsayılan 2 GB, 20 ms'de bir yoklanır),
+  çocuk süreç tavanı, stdout/stderr kuyruğu sınırlı, ortam değişkenleri sıfırdan kurulur, **disk kotası**:
+  çıktı + scratch toplamı için boyut (`max_disk_mb=1024`) ve girdi sayısı (`max_files=2000`), 50 ms'de bir
+  yoklanır, aşılırsa süreç grubu öldürülür ve `ok=False` ("disk quota") döner (bir yoklama aralığındaki
+  taşma kadar sapma olur; dosya başına tavan ayrıca 512 MB).
+
+Ebeveyn süreç güven sınırı (`build123d_backend.py`, `_safe_fs.py`): ebeveyn, sandbox'ın yazabildiği hiçbir
+yola güvenmez.
+
+- Model kaynağı sandbox'ın yalnızca OKUYABİLDİĞİ ayrı bir geçici dizindedir; `out_dir/model.py` kopyasını
+  sandbox bittikten sonra ebeveyn yazar (`O_EXCL|O_NOFOLLOW`, önce `lstat`). Ebeveynin okuduğu her şey
+  (`result.json`, girdi modeli, PNG/GLB çıktısı) `O_NOFOLLOW|O_NONBLOCK` + `fstat` ile açılır: yalnızca
+  normal, tek bağlantılı, boyutu sınırlı dosya kabul edilir (bağ, FIFO, cihaz, dizin reddedilir; FIFO
+  hiçbir zaman bloklamaz).
+- `build(source, out_dir)` davranışı: `out_dir` yoksa oluşturulur. Varsa gerçek bir dizin (bağ değil) ve ya
+  boş ya da yalnızca önceki build'in normal dosyalarını (`model.py/.step/.stl/.glb`) içeriyor olmalı;
+  onlar silinir. Başka her şey (başka ad, bağ, FIFO, alt dizin) `ok=False` ile reddedilir ve dizine
+  dokunulmaz. Betik `out_dir`'e `model.step` (ve ikinci işçi `model.stl`/`model.glb`) dışında bir şey
+  bırakırsa ya da bunlar normal dosya değilse build `ok=False` olur ve `out_dir` temizlenir.
+- Ayrıştırma sandbox içindedir: STEP/STL/GLB/OBJ/PLY/3MF'i yalnızca işçiler (`_w_analyze.py`,
+  `_w_render.py`: build123d/trimesh/Pillow) okur. Ebeveyn bu kütüphaneleri içe aktarmaz (testle kanıtlı)
+  ve yalnızca işçilerin yazdığı `result.json`'ı ayrıştırır: en çok 1 MiB, `NaN`/`Infinity` reddedilir,
+  alan kümesi ve türleri kesin doğrulanır (bilinmeyen alan, yanlış tür, 5000'den çok özellik, aşırı derin
+  iç içe yapı `ok=False`/`BackendError` olur, çökme olmaz). PNG/GLB ebeveynde yalnızca boyut ve sihirli
+  sayı denetimiyle kopyalanır, içeriği açılmaz.
+
+Render: tek kontak sayfası PNG, GPU/GL gerektirmeyen numpy z-buffer + Pillow (`backends/_w_render.py`).
+Her `build` iki işçi süreç başlatır (betik, sonra STEP'ten ölçüm), ~3 sn sıcak; ana süreç build123d içe aktarmaz.
+Test: `uv run pytest -q tests/backends` (kullanılmayan kip testleri atlanır).

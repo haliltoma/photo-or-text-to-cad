@@ -1,0 +1,8 @@
+{
+  "route": "parametric",
+  "supported": true,
+  "reason": "Tasarım özeti 'parametrik' yolunu seçti. Girdiler: 1 metin.",
+  "inputs": {
+    "text": 1
+  }
+}

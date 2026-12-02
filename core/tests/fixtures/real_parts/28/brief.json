@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "title": "Çukur desenli manşon",
+  "summary": "Dış Ø36, iç Ø28, 40 mm boyunda açık uçlu boru; dış yüzeyde 3 sıra x 12 küresel çukur (R2,5, merkezler dış yüzeyde) ve Z=37'de 6 adet radyal Ø3 delik.",
+  "route": "parametric",
+  "placement": {
+    "description": "Boru ekseni Z, XY merkezi (0,0), Z 0..40; Z yukarı"
+  },
+  "parameters": [
+    {
+      "name": "od",
+      "label": "Dış çap",
+      "dim": {
+        "value": 36.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "id",
+      "label": "İç çap",
+      "dim": {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "length",
+      "label": "Boy",
+      "dim": {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "dimple_r",
+      "label": "Çukur küre yarıçapı",
+      "dim": {
+        "value": 2.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "hole_d",
+      "label": "Radyal delik çapı",
+      "dim": {
+        "value": 3.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "hole_z",
+      "label": "Radyal delik yüksekliği",
+      "dim": {
+        "value": 37.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 36.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 36.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    ],
+    "bbox_min": [
+      -18.0,
+      -18.0,
+      0.0
+    ],
+    "volume_mm3": 14767.7,
+    "volume_tol_rel": 0.02,
+    "solids": 1,
+    "holes": [
+      {
+        "id": "r1",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          18.0,
+          0.0,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "r2",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          9.0,
+          15.588,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          -0.5,
+          -0.866,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "r3",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          -9.0,
+          15.588,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.5,
+          -0.866,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "r4",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          -18.0,
+          0.0,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "r5",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          -9.0,
+          -15.588,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.5,
+          0.866,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "r6",
+        "diameter": {
+          "value": 3.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          9.0,
+          -15.588,
+          37.0
+        ],
+        "position_from": [],
+        "axis": [
+          -0.5,
+          0.866,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      }
+    ],
+    "slots": [],
+    "features_exhaustive": false,
+    "solid_points": [
+      [
+        16.0,
+        0.0,
+        25.0
+      ],
+      [
+        0.0,
+        16.0,
+        5.0
+      ]
+    ],
+    "void_points": [
+      [
+        0.0,
+        0.0,
+        20.0
+      ],
+      [
+        16.0,
+        0.0,
+        37.0
+      ],
+      [
+        17.0,
+        0.0,
+        10.0
+      ],
+      [
+        17.0,
+        4.4,
+        20.0
+      ]
+    ],
+    "sections": [
+      {
+        "id": "z25",
+        "point": [
+          16.0,
+          0.0,
+          25.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 402.12,
+        "tol_rel": 0.03
+      }
+    ],
+    "walls": [
+      {
+        "id": "w1",
+        "origin": [
+          18.0,
+          0.0,
+          25.0
+        ],
+        "direction": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "thickness": {
+          "value": 4.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        }
+      }
+    ],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Kavrama manşonu",
+    "load": null,
+    "fit": "none",
+    "mates_with": null,
+    "material_hint": null,
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [],
+  "open_questions": []
+}

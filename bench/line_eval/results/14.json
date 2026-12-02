@@ -1,0 +1,24 @@
+{
+ "part": "14-fluted-knob",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "analysis_schema": 2,
+  "numeric_verify": 1,
+  "visual_verify": 3
+ },
+ "questions_asked": 4,
+ "bench_pass": false,
+ "bench_checks": {
+  "watertight": "fail",
+  "volume": "not_checked",
+  "bbox": "pass",
+  "solid_points": "not_checked",
+  "void_points": "not_checked"
+ },
+ "images_viewed": 1,
+ "duration_s": 900,
+ "notes": "HAT TAMAMLANAMADI. (1) Brief semasi: sections alanini (id, point, normal, area_mm2) kilavuz anlatmiyor, iki halt ile deneme-yanilma ile ogrendim; yine de bir kesit beklentisi vermem kesit render sayfasi uretmedi (yalniz overview). (2) numeric_verify ilk gonderimde D milli deligi Ø8 kor delik olarak buldu ve ozette olmadigi icin holes.extra verdi: gecerli, benim brifim eksikti (D delik delik olarak listelenmeliydi); brifi duzeltince ayni model gecti (model gonderimi 1). Brifteki Olük sayisi 12 mm diye gosteriliyor (adet icin birim yok): kozmetik. (3) Gorsel dogrulama: alt yuzdeki D delik hicbir gorunumde yok; hole_count/holes_pos_z dürüstçe ok:false -> halt, 11 numarali parcayla ayni YANLIS ALARM kalibi (render alttan bakmiyor, kesit uretilmiyor). rerun build ile kullaniciya visual_review soruldu, Devam et dedim, hat yine halted (waivable: yalniz uygulamadaki kullanici). (4) KACIRILAN HATA: hattin build ciktisi STL (stations/03-build/attempt-5/build/model.stl) bagimsiz hakemce watertight=fail; hat numeric_verify gecti (hacim 11192.5 ~ beklenen 11193.6), mesh_prep istasyonu atlandi, kapi mesh kapaliligini yoklamiyor gibi. Hakem bilgi amacli build STLi uzerinde bir kez calistirildi (teslim yok), bu yuzden silent_error tanimi geregi false ama model/STL aslinda hatali. Olasi neden: Küresel çukur+R3 fillet+olük kesisimleri ya da STL tesellasyon.",
+ "mcp_text_chars": 30624,
+ "silent_error": false
+}

@@ -1,0 +1,1886 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "description": "A file produced or consumed by a station. Files never travel inline.",
+      "properties": {
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "path": {
+          "description": "Path relative to the run directory, POSIX separators",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "station": {
+          "$ref": "#/$defs/StationId"
+        }
+      },
+      "required": [
+        "attempt",
+        "id",
+        "kind",
+        "meta",
+        "path",
+        "sha256",
+        "size_bytes",
+        "station"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "ArtifactKind": {
+      "enum": [
+        "input_text",
+        "input_image",
+        "input_file",
+        "design_brief",
+        "cad_source",
+        "step",
+        "stl",
+        "3mf",
+        "glb",
+        "render",
+        "gcode",
+        "report",
+        "log",
+        "submission"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "AttemptRecord": {
+      "additionalProperties": false,
+      "description": "Immutable evidence of one attempt at a station. Never deleted.",
+      "properties": {
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "current": {
+          "title": "Current",
+          "type": "boolean"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unexpected crash, not a gate failure",
+          "title": "Error"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GateResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Question"
+          },
+          "title": "Questions",
+          "type": "array"
+        },
+        "skipped_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skipped Reason"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/StationStatus"
+        },
+        "waivers": {
+          "items": {
+            "$ref": "#/$defs/Waiver"
+          },
+          "title": "Waivers",
+          "type": "array"
+        },
+        "work": {
+          "items": {
+            "$ref": "#/$defs/WorkRequest"
+          },
+          "title": "Work",
+          "type": "array"
+        }
+      },
+      "required": [
+        "artifact_ids",
+        "attempt",
+        "current",
+        "error",
+        "finished_at",
+        "gate",
+        "questions",
+        "skipped_reason",
+        "started_at",
+        "status",
+        "waivers",
+        "work"
+      ],
+      "title": "AttemptRecord",
+      "type": "object"
+    },
+    "Calibration": {
+      "additionalProperties": false,
+      "description": "User-measured limits of one printer + material; overrides the generic defaults.\n\nBridging, overhang and clearance have no universal thresholds (research 05): these\nvalues come from calibration prints and are stored per (machine, filament).",
+      "properties": {
+        "filament": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "hole_shrink_mm": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Hole Shrink Mm",
+          "type": "number"
+        },
+        "machine": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "max_bridge_mm": {
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Max Bridge Mm",
+          "type": "number"
+        },
+        "max_overhang_deg": {
+          "description": "From vertical",
+          "maximum": 85,
+          "minimum": 20,
+          "title": "Max Overhang Deg",
+          "type": "number"
+        },
+        "measured": {
+          "description": "False = generic defaults, not measured",
+          "title": "Measured",
+          "type": "boolean"
+        },
+        "min_clearance_mm": {
+          "maximum": 2.0,
+          "minimum": 0.05,
+          "title": "Min Clearance Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "filament",
+        "hole_shrink_mm",
+        "machine",
+        "max_bridge_mm",
+        "max_overhang_deg",
+        "measured",
+        "min_clearance_mm"
+      ],
+      "title": "Calibration",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "description": "One measured fact compared against an expectation.",
+      "properties": {
+        "actual": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual"
+        },
+        "expected": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected"
+        },
+        "fix_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Concrete next step for the fixer",
+          "title": "Fix Hint"
+        },
+        "fix_station": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StationId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "description": "Stable id, e.g. 'volume' or 'hole.2.position'",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Short human label shown in the UI",
+          "title": "Label",
+          "type": "string"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why it failed or was not checked",
+          "title": "Message"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/CheckStatus"
+        },
+        "tolerance": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tolerance"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "waivable": {
+          "title": "Waivable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "actual",
+        "expected",
+        "fix_hint",
+        "fix_station",
+        "id",
+        "label",
+        "message",
+        "required",
+        "status",
+        "tolerance",
+        "unit",
+        "waivable"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "CheckStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_checked"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "description": "Append-only log entry. ``seq`` is strictly increasing per run, starting at 1.",
+      "properties": {
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attempt"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "station": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StationId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "$ref": "#/$defs/EventType"
+        }
+      },
+      "required": [
+        "at",
+        "attempt",
+        "payload",
+        "run_id",
+        "seq",
+        "station",
+        "type"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "EventType": {
+      "enum": [
+        "run_created",
+        "run_status",
+        "station_started",
+        "station_progress",
+        "station_finished",
+        "artifact_added",
+        "station_waived",
+        "submission_added",
+        "run_invalidated"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "FeedbackReport": {
+      "additionalProperties": false,
+      "description": "What the slice told us, turned into choices for the user.",
+      "properties": {
+        "filament_g": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Filament G"
+        },
+        "print_time_s": {
+          "title": "Print Time S",
+          "type": "number"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/Suggestion"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "support_fraction": {
+          "description": "Support filament / total filament",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Support Fraction",
+          "type": "number"
+        }
+      },
+      "required": [
+        "filament_g",
+        "print_time_s",
+        "schema_version",
+        "suggestions",
+        "summary",
+        "support_fraction"
+      ],
+      "title": "FeedbackReport",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "approximate": {
+          "title": "Approximate",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Stable id, e.g. 'overhang.2'",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/FindingKind"
+        },
+        "message": {
+          "description": "One sentence, numbers included, user's language",
+          "title": "Message",
+          "type": "string"
+        },
+        "method": {
+          "description": "e.g. 'mesh normals', 'ray thickness sampling'",
+          "title": "Method",
+          "type": "string"
+        },
+        "regions": {
+          "description": "At most 8, largest first",
+          "items": {
+            "$ref": "#/$defs/Region"
+          },
+          "title": "Regions",
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "suggestion_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggestion Ids",
+          "type": "array"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Threshold"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "approximate",
+        "id",
+        "kind",
+        "message",
+        "method",
+        "regions",
+        "severity",
+        "suggestion_ids",
+        "threshold",
+        "unit",
+        "value"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingKind": {
+      "enum": [
+        "build_volume",
+        "thin_wall",
+        "small_feature",
+        "overhang",
+        "bridge",
+        "floating",
+        "bed_contact",
+        "stability",
+        "small_hole",
+        "clearance",
+        "layer_height",
+        "warping",
+        "mesh"
+      ],
+      "title": "FindingKind",
+      "type": "string"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "description": "Outcome of a station's quality gate. Status is derived, never asserted.",
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "summary": {
+          "description": "One sentence; shown in the UI and returned to the AI",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checks",
+        "summary"
+      ],
+      "title": "GateResult",
+      "type": "object"
+    },
+    "InstalledInfo": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "known_bad": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Known Bad"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "smoke_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Smoke At"
+        },
+        "smoke_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Smoke Ok"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verification"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "known_bad",
+        "path",
+        "sha256",
+        "smoke_at",
+        "smoke_ok",
+        "verification",
+        "version"
+      ],
+      "title": "InstalledInfo",
+      "type": "object"
+    },
+    "Orientation": {
+      "additionalProperties": false,
+      "description": "A rigid rotation that puts a chosen face on the bed (then the part is dropped to Z=0).",
+      "properties": {
+        "bed_contact_mm2": {
+          "minimum": 0,
+          "title": "Bed Contact Mm2",
+          "type": "number"
+        },
+        "fits": {
+          "title": "Fits",
+          "type": "boolean"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "label": {
+          "description": "e.g. 'as modelled', 'large flat face down'",
+          "title": "Label",
+          "type": "string"
+        },
+        "overhang_area_mm2": {
+          "minimum": 0,
+          "title": "Overhang Area Mm2",
+          "type": "number"
+        },
+        "reason": {
+          "description": "Why this rank, in one sentence",
+          "title": "Reason",
+          "type": "string"
+        },
+        "rpy_deg": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rpy Deg",
+          "type": "array"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "support_volume_mm3": {
+          "minimum": 0,
+          "title": "Support Volume Mm3",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bed_contact_mm2",
+        "fits",
+        "height_mm",
+        "label",
+        "overhang_area_mm2",
+        "reason",
+        "rpy_deg",
+        "score",
+        "support_volume_mm3"
+      ],
+      "title": "Orientation",
+      "type": "object"
+    },
+    "PrintSetup": {
+      "additionalProperties": false,
+      "description": "Which printer, material and process this run is sliced for.\n\nChosen by the user (in the app) or proposed by the AI and confirmed by the user. The\nline never invents one: without a setup PRINTABILITY asks for it.",
+      "properties": {
+        "bed_type": {
+          "description": "Slicer enum name, e.g. 'Textured PEI Plate'",
+          "title": "Bed Type",
+          "type": "string"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "filament": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "machine": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note"
+        },
+        "process": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bed_type",
+        "confirmed",
+        "filament",
+        "machine",
+        "note",
+        "process",
+        "schema_version"
+      ],
+      "title": "PrintSetup",
+      "type": "object"
+    },
+    "PrintabilityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "$ref": "#/$defs/Calibration"
+        },
+        "chosen": {
+          "$ref": "#/$defs/Orientation"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/$defs/PrinterLimits"
+        },
+        "orientations": {
+          "description": "Best first; at most 6",
+          "items": {
+            "$ref": "#/$defs/Orientation"
+          },
+          "title": "Orientations",
+          "type": "array"
+        },
+        "override_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Override Reasons",
+          "type": "object"
+        },
+        "overrides": {
+          "additionalProperties": true,
+          "title": "Overrides",
+          "type": "object"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "setup": {
+          "$ref": "#/$defs/PrintSetup"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/Suggestion"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calibration",
+        "chosen",
+        "findings",
+        "limits",
+        "orientations",
+        "override_reasons",
+        "overrides",
+        "schema_version",
+        "setup",
+        "suggestions"
+      ],
+      "title": "PrintabilityReport",
+      "type": "object"
+    },
+    "PrinterLimits": {
+      "additionalProperties": false,
+      "description": "Printer facts the printability station needs. Derived from profiles only.",
+      "properties": {
+        "bed_type": {
+          "title": "Bed Type",
+          "type": "string"
+        },
+        "build_volume_mm": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Build Volume Mm",
+          "type": "array"
+        },
+        "layer_height_mm": {
+          "title": "Layer Height Mm",
+          "type": "number"
+        },
+        "line_width_mm": {
+          "title": "Line Width Mm",
+          "type": "number"
+        },
+        "nozzle_diameter_mm": {
+          "title": "Nozzle Diameter Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bed_type",
+        "build_volume_mm",
+        "layer_height_mm",
+        "line_width_mm",
+        "nozzle_diameter_mm"
+      ],
+      "title": "PrinterLimits",
+      "type": "object"
+    },
+    "ProfileKind": {
+      "enum": [
+        "machine",
+        "filament",
+        "process"
+      ],
+      "title": "ProfileKind",
+      "type": "string"
+    },
+    "ProfileRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ProfileKind"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "vendor": {
+          "title": "Vendor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "vendor"
+      ],
+      "title": "ProfileRef",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Run Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "created_at",
+        "id",
+        "name",
+        "run_ids",
+        "schema_version"
+      ],
+      "title": "Project",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "description": "Something only the user can answer; puts the station in WAITING_USER.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "id",
+        "options",
+        "text",
+        "unit"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "description": "Where a finding is, in the oriented model's coordinates (mm).",
+      "properties": {
+        "center": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Center",
+          "type": "array"
+        },
+        "measure": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Measure"
+        },
+        "measure_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Measure Unit"
+        },
+        "size": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Size",
+          "type": "array"
+        }
+      },
+      "required": [
+        "center",
+        "measure",
+        "measure_unit",
+        "size"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "Route": {
+      "description": "How the model is produced (decided by the ROUTE station).",
+      "enum": [
+        "parametric",
+        "image_to_3d",
+        "photogrammetry",
+        "existing_file"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "One trip of one design down the line.",
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "last_event_seq": {
+          "minimum": 0,
+          "title": "Last Event Seq",
+          "type": "integer"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Route"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "stations": {
+          "items": {
+            "$ref": "#/$defs/StationState"
+          },
+          "title": "Stations",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        }
+      },
+      "required": [
+        "created_at",
+        "id",
+        "last_event_seq",
+        "project_id",
+        "revision",
+        "route",
+        "schema_version",
+        "stations",
+        "status"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "RunStatus": {
+      "enum": [
+        "idle",
+        "running",
+        "halted",
+        "waiting_user",
+        "waiting_agent",
+        "completed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "SetResult": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "mismatches": {
+          "items": {
+            "$ref": "#/$defs/SettingMismatch"
+          },
+          "title": "Mismatches",
+          "type": "array"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SliceReport"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "number"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "label",
+        "mismatches",
+        "ok",
+        "report",
+        "seconds",
+        "why"
+      ],
+      "title": "SetResult",
+      "type": "object"
+    },
+    "SettingMismatch": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "title": "Actual"
+        },
+        "expected": {
+          "title": "Expected"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actual",
+        "expected",
+        "key"
+      ],
+      "title": "SettingMismatch",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "blocking",
+        "needs_setting",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SliceDoc": {
+      "additionalProperties": false,
+      "description": "``slice.json``: what the slice did and what was checked, as later stations read it.",
+      "properties": {
+        "bed_type": {
+          "title": "Bed Type",
+          "type": "string"
+        },
+        "filament": {
+          "title": "Filament",
+          "type": "string"
+        },
+        "gcode_sha256": {
+          "title": "Gcode Sha256",
+          "type": "string"
+        },
+        "height_mm": {
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "layer_height_mm": {
+          "title": "Layer Height Mm",
+          "type": "number"
+        },
+        "machine": {
+          "title": "Machine",
+          "type": "string"
+        },
+        "mismatches": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Mismatches",
+          "type": "array"
+        },
+        "orientation_rpy_deg": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Orientation Rpy Deg"
+        },
+        "override_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Override Reasons",
+          "type": "object"
+        },
+        "overrides": {
+          "additionalProperties": true,
+          "title": "Overrides",
+          "type": "object"
+        },
+        "process": {
+          "title": "Process",
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/SliceReport"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "slicer_version": {
+          "title": "Slicer Version",
+          "type": "string"
+        },
+        "stl_sha256": {
+          "title": "Stl Sha256",
+          "type": "string"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bed_type",
+        "filament",
+        "gcode_sha256",
+        "height_mm",
+        "layer_height_mm",
+        "machine",
+        "mismatches",
+        "orientation_rpy_deg",
+        "override_reasons",
+        "overrides",
+        "process",
+        "report",
+        "schema_version",
+        "slicer_version",
+        "stl_sha256",
+        "verified",
+        "warnings"
+      ],
+      "title": "SliceDoc",
+      "type": "object"
+    },
+    "SliceReport": {
+      "additionalProperties": false,
+      "properties": {
+        "effective": {
+          "additionalProperties": true,
+          "title": "Effective",
+          "type": "object"
+        },
+        "filament_g": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Filament G"
+        },
+        "filament_mm": {
+          "title": "Filament Mm",
+          "type": "number"
+        },
+        "layers": {
+          "title": "Layers",
+          "type": "integer"
+        },
+        "print_time_s": {
+          "title": "Print Time S",
+          "type": "number"
+        },
+        "support_filament_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Support Filament Mm"
+        },
+        "support_used": {
+          "title": "Support Used",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "effective",
+        "filament_g",
+        "filament_mm",
+        "layers",
+        "print_time_s",
+        "support_filament_mm",
+        "support_used",
+        "warnings"
+      ],
+      "title": "SliceReport",
+      "type": "object"
+    },
+    "SlicerStatus": {
+      "properties": {
+        "active": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active"
+        },
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        },
+        "installed": {
+          "items": {
+            "$ref": "#/$defs/InstalledInfo"
+          },
+          "title": "Installed",
+          "type": "array"
+        },
+        "known_bad": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Known Bad",
+          "type": "object"
+        },
+        "last_activation_error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Activation Error"
+        },
+        "last_smoke": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SmokeRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "platform_tested": {
+          "title": "Platform Tested",
+          "type": "boolean"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "active",
+        "engine",
+        "installed",
+        "known_bad",
+        "last_activation_error",
+        "last_smoke",
+        "platform",
+        "platform_tested",
+        "previous",
+        "warnings"
+      ],
+      "title": "SlicerStatus",
+      "type": "object"
+    },
+    "SmokeRecord": {
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "result": {
+          "$ref": "#/$defs/SmokeResult"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "ok",
+        "result",
+        "version"
+      ],
+      "title": "SmokeRecord",
+      "type": "object"
+    },
+    "SmokeResult": {
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "golden_against": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Golden Against"
+        },
+        "golden_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Golden Warnings",
+          "type": "array"
+        },
+        "inconclusive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inconclusive"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "profile_tag": {
+          "title": "Profile Tag",
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/$defs/SetResult"
+          },
+          "title": "Sets",
+          "type": "array"
+        },
+        "slicer_version": {
+          "title": "Slicer Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "golden_against",
+        "golden_warnings",
+        "inconclusive",
+        "ok",
+        "profile_tag",
+        "sets",
+        "slicer_version"
+      ],
+      "title": "SmokeResult",
+      "type": "object"
+    },
+    "StationId": {
+      "description": "The eleven stations, in line order.",
+      "enum": [
+        "intake",
+        "analysis",
+        "route",
+        "build",
+        "numeric_verify",
+        "visual_verify",
+        "mesh_prep",
+        "printability",
+        "slice",
+        "feedback",
+        "deliver"
+      ],
+      "title": "StationId",
+      "type": "string"
+    },
+    "StationState": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/AttemptRecord"
+          },
+          "title": "Attempts",
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/StationId"
+        },
+        "status": {
+          "$ref": "#/$defs/StationStatus"
+        }
+      },
+      "required": [
+        "attempts",
+        "id",
+        "status"
+      ],
+      "title": "StationState",
+      "type": "object"
+    },
+    "StationStatus": {
+      "enum": [
+        "pending",
+        "running",
+        "passed",
+        "passed_waived",
+        "failed",
+        "waiting_user",
+        "waiting_agent",
+        "skipped"
+      ],
+      "title": "StationStatus",
+      "type": "string"
+    },
+    "Suggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "change": {
+          "additionalProperties": true,
+          "title": "Change",
+          "type": "object"
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effect"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/SuggestionKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "why": {
+          "description": "The measured finding(s) this answers",
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "applied",
+        "change",
+        "effect",
+        "id",
+        "kind",
+        "title",
+        "why"
+      ],
+      "title": "Suggestion",
+      "type": "object"
+    },
+    "SuggestionKind": {
+      "enum": [
+        "setting",
+        "orientation",
+        "design",
+        "calibrate"
+      ],
+      "title": "SuggestionKind",
+      "type": "string"
+    },
+    "Waiver": {
+      "additionalProperties": false,
+      "description": "A user's recorded decision to accept one non-passing check. Only a human waives:\nthis is exposed to the UI, never to the AI tools.",
+      "properties": {
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the user accepted it, in their words",
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "check_id",
+        "reason"
+      ],
+      "title": "Waiver",
+      "type": "object"
+    },
+    "WorkKind": {
+      "enum": [
+        "design_brief",
+        "model_source",
+        "visual_verdict",
+        "other"
+      ],
+      "title": "WorkKind",
+      "type": "string"
+    },
+    "WorkRequest": {
+      "additionalProperties": false,
+      "description": "Work a station needs from the AI; puts the station in WAITING_AGENT.",
+      "properties": {
+        "id": {
+          "description": "Stable per station",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "instructions": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/WorkKind"
+        }
+      },
+      "required": [
+        "id",
+        "instructions",
+        "kind"
+      ],
+      "title": "WorkRequest",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Generated from cadai_core.contracts by app/scripts/dump_schema.py",
+  "title": "CadaiWireContracts"
+}

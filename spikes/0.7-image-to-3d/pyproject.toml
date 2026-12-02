@@ -1,0 +1,22 @@
+[project]
+name = "image-to-3d-spike"
+version = "0.0.1"
+description = "Spike 0.7: local open-weight image-to-3D on Apple Silicon (MLX)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mlx",
+  "mlx-arsenal",
+  "safetensors",
+  "numpy",
+  "pillow",
+  "trimesh",
+  "networkx",
+  "scikit-image",
+  "pymcubes",
+  "scipy",
+  "huggingface_hub",
+  "matplotlib",
+  "rembg",
+  "onnxruntime",
+  "psutil",
+]

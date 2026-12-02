@@ -1,0 +1,110 @@
+{
+ "part": "04-cable-clip",
+ "units": "mm",
+ "volume": {
+  "value": 1007.997,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-10.0, -16.0, 0.0],
+  "max": [10.0, 5.1962, 8.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [2.6, -11.0, 1.5],
+   "label": "screw hole rim 0"
+  },
+  {
+   "p": [-2.6, -11.0, 1.5],
+   "label": "screw hole rim 1"
+  },
+  {
+   "p": [0.0, -8.4, 1.5],
+   "label": "screw hole rim 2"
+  },
+  {
+   "p": [0.0, -13.6, 1.5],
+   "label": "screw hole rim 3"
+  },
+  {
+   "p": [-5.0, 0.0, 4.0],
+   "label": "ring wall -x"
+  },
+  {
+   "p": [5.0, 0.0, 4.0],
+   "label": "ring wall +x"
+  },
+  {
+   "p": [0.0, -5.0, 6.0],
+   "label": "ring wall -y"
+  },
+  {
+   "p": [8.0, -10.0, 1.5],
+   "label": "tab +x"
+  },
+  {
+   "p": [-8.0, -10.0, 1.5],
+   "label": "tab -x"
+  },
+  {
+   "p": [4.5, 3.0, 4.0],
+   "label": "ring wall near slot"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, -11.0, 1.5],
+   "label": "screw hole axis"
+  },
+  {
+   "p": [1.4, -11.0, 1.5],
+   "label": "screw hole inner 0"
+  },
+  {
+   "p": [-1.4, -11.0, 1.5],
+   "label": "screw hole inner 1"
+  },
+  {
+   "p": [0.0, -9.6, 1.5],
+   "label": "screw hole inner 2"
+  },
+  {
+   "p": [0.0, -12.4, 1.5],
+   "label": "screw hole inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 4.0],
+   "label": "bore"
+  },
+  {
+   "p": [0.0, 2.0, 4.0],
+   "label": "bore +y"
+  },
+  {
+   "p": [0.0, 5.0, 4.0],
+   "label": "slot"
+  },
+  {
+   "p": [0.0, 5.0, 7.0],
+   "label": "slot upper"
+  },
+  {
+   "p": [8.0, -10.0, 5.0],
+   "label": "above tab"
+  },
+  {
+   "p": [0.0, 0.0, 9.5],
+   "label": "above ring"
+  }
+ ],
+ "meta": {
+  "level": "easy",
+  "brep_volume": 1007.997,
+  "stl_volume": 1007.972,
+  "stl_vs_brep_rel": -2.5e-05,
+  "analytic_volume": 1007.997,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

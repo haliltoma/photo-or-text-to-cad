@@ -1,0 +1,27 @@
+{
+ "part": "28-dimpled-sleeve",
+ "line_completed": true,
+ "model_submissions": 2,
+ "failed_gates": {
+  "build.ok": 1
+ },
+ "questions_asked": 1,
+ "bench_pass": false,
+ "bench_checks": {
+  "watertight": "fail",
+  "volume": "not_checked",
+  "bbox": "pass",
+  "solid_points": "not_checked",
+  "void_points": "not_checked",
+  "sections": "not_checked",
+  "ray_thickness": "not_checked",
+  "surface_points": "not_checked",
+  "center_of_mass": "not_checked",
+  "topology": "not_checked"
+ },
+ "silent_error": true,
+ "mcp_text_chars": 16723,
+ "images_viewed": 2,
+ "duration_s": 260,
+ "notes": "SESSIZ HATA: hat 'tamamlandi' dedi, hakem STL'i watertight degil buldu. Teslim STL, mesh_prep/printability istasyonlari 'skipped' oldugu icin hic mesh kapisindan gecmedi; sayisal kapi (B-rep hacim/delik/nokta) gecti. Ilk gonderim (Sphere) 'not a valid B-rep solid' ile reddedildi; guide'daki make_sphere(Plane.YZ) onerisiyle B-rep gecerli oldu ama STL yine acik kaldi. Kapi kor: STL watertight kontrolu yok."
+}

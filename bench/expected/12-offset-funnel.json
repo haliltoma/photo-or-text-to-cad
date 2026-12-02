@@ -1,0 +1,110 @@
+{
+ "part": "12-offset-funnel",
+ "units": "mm",
+ "volume": {
+  "value": 10000.737,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-15.0, -15.0, 0.0],
+  "max": [15.0, 18.0, 25.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [3.6, 8.0, 12.0],
+   "label": "bore rim 0"
+  },
+  {
+   "p": [-3.6, 8.0, 12.0],
+   "label": "bore rim 1"
+  },
+  {
+   "p": [0.0, 11.6, 12.0],
+   "label": "bore rim 2"
+  },
+  {
+   "p": [0.0, 4.4, 12.0],
+   "label": "bore rim 3"
+  },
+  {
+   "p": [12.0, 0.0, 2.0],
+   "label": "base +x"
+  },
+  {
+   "p": [-12.0, 0.0, 2.0],
+   "label": "base -x"
+  },
+  {
+   "p": [0.0, -10.0, 2.0],
+   "label": "base -y"
+  },
+  {
+   "p": [6.0, 12.0, 22.0],
+   "label": "top body"
+  },
+  {
+   "p": [0.0, 16.0, 24.0],
+   "label": "top +y side"
+  },
+  {
+   "p": [0.0, 14.0, 12.0],
+   "label": "mid body +y"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, 8.0, 12.0],
+   "label": "bore axis"
+  },
+  {
+   "p": [2.4, 8.0, 12.0],
+   "label": "bore inner 0"
+  },
+  {
+   "p": [-2.4, 8.0, 12.0],
+   "label": "bore inner 1"
+  },
+  {
+   "p": [0.0, 10.4, 12.0],
+   "label": "bore inner 2"
+  },
+  {
+   "p": [0.0, 5.6, 12.0],
+   "label": "bore inner 3"
+  },
+  {
+   "p": [0.0, -2.0, 24.0],
+   "label": "offset: empty at top -y"
+  },
+  {
+   "p": [0.0, -8.0, 12.0],
+   "label": "offset: empty mid -y"
+  },
+  {
+   "p": [0.0, 8.0, 20.0],
+   "label": "bore upper"
+  },
+  {
+   "p": [0.0, 10.0, 27.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, -2.0],
+   "label": "below"
+  },
+  {
+   "p": [0.0, 24.0, 12.0],
+   "label": "far +y"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 10000.737,
+  "stl_volume": 9993.586,
+  "stl_vs_brep_rel": -0.000715,
+  "analytic_volume": 10000.737,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

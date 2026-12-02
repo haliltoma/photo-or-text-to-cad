@@ -1,0 +1,24 @@
+{
+ "part": "16-handle-sweep",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "mcp_text_chars": 10648,
+ "images_viewed": 2,
+ "duration_s": 35,
+ "unseen_items": [],
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "visual_seconds": 10,
+ "notes": "Kontrol grubu: sorunsuz. Sweep Pappus ile hesaplanan hacimle (7165.3) birebir tuttu. top gorunumunde ic iki delik telin altinda kalip gorunmuyor; iso ve kesit sayfasinda goruldu, unseen gerekmedi. Kontrol listesi dolu telde bos kavite aramiyor ama \"cavity\" maddesi yine de istendi (solid kesit).",
+ "silent_error": false
+}

@@ -1,0 +1,27 @@
+{
+ "part": "24-m3-countersunk-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify:holes.extra (uzun delik uçları)": 1
+ },
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "center_of_mass": "pass",
+  "topology": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 18165,
+ "images_viewed": 2,
+ "duration_s": 94,
+ "notes": "YANLIŞ ALARM: model doğruydu; numeric_verify uzun deliğin (oblong) iki yarım silindir ucunu 'fazladan delik Ø5.5 (25,±4,3)' saydı (holes.extra). Çözüm brife uç yarım dairelerini iki ayrı delik olarak yazmak (slot_end_a/b); bu, kullanıcıya gösterilen özeti ve 'hole_count 5' kontrol maddesini gerçeği yansıtmayacak biçimde şişirdi. Yani oluk/uzun delik gibi parçalı silindirik yüzeyler delik sınıflandırıcısına takılıyor (21'deki menteşe oluğu ile aynı kök neden). Kılavuzda uzun delik/oluk için ifade yolu yok. Brif ile model arasındaki hata Z konumu: ölçülen merkez Z=3 (kalınlığın ortası), brifte giriş yüzü Z=6; kapı bu fark için şikayet etmedi (eksen boyunca konum toleransı yok). Altıgen cep yönü (köşeler X ekseninde) hiçbir hat kapısınca doğrulanmıyor (yalnız hakem 'sections'/'surface_points' ile bakar); benim katı nokta ayırt edici seçimimle dolaylı korunuyor. Model gönderimi 1, brif gönderimi 2."
+}

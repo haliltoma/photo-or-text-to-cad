@@ -1,0 +1,34 @@
+{
+ "part": "28-dimpled-sleeve",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "center_of_mass": "pass",
+  "topology": "pass"
+ },
+ "mcp_text_chars": 15839,
+ "images_viewed": 4,
+ "duration_s": 110,
+ "unseen_items": [
+  "holes_oblique",
+  "holes_oblique_2",
+  "holes_oblique_3",
+  "holes_oblique_4"
+ ],
+ "followup_rounds": 1,
+ "render_sheets": 4,
+ "visual_seconds": 25,
+ "notes": "Ilk gonderimde tum kapilar gecti. Kontrol listesi benim brief ozelliklerimden turetildi: 36 kuresel cukur brief delik listesinde olmadigi icin gorsel kontrol listesinde HIC yer almadi (cukurlar yalniz shape maddesinde dolayli; cukur deseni sayisal olarak yalniz hacim/duvar/nokta ile korunuyor). Radyal deliklerden 4 tanesi hat tarafindan oblique diye etiketlendi (eksene paralel olmayan her delik), unseen verdim; followup axis+cut sheetleri acik gosterdi (axis gorunumunde tam beyaz daire), hepsi true. Kesit gorunumu dogrudan kontrol listesine dahil (cavity). Gercek dimple tum 36 sayisi/konumu kimse tarafindan gorsel dogrulanmadi (benim shape true dedigim disinda).",
+ "silent_error": false
+}

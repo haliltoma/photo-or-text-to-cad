@@ -1,0 +1,262 @@
+{
+ "part": "08-enclosure-lid",
+ "units": "mm",
+ "volume": {
+  "value": 5100.135,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 5.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [24.2, 12.0, 1.0],
+   "label": "screw hole 0 rim 0"
+  },
+  {
+   "p": [19.8, 12.0, 1.0],
+   "label": "screw hole 0 rim 1"
+  },
+  {
+   "p": [22.0, 14.2, 1.0],
+   "label": "screw hole 0 rim 2"
+  },
+  {
+   "p": [22.0, 9.8, 1.0],
+   "label": "screw hole 0 rim 3"
+  },
+  {
+   "p": [-19.8, 12.0, 1.0],
+   "label": "screw hole 1 rim 0"
+  },
+  {
+   "p": [-24.2, 12.0, 1.0],
+   "label": "screw hole 1 rim 1"
+  },
+  {
+   "p": [-22.0, 14.2, 1.0],
+   "label": "screw hole 1 rim 2"
+  },
+  {
+   "p": [-22.0, 9.8, 1.0],
+   "label": "screw hole 1 rim 3"
+  },
+  {
+   "p": [24.2, -12.0, 1.0],
+   "label": "screw hole 2 rim 0"
+  },
+  {
+   "p": [19.8, -12.0, 1.0],
+   "label": "screw hole 2 rim 1"
+  },
+  {
+   "p": [22.0, -9.8, 1.0],
+   "label": "screw hole 2 rim 2"
+  },
+  {
+   "p": [22.0, -14.2, 1.0],
+   "label": "screw hole 2 rim 3"
+  },
+  {
+   "p": [-19.8, -12.0, 1.0],
+   "label": "screw hole 3 rim 0"
+  },
+  {
+   "p": [-24.2, -12.0, 1.0],
+   "label": "screw hole 3 rim 1"
+  },
+  {
+   "p": [-22.0, -9.8, 1.0],
+   "label": "screw hole 3 rim 2"
+  },
+  {
+   "p": [-22.0, -14.2, 1.0],
+   "label": "screw hole 3 rim 3"
+  },
+  {
+   "p": [0.0, -3.0, 1.0],
+   "label": "between slots"
+  },
+  {
+   "p": [0.0, 3.0, 1.0],
+   "label": "between slots 2"
+  },
+  {
+   "p": [12.0, 0.0, 1.0],
+   "label": "beyond slot end"
+  },
+  {
+   "p": [-12.0, 0.0, 1.0],
+   "label": "beyond slot end 2"
+  },
+  {
+   "p": [0.0, 18.5, 1.0],
+   "label": "plate outer strip"
+  },
+  {
+   "p": [0.0, 17.2, 3.5],
+   "label": "lip +y"
+  },
+  {
+   "p": [0.0, -17.2, 3.5],
+   "label": "lip -y"
+  },
+  {
+   "p": [27.2, 0.0, 3.5],
+   "label": "lip +x"
+  },
+  {
+   "p": [-27.2, 0.0, 3.5],
+   "label": "lip -x"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [22.0, 12.0, 1.0],
+   "label": "screw hole 0 axis"
+  },
+  {
+   "p": [23.0, 12.0, 1.0],
+   "label": "screw hole 0 inner 0"
+  },
+  {
+   "p": [21.0, 12.0, 1.0],
+   "label": "screw hole 0 inner 1"
+  },
+  {
+   "p": [22.0, 13.0, 1.0],
+   "label": "screw hole 0 inner 2"
+  },
+  {
+   "p": [22.0, 11.0, 1.0],
+   "label": "screw hole 0 inner 3"
+  },
+  {
+   "p": [-22.0, 12.0, 1.0],
+   "label": "screw hole 1 axis"
+  },
+  {
+   "p": [-21.0, 12.0, 1.0],
+   "label": "screw hole 1 inner 0"
+  },
+  {
+   "p": [-23.0, 12.0, 1.0],
+   "label": "screw hole 1 inner 1"
+  },
+  {
+   "p": [-22.0, 13.0, 1.0],
+   "label": "screw hole 1 inner 2"
+  },
+  {
+   "p": [-22.0, 11.0, 1.0],
+   "label": "screw hole 1 inner 3"
+  },
+  {
+   "p": [22.0, -12.0, 1.0],
+   "label": "screw hole 2 axis"
+  },
+  {
+   "p": [23.0, -12.0, 1.0],
+   "label": "screw hole 2 inner 0"
+  },
+  {
+   "p": [21.0, -12.0, 1.0],
+   "label": "screw hole 2 inner 1"
+  },
+  {
+   "p": [22.0, -11.0, 1.0],
+   "label": "screw hole 2 inner 2"
+  },
+  {
+   "p": [22.0, -13.0, 1.0],
+   "label": "screw hole 2 inner 3"
+  },
+  {
+   "p": [-22.0, -12.0, 1.0],
+   "label": "screw hole 3 axis"
+  },
+  {
+   "p": [-21.0, -12.0, 1.0],
+   "label": "screw hole 3 inner 0"
+  },
+  {
+   "p": [-23.0, -12.0, 1.0],
+   "label": "screw hole 3 inner 1"
+  },
+  {
+   "p": [-22.0, -11.0, 1.0],
+   "label": "screw hole 3 inner 2"
+  },
+  {
+   "p": [-22.0, -13.0, 1.0],
+   "label": "screw hole 3 inner 3"
+  },
+  {
+   "p": [0.0, -6.0, 1.0],
+   "label": "slot -6"
+  },
+  {
+   "p": [9.0, -6.0, 1.0],
+   "label": "slot -6 end +"
+  },
+  {
+   "p": [-9.0, -6.0, 1.0],
+   "label": "slot -6 end -"
+  },
+  {
+   "p": [0.0, 0.0, 1.0],
+   "label": "slot 0"
+  },
+  {
+   "p": [9.0, 0.0, 1.0],
+   "label": "slot 0 end +"
+  },
+  {
+   "p": [-9.0, 0.0, 1.0],
+   "label": "slot 0 end -"
+  },
+  {
+   "p": [0.0, 6.0, 1.0],
+   "label": "slot 6"
+  },
+  {
+   "p": [9.0, 6.0, 1.0],
+   "label": "slot 6 end +"
+  },
+  {
+   "p": [-9.0, 6.0, 1.0],
+   "label": "slot 6 end -"
+  },
+  {
+   "p": [0.0, 12.0, 3.5],
+   "label": "inside lip"
+  },
+  {
+   "p": [29.0, 0.0, 3.5],
+   "label": "outside lip +x"
+  },
+  {
+   "p": [0.0, 19.0, 3.5],
+   "label": "outside lip +y"
+  },
+  {
+   "p": [0.0, 0.0, 6.0],
+   "label": "above"
+  },
+  {
+   "p": [-29.0, 0.0, 3.5],
+   "label": "outside lip -x"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 5100.135,
+  "stl_volume": 5100.127,
+  "stl_vs_brep_rel": -1e-06,
+  "analytic_volume": 5100.135,
+  "analytic_vs_brep_rel": 0.0
+ }
+}

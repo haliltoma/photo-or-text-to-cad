@@ -1,0 +1,6 @@
+allowBuilds:
+  electron: true
+  esbuild: true
+  node-pty: true
+minimumReleaseAgeExclude:
+  - globals@17.15.0

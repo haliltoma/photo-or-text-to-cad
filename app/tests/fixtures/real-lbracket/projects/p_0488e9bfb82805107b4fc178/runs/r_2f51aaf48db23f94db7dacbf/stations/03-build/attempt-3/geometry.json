@@ -1,0 +1,210 @@
+{
+  "measurements": {
+    "volume_mm3": 16545.53099505922,
+    "area_mm2": 9538.960168588095,
+    "bbox_min": [
+      0.0,
+      -4.996003610812499e-16,
+      0.0
+    ],
+    "bbox_max": [
+      60.0,
+      40.0,
+      34.0
+    ],
+    "solids": 1,
+    "mesh_watertight": true,
+    "center_of_mass": [
+      29.99999999999995,
+      12.243968778420168,
+      9.24396877842017
+    ]
+  },
+  "features": [
+    {
+      "kind": "cylinder_hole",
+      "origin": [
+        15.0,
+        2.0000000000000053,
+        22.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 2.25,
+      "depth_mm": 4.0
+    },
+    {
+      "kind": "cylinder_hole",
+      "origin": [
+        15.0,
+        28.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius_mm": 2.25,
+      "depth_mm": 4.0
+    },
+    {
+      "kind": "cylinder_hole",
+      "origin": [
+        45.0,
+        2.0000000000000053,
+        22.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 2.25,
+      "depth_mm": 4.0
+    },
+    {
+      "kind": "cylinder_hole",
+      "origin": [
+        45.0,
+        28.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius_mm": 2.25,
+      "depth_mm": 4.0
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        30.0,
+        19.892547110975297,
+        0.0
+      ],
+      "axis": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        30.0,
+        21.910322090389563,
+        4.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        29.999999999999996,
+        0.0,
+        16.920802802901743
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        30.0,
+        4.0,
+        18.946031929441958
+      ],
+      "axis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        0.0,
+        12.285714285714285,
+        9.285714285714288
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        60.0,
+        12.285714285714285,
+        9.285714285714288
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        30.0,
+        40.0,
+        2.0
+      ],
+      "axis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    },
+    {
+      "kind": "plane",
+      "origin": [
+        30.0,
+        2.0,
+        34.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius_mm": null,
+      "depth_mm": null
+    }
+  ],
+  "params": {
+    "hole_x": 15.0,
+    "base_hole_y": 28.0,
+    "flange_hole_z": 22.0
+  }
+}

@@ -1,0 +1,4 @@
+build123d
+trimesh
+manifold3d
+lib3mf

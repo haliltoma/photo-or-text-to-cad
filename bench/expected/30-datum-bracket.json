@@ -1,0 +1,1223 @@
+{
+ "part": "30-datum-bracket",
+ "units": "mm",
+ "volume": {
+  "value": 39844.625,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-45.0, -0.0, 0.0],
+  "max": [55.0, 40.0, 34.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [-30.9, 34.0, 3.0],
+   "label": "base hole 0 rim 0"
+  },
+  {
+   "p": [-37.1, 34.0, 3.0],
+   "label": "base hole 0 rim 1"
+  },
+  {
+   "p": [-34.0, 37.1, 3.0],
+   "label": "base hole 0 rim 2"
+  },
+  {
+   "p": [-34.0, 30.9, 3.0],
+   "label": "base hole 0 rim 3"
+  },
+  {
+   "p": [-17.3, 34.0, 3.0],
+   "label": "base hole 1 rim 0"
+  },
+  {
+   "p": [-23.5, 34.0, 3.0],
+   "label": "base hole 1 rim 1"
+  },
+  {
+   "p": [-20.4, 37.1, 3.0],
+   "label": "base hole 1 rim 2"
+  },
+  {
+   "p": [-20.4, 30.9, 3.0],
+   "label": "base hole 1 rim 3"
+  },
+  {
+   "p": [-3.7, 34.0, 3.0],
+   "label": "base hole 2 rim 0"
+  },
+  {
+   "p": [-9.9, 34.0, 3.0],
+   "label": "base hole 2 rim 1"
+  },
+  {
+   "p": [-6.8, 37.1, 3.0],
+   "label": "base hole 2 rim 2"
+  },
+  {
+   "p": [-6.8, 30.9, 3.0],
+   "label": "base hole 2 rim 3"
+  },
+  {
+   "p": [9.9, 34.0, 3.0],
+   "label": "base hole 3 rim 0"
+  },
+  {
+   "p": [3.7, 34.0, 3.0],
+   "label": "base hole 3 rim 1"
+  },
+  {
+   "p": [6.8, 37.1, 3.0],
+   "label": "base hole 3 rim 2"
+  },
+  {
+   "p": [6.8, 30.9, 3.0],
+   "label": "base hole 3 rim 3"
+  },
+  {
+   "p": [23.5, 34.0, 3.0],
+   "label": "base hole 4 rim 0"
+  },
+  {
+   "p": [17.3, 34.0, 3.0],
+   "label": "base hole 4 rim 1"
+  },
+  {
+   "p": [20.4, 37.1, 3.0],
+   "label": "base hole 4 rim 2"
+  },
+  {
+   "p": [20.4, 30.9, 3.0],
+   "label": "base hole 4 rim 3"
+  },
+  {
+   "p": [37.1, 34.0, 3.0],
+   "label": "base hole 5 rim 0"
+  },
+  {
+   "p": [30.9, 34.0, 3.0],
+   "label": "base hole 5 rim 1"
+  },
+  {
+   "p": [34.0, 37.1, 3.0],
+   "label": "base hole 5 rim 2"
+  },
+  {
+   "p": [34.0, 30.9, 3.0],
+   "label": "base hole 5 rim 3"
+  },
+  {
+   "p": [-18.4, 3.0, 22.0],
+   "label": "wall hole 0 rim 0"
+  },
+  {
+   "p": [-25.6, 3.0, 22.0],
+   "label": "wall hole 0 rim 1"
+  },
+  {
+   "p": [-22.0, 3.0, 25.6],
+   "label": "wall hole 0 rim 2"
+  },
+  {
+   "p": [-22.0, 3.0, 18.4],
+   "label": "wall hole 0 rim 3"
+  },
+  {
+   "p": [3.6, 3.0, 22.0],
+   "label": "wall hole 1 rim 0"
+  },
+  {
+   "p": [-3.6, 3.0, 22.0],
+   "label": "wall hole 1 rim 1"
+  },
+  {
+   "p": [0.0, 3.0, 25.6],
+   "label": "wall hole 1 rim 2"
+  },
+  {
+   "p": [0.0, 3.0, 18.4],
+   "label": "wall hole 1 rim 3"
+  },
+  {
+   "p": [25.6, 3.0, 22.0],
+   "label": "wall hole 2 rim 0"
+  },
+  {
+   "p": [18.4, 3.0, 22.0],
+   "label": "wall hole 2 rim 1"
+  },
+  {
+   "p": [22.0, 3.0, 25.6],
+   "label": "wall hole 2 rim 2"
+  },
+  {
+   "p": [22.0, 3.0, 18.4],
+   "label": "wall hole 2 rim 3"
+  },
+  {
+   "p": [5.6, 20.0, 10.0],
+   "label": "centre hole rim 0"
+  },
+  {
+   "p": [-5.6, 20.0, 10.0],
+   "label": "centre hole rim 1"
+  },
+  {
+   "p": [0.0, 25.6, 10.0],
+   "label": "centre hole rim 2"
+  },
+  {
+   "p": [0.0, 14.4, 10.0],
+   "label": "centre hole rim 3"
+  },
+  {
+   "p": [2.3, 29.0, 10.0],
+   "label": "pcd hole 0 rim 0"
+  },
+  {
+   "p": [-2.3, 29.0, 10.0],
+   "label": "pcd hole 0 rim 1"
+  },
+  {
+   "p": [0.0, 31.3, 10.0],
+   "label": "pcd hole 0 rim 2"
+  },
+  {
+   "p": [0.0, 26.7, 10.0],
+   "label": "pcd hole 0 rim 3"
+  },
+  {
+   "p": [-5.4942, 15.5, 10.0],
+   "label": "pcd hole 1 rim 0"
+  },
+  {
+   "p": [-10.0942, 15.5, 10.0],
+   "label": "pcd hole 1 rim 1"
+  },
+  {
+   "p": [-7.7942, 17.8, 10.0],
+   "label": "pcd hole 1 rim 2"
+  },
+  {
+   "p": [-7.7942, 13.2, 10.0],
+   "label": "pcd hole 1 rim 3"
+  },
+  {
+   "p": [10.0942, 15.5, 10.0],
+   "label": "pcd hole 2 rim 0"
+  },
+  {
+   "p": [5.4942, 15.5, 10.0],
+   "label": "pcd hole 2 rim 1"
+  },
+  {
+   "p": [7.7942, 17.8, 10.0],
+   "label": "pcd hole 2 rim 2"
+  },
+  {
+   "p": [7.7942, 13.2, 10.0],
+   "label": "pcd hole 2 rim 3"
+  },
+  {
+   "p": [53.1, 18.0, 3.0],
+   "label": "tab hole rim 0"
+  },
+  {
+   "p": [46.9, 18.0, 3.0],
+   "label": "tab hole rim 1"
+  },
+  {
+   "p": [50.0, 21.1, 3.0],
+   "label": "tab hole rim 2"
+  },
+  {
+   "p": [50.0, 14.9, 3.0],
+   "label": "tab hole rim 3"
+  },
+  {
+   "p": [0.0, 3.0, 10.0],
+   "label": "wall low"
+  },
+  {
+   "p": [30.0, 10.0, 8.0],
+   "label": "gusset +x"
+  },
+  {
+   "p": [-30.0, 10.0, 8.0],
+   "label": "gusset -x"
+  },
+  {
+   "p": [-40.0, 20.0, 3.0],
+   "label": "base -x"
+  },
+  {
+   "p": [40.0, 30.0, 3.0],
+   "label": "base +x"
+  },
+  {
+   "p": [50.0, 14.0, 3.0],
+   "label": "tab"
+  },
+  {
+   "p": [9.83, 25.68, 10.0],
+   "label": "boss ring"
+  },
+  {
+   "p": [-9.83, 25.68, 10.0],
+   "label": "boss ring 2"
+  },
+  {
+   "p": [0.0, 10.5, 10.0],
+   "label": "boss ring front"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [-34.0, 34.0, 3.0],
+   "label": "base hole 0 axis"
+  },
+  {
+   "p": [-32.1, 34.0, 3.0],
+   "label": "base hole 0 inner 0"
+  },
+  {
+   "p": [-35.9, 34.0, 3.0],
+   "label": "base hole 0 inner 1"
+  },
+  {
+   "p": [-34.0, 35.9, 3.0],
+   "label": "base hole 0 inner 2"
+  },
+  {
+   "p": [-34.0, 32.1, 3.0],
+   "label": "base hole 0 inner 3"
+  },
+  {
+   "p": [-20.4, 34.0, 3.0],
+   "label": "base hole 1 axis"
+  },
+  {
+   "p": [-18.5, 34.0, 3.0],
+   "label": "base hole 1 inner 0"
+  },
+  {
+   "p": [-22.3, 34.0, 3.0],
+   "label": "base hole 1 inner 1"
+  },
+  {
+   "p": [-20.4, 35.9, 3.0],
+   "label": "base hole 1 inner 2"
+  },
+  {
+   "p": [-20.4, 32.1, 3.0],
+   "label": "base hole 1 inner 3"
+  },
+  {
+   "p": [-6.8, 34.0, 3.0],
+   "label": "base hole 2 axis"
+  },
+  {
+   "p": [-4.9, 34.0, 3.0],
+   "label": "base hole 2 inner 0"
+  },
+  {
+   "p": [-8.7, 34.0, 3.0],
+   "label": "base hole 2 inner 1"
+  },
+  {
+   "p": [-6.8, 35.9, 3.0],
+   "label": "base hole 2 inner 2"
+  },
+  {
+   "p": [-6.8, 32.1, 3.0],
+   "label": "base hole 2 inner 3"
+  },
+  {
+   "p": [6.8, 34.0, 3.0],
+   "label": "base hole 3 axis"
+  },
+  {
+   "p": [8.7, 34.0, 3.0],
+   "label": "base hole 3 inner 0"
+  },
+  {
+   "p": [4.9, 34.0, 3.0],
+   "label": "base hole 3 inner 1"
+  },
+  {
+   "p": [6.8, 35.9, 3.0],
+   "label": "base hole 3 inner 2"
+  },
+  {
+   "p": [6.8, 32.1, 3.0],
+   "label": "base hole 3 inner 3"
+  },
+  {
+   "p": [20.4, 34.0, 3.0],
+   "label": "base hole 4 axis"
+  },
+  {
+   "p": [22.3, 34.0, 3.0],
+   "label": "base hole 4 inner 0"
+  },
+  {
+   "p": [18.5, 34.0, 3.0],
+   "label": "base hole 4 inner 1"
+  },
+  {
+   "p": [20.4, 35.9, 3.0],
+   "label": "base hole 4 inner 2"
+  },
+  {
+   "p": [20.4, 32.1, 3.0],
+   "label": "base hole 4 inner 3"
+  },
+  {
+   "p": [34.0, 34.0, 3.0],
+   "label": "base hole 5 axis"
+  },
+  {
+   "p": [35.9, 34.0, 3.0],
+   "label": "base hole 5 inner 0"
+  },
+  {
+   "p": [32.1, 34.0, 3.0],
+   "label": "base hole 5 inner 1"
+  },
+  {
+   "p": [34.0, 35.9, 3.0],
+   "label": "base hole 5 inner 2"
+  },
+  {
+   "p": [34.0, 32.1, 3.0],
+   "label": "base hole 5 inner 3"
+  },
+  {
+   "p": [-22.0, 3.0, 22.0],
+   "label": "wall hole 0 axis"
+  },
+  {
+   "p": [-19.6, 3.0, 22.0],
+   "label": "wall hole 0 inner 0"
+  },
+  {
+   "p": [-24.4, 3.0, 22.0],
+   "label": "wall hole 0 inner 1"
+  },
+  {
+   "p": [-22.0, 3.0, 24.4],
+   "label": "wall hole 0 inner 2"
+  },
+  {
+   "p": [-22.0, 3.0, 19.6],
+   "label": "wall hole 0 inner 3"
+  },
+  {
+   "p": [0.0, 3.0, 22.0],
+   "label": "wall hole 1 axis"
+  },
+  {
+   "p": [2.4, 3.0, 22.0],
+   "label": "wall hole 1 inner 0"
+  },
+  {
+   "p": [-2.4, 3.0, 22.0],
+   "label": "wall hole 1 inner 1"
+  },
+  {
+   "p": [0.0, 3.0, 24.4],
+   "label": "wall hole 1 inner 2"
+  },
+  {
+   "p": [0.0, 3.0, 19.6],
+   "label": "wall hole 1 inner 3"
+  },
+  {
+   "p": [22.0, 3.0, 22.0],
+   "label": "wall hole 2 axis"
+  },
+  {
+   "p": [24.4, 3.0, 22.0],
+   "label": "wall hole 2 inner 0"
+  },
+  {
+   "p": [19.6, 3.0, 22.0],
+   "label": "wall hole 2 inner 1"
+  },
+  {
+   "p": [22.0, 3.0, 24.4],
+   "label": "wall hole 2 inner 2"
+  },
+  {
+   "p": [22.0, 3.0, 19.6],
+   "label": "wall hole 2 inner 3"
+  },
+  {
+   "p": [0.0, 20.0, 10.0],
+   "label": "centre hole axis"
+  },
+  {
+   "p": [4.4, 20.0, 10.0],
+   "label": "centre hole inner 0"
+  },
+  {
+   "p": [-4.4, 20.0, 10.0],
+   "label": "centre hole inner 1"
+  },
+  {
+   "p": [0.0, 24.4, 10.0],
+   "label": "centre hole inner 2"
+  },
+  {
+   "p": [0.0, 15.6, 10.0],
+   "label": "centre hole inner 3"
+  },
+  {
+   "p": [0.0, 29.0, 10.0],
+   "label": "pcd hole 0 axis"
+  },
+  {
+   "p": [1.1, 29.0, 10.0],
+   "label": "pcd hole 0 inner 0"
+  },
+  {
+   "p": [-1.1, 29.0, 10.0],
+   "label": "pcd hole 0 inner 1"
+  },
+  {
+   "p": [0.0, 30.1, 10.0],
+   "label": "pcd hole 0 inner 2"
+  },
+  {
+   "p": [0.0, 27.9, 10.0],
+   "label": "pcd hole 0 inner 3"
+  },
+  {
+   "p": [-7.7942, 15.5, 10.0],
+   "label": "pcd hole 1 axis"
+  },
+  {
+   "p": [-6.6942, 15.5, 10.0],
+   "label": "pcd hole 1 inner 0"
+  },
+  {
+   "p": [-8.8942, 15.5, 10.0],
+   "label": "pcd hole 1 inner 1"
+  },
+  {
+   "p": [-7.7942, 16.6, 10.0],
+   "label": "pcd hole 1 inner 2"
+  },
+  {
+   "p": [-7.7942, 14.4, 10.0],
+   "label": "pcd hole 1 inner 3"
+  },
+  {
+   "p": [7.7942, 15.5, 10.0],
+   "label": "pcd hole 2 axis"
+  },
+  {
+   "p": [8.8942, 15.5, 10.0],
+   "label": "pcd hole 2 inner 0"
+  },
+  {
+   "p": [6.6942, 15.5, 10.0],
+   "label": "pcd hole 2 inner 1"
+  },
+  {
+   "p": [7.7942, 16.6, 10.0],
+   "label": "pcd hole 2 inner 2"
+  },
+  {
+   "p": [7.7942, 14.4, 10.0],
+   "label": "pcd hole 2 inner 3"
+  },
+  {
+   "p": [50.0, 18.0, 3.0],
+   "label": "tab hole axis"
+  },
+  {
+   "p": [51.9, 18.0, 3.0],
+   "label": "tab hole inner 0"
+  },
+  {
+   "p": [48.1, 18.0, 3.0],
+   "label": "tab hole inner 1"
+  },
+  {
+   "p": [50.0, 19.9, 3.0],
+   "label": "tab hole inner 2"
+  },
+  {
+   "p": [50.0, 16.1, 3.0],
+   "label": "tab hole inner 3"
+  },
+  {
+   "p": [0.0, 20.0, 16.0],
+   "label": "above boss"
+  },
+  {
+   "p": [-20.0, 20.0, 10.0],
+   "label": "above base left"
+  },
+  {
+   "p": [0.0, -5.0, 10.0],
+   "label": "behind wall"
+  },
+  {
+   "p": [50.0, 18.0, 8.0],
+   "label": "above tab"
+  },
+  {
+   "p": [60.0, 18.0, 3.0],
+   "label": "beyond tab"
+  },
+  {
+   "p": [0.0, 45.0, 3.0],
+   "label": "beyond front"
+  },
+  {
+   "p": [20.0, 12.0, 10.0],
+   "label": "above base"
+  },
+  {
+   "p": [30.0, 20.0, 20.0],
+   "label": "above gusset"
+  }
+ ],
+ "sections": [
+  {
+   "label": "YZ x=0.37",
+   "origin": [0.37, 0.0, 0.0],
+   "normal": [1.0, 0.0, 0.0],
+   "u": [0.0, 1.0, 0.0],
+   "area": 378.1085,
+   "tol_area": 1.2,
+   "perimeter": 193.5095,
+   "tol_perimeter": 1.0
+  },
+  {
+   "label": "boss z=10.13",
+   "origin": [0.0, 0.0, 10.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-14.0, 7.0, 14.0, 34.0],
+   "area": 346.6119,
+   "tol_area": 3.5,
+   "perimeter": 138.8584,
+   "tol_perimeter": 1.5
+  },
+  {
+   "label": "plan z=3.13",
+   "origin": [0.0, 0.0, 3.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 3476.7779,
+   "tol_area": 3.0,
+   "perimeter": 453.4159,
+   "tol_perimeter": 3.0
+  },
+  {
+   "label": "base hole 0 z=3.13",
+   "origin": [0.0, 0.0, 3.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-38.0, 30.0, -30.0, 38.0],
+   "area": 44.365,
+   "tol_area": 0.4,
+   "perimeter": 15.708,
+   "tol_perimeter": 0.25
+  },
+  {
+   "label": "base hole 5 z=3.13",
+   "origin": [0.0, 0.0, 3.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [30.0, 30.0, 38.0, 38.0],
+   "area": 44.365,
+   "tol_area": 0.4,
+   "perimeter": 15.708,
+   "tol_perimeter": 0.25
+  },
+  {
+   "label": "wall XZ y=3.37",
+   "origin": [0.0, 3.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "area": 2975.177,
+   "tol_area": 1.0,
+   "perimeter": 304.5487,
+   "tol_perimeter": 1.2
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "base hole x=-34 clear 0",
+   "origin": [-34.0, 31.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=-34 clear 1",
+   "origin": [-34.0, 36.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=-34 clear 2",
+   "origin": [-36.35, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=-34 clear 3",
+   "origin": [-31.65, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=-34 solid 0",
+   "origin": [-34.0, 31.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=-34 solid 1",
+   "origin": [-34.0, 36.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=-34 solid 2",
+   "origin": [-36.65, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=-34 solid 3",
+   "origin": [-31.35, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=34 clear 0",
+   "origin": [34.0, 31.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=34 clear 1",
+   "origin": [34.0, 36.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=34 clear 2",
+   "origin": [31.65, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=34 clear 3",
+   "origin": [36.35, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "base hole x=34 solid 0",
+   "origin": [34.0, 31.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=34 solid 1",
+   "origin": [34.0, 36.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=34 solid 2",
+   "origin": [31.35, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "base hole x=34 solid 3",
+   "origin": [36.65, 34.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=-22 clear 0",
+   "origin": [-19.15, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=-22 clear 1",
+   "origin": [-24.85, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=-22 clear 2",
+   "origin": [-22.0, -12.0, 19.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=-22 clear 3",
+   "origin": [-22.0, -12.0, 24.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=-22 solid 0",
+   "origin": [-18.85, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=-22 solid 1",
+   "origin": [-25.15, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=-22 solid 2",
+   "origin": [-22.0, -12.0, 18.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=-22 solid 3",
+   "origin": [-22.0, -12.0, 25.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=22 clear 0",
+   "origin": [24.85, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=22 clear 1",
+   "origin": [19.15, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=22 clear 2",
+   "origin": [22.0, -12.0, 19.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=22 clear 3",
+   "origin": [22.0, -12.0, 24.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "wall hole x=22 solid 0",
+   "origin": [25.15, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=22 solid 1",
+   "origin": [18.85, -12.0, 22.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=22 solid 2",
+   "origin": [22.0, -12.0, 18.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "wall hole x=22 solid 3",
+   "origin": [22.0, -12.0, 25.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "centre hole clear 0",
+   "origin": [0.0, 15.15, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "centre hole clear 1",
+   "origin": [0.0, 24.85, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "centre hole clear 2",
+   "origin": [-4.85, 20.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "centre hole clear 3",
+   "origin": [4.85, 20.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "centre hole solid 0",
+   "origin": [0.0, 14.85, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "centre hole solid 1",
+   "origin": [0.0, 25.15, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "centre hole solid 2",
+   "origin": [-5.15, 20.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "centre hole solid 3",
+   "origin": [5.15, 20.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 0 clear 0",
+   "origin": [0.0, 27.45, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 0 clear 1",
+   "origin": [0.0, 30.55, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 0 clear 2",
+   "origin": [-1.55, 29.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 0 clear 3",
+   "origin": [1.55, 29.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 0 solid 0",
+   "origin": [0.0, 27.15, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 0 solid 1",
+   "origin": [0.0, 30.85, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 0 solid 2",
+   "origin": [-1.85, 29.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 0 solid 3",
+   "origin": [1.85, 29.0, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 1 clear 0",
+   "origin": [-7.7942, 13.95, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 1 clear 1",
+   "origin": [-7.7942, 17.05, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 1 clear 2",
+   "origin": [-9.3442, 15.5, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 1 clear 3",
+   "origin": [-6.2442, 15.5, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "pcd hole 1 solid 0",
+   "origin": [-7.7942, 13.65, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 1 solid 1",
+   "origin": [-7.7942, 17.35, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 1 solid 2",
+   "origin": [-9.6442, 15.5, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pcd hole 1 solid 3",
+   "origin": [-5.9442, 15.5, 26.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "tab hole clear 0",
+   "origin": [50.0, 15.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "tab hole clear 1",
+   "origin": [50.0, 20.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "tab hole clear 2",
+   "origin": [47.65, 18.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "tab hole clear 3",
+   "origin": [52.35, 18.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "tab hole solid 0",
+   "origin": [50.0, 15.35, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "tab hole solid 1",
+   "origin": [50.0, 20.65, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "tab hole solid 2",
+   "origin": [47.35, 18.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "tab hole solid 3",
+   "origin": [52.65, 18.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "boss top",
+   "origin": [10.0, 20.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [14.0],
+   "tol": 0.05,
+   "first_hit": 16.0
+  },
+  {
+   "label": "gussets and boss along X y=10 z=8",
+   "origin": [-60.0, 10.0, 8.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [4.0, 21.3668, 13.2665, 21.3668, 4.0],
+   "tol": 0.08,
+   "first_hit": 28.0
+  },
+  {
+   "label": "tab along X y=14 z=3",
+   "origin": [70.0, 14.0, 3.0],
+   "dir": [-1.0, 0.0, 0.0],
+   "profile": [46.4058, 1.6, 13.9885, 1.6, 36.4058],
+   "tol": 0.06,
+   "first_hit": 15.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [30.0, 16.0, 16.0],
+   "label": "gusset slope",
+   "tol": 0.05
+  },
+  {
+   "p": [8.0, 20.0, 14.0],
+   "label": "boss top",
+   "tol": 0.05
+  },
+  {
+   "p": [12.0, 20.0, 10.0],
+   "label": "boss side",
+   "tol": 0.06
+  },
+  {
+   "p": [5.0, 20.0, 10.0],
+   "label": "centre hole wall",
+   "tol": 0.06
+  },
+  {
+   "p": [10.0, 6.0, 20.0],
+   "label": "wall front",
+   "tol": 0.05
+  },
+  {
+   "p": [-40.0, 20.0, 6.0],
+   "label": "base top",
+   "tol": 0.05
+  },
+  {
+   "p": [52.0, 14.0, 6.0],
+   "label": "tab top",
+   "tol": 0.05
+  },
+  {
+   "p": [10.0, 3.0, 34.0],
+   "label": "wall top",
+   "tol": 0.05
+  },
+  {
+   "p": [55.0, 14.0, 3.0],
+   "label": "tab end",
+   "tol": 0.05
+  }
+ ],
+ "center_of_mass": {
+  "value": [0.7557, 13.193, 10.0837],
+  "tol": 0.12
+ },
+ "topology": {
+  "genus": 14
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 39844.625,
+  "analytic_volume": 39844.625,
+  "analytic_vs_brep_rel": 0.0,
+  "stl_volume": 39844.541,
+  "stl_vs_brep_rel": -2e-06
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "part": "14-fluted-knob",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "brief_consistency": 2
+ },
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "mcp_text_chars": 15156,
+ "images_viewed": 2,
+ "duration_s": 85,
+ "unseen_items": [
+  "holes_pos_z"
+ ],
+ "followup_rounds": 1,
+ "render_sheets": 2,
+ "visual_seconds": 15,
+ "notes": "Ozet iki kez halted: points_in_box (void noktam oluk merkezindeydi, oluk sinir kutusunu 14.925e indirdigi icin kutu disinda kaldi; benim hatam, kapi dogru yakaladi; ilk rerun yanlislikla degismemis dosyayi yeniden gonderdim (sed BSD hatasi) ve ayni hatayi aldi). Model ilk gonderimde numeric gecti. Gorsel: holes_pos_z alt gorunumde yalniz D konturu gorundugu icin unseen dedim; hat followup_sheet2 (axis + cut) cizdi, kesitte kor delik ve derinlik net gorundu, true verdim; hat tamamlandi. PARAMS yalniz brief adlari (d,h,sph_cz) olmali dendi, ek sabitleri PARAMS disina aldim. mesh_prep/printability/slice/feedback atlandi. Ilk iki araç cagrisi benim parametre hatam (project_id line cagrisinda gecersiz) nedeniyle 2x562 karakter bosa gitti.",
+ "silent_error": false
+}

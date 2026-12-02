@@ -1,0 +1,515 @@
+{
+ "part": "28-dimpled-sleeve",
+ "units": "mm",
+ "volume": {
+  "value": 14767.658,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-18.0, -18.0, 0.0],
+  "max": [18.0, 18.0, 40.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [16.0, 0.0, 2.0],
+   "label": "wall low +x"
+  },
+  {
+   "p": [0.0, 16.0, 2.0],
+   "label": "wall low +y"
+  },
+  {
+   "p": [-16.0, 0.0, 15.0],
+   "label": "wall between rows"
+  },
+  {
+   "p": [0.0, -16.0, 25.0],
+   "label": "wall between rows 2"
+  },
+  {
+   "p": [15.0, 0.0, 10.0],
+   "label": "under dimple floor"
+  },
+  {
+   "p": [16.0, 0.0, 20.0],
+   "label": "no dimple at 0 deg row 2"
+  },
+  {
+   "p": [-16.0, 0.0, 20.0],
+   "label": "no dimple at 180 deg row 2"
+  },
+  {
+   "p": [11.3137, 11.3137, 10.0],
+   "label": "no dimple at 45 deg row 1"
+  },
+  {
+   "p": [0.0, -16.0, 38.5],
+   "label": "wall below top"
+  },
+  {
+   "p": [0.0, 16.0, 34.0],
+   "label": "wall under holes"
+  },
+  {
+   "p": [16.0, -2.1, 37.0],
+   "label": "radial hole 0 rim 0@6.0"
+  },
+  {
+   "p": [16.0, 2.1, 37.0],
+   "label": "radial hole 0 rim 1@6.0"
+  },
+  {
+   "p": [16.0, 0.0, 34.9],
+   "label": "radial hole 0 rim 2@6.0"
+  },
+  {
+   "p": [16.0, 0.0, 39.1],
+   "label": "radial hole 0 rim 3@6.0"
+  },
+  {
+   "p": [9.8187, 12.8064, 37.0],
+   "label": "radial hole 1 rim 0@6.0"
+  },
+  {
+   "p": [6.1813, 14.9064, 37.0],
+   "label": "radial hole 1 rim 1@6.0"
+  },
+  {
+   "p": [8.0, 13.8564, 34.9],
+   "label": "radial hole 1 rim 2@6.0"
+  },
+  {
+   "p": [8.0, 13.8564, 39.1],
+   "label": "radial hole 1 rim 3@6.0"
+  },
+  {
+   "p": [-16.0, 2.1, 37.0],
+   "label": "radial hole 3 rim 0@6.0"
+  },
+  {
+   "p": [-16.0, -2.1, 37.0],
+   "label": "radial hole 3 rim 1@6.0"
+  },
+  {
+   "p": [-16.0, 0.0, 34.9],
+   "label": "radial hole 3 rim 2@6.0"
+  },
+  {
+   "p": [-16.0, 0.0, 39.1],
+   "label": "radial hole 3 rim 3@6.0"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [17.0, 0.0, 10.0],
+   "label": "dimple row1 0deg"
+  },
+  {
+   "p": [-17.0, 0.0, 10.0],
+   "label": "dimple row1 180deg"
+  },
+  {
+   "p": [16.5, 0.0, 30.0],
+   "label": "dimple row3 0deg"
+  },
+  {
+   "p": [16.4207, 4.3999, 20.0],
+   "label": "dimple row2 15deg"
+  },
+  {
+   "p": [0.0, 0.0, 20.0],
+   "label": "bore"
+  },
+  {
+   "p": [8.0, 0.0, 20.0],
+   "label": "bore 2"
+  },
+  {
+   "p": [0.0, 0.0, 45.0],
+   "label": "above"
+  },
+  {
+   "p": [25.0, 0.0, 20.0],
+   "label": "outside"
+  },
+  {
+   "p": [0.0, 25.0, 5.0],
+   "label": "outside 2"
+  },
+  {
+   "p": [0.0, 0.0, -3.0],
+   "label": "below"
+  },
+  {
+   "p": [16.0, 0.0, 37.0],
+   "label": "radial hole 0 axis@6.0"
+  },
+  {
+   "p": [16.0, -0.9, 37.0],
+   "label": "radial hole 0 inner 0@6.0"
+  },
+  {
+   "p": [16.0, 0.9, 37.0],
+   "label": "radial hole 0 inner 1@6.0"
+  },
+  {
+   "p": [16.0, 0.0, 36.1],
+   "label": "radial hole 0 inner 2@6.0"
+  },
+  {
+   "p": [16.0, 0.0, 37.9],
+   "label": "radial hole 0 inner 3@6.0"
+  },
+  {
+   "p": [8.0, 13.8564, 37.0],
+   "label": "radial hole 1 axis@6.0"
+  },
+  {
+   "p": [8.7794, 13.4064, 37.0],
+   "label": "radial hole 1 inner 0@6.0"
+  },
+  {
+   "p": [7.2206, 14.3064, 37.0],
+   "label": "radial hole 1 inner 1@6.0"
+  },
+  {
+   "p": [8.0, 13.8564, 36.1],
+   "label": "radial hole 1 inner 2@6.0"
+  },
+  {
+   "p": [8.0, 13.8564, 37.9],
+   "label": "radial hole 1 inner 3@6.0"
+  },
+  {
+   "p": [-16.0, 0.0, 37.0],
+   "label": "radial hole 3 axis@6.0"
+  },
+  {
+   "p": [-16.0, 0.9, 37.0],
+   "label": "radial hole 3 inner 0@6.0"
+  },
+  {
+   "p": [-16.0, -0.9, 37.0],
+   "label": "radial hole 3 inner 1@6.0"
+  },
+  {
+   "p": [-16.0, 0.0, 36.1],
+   "label": "radial hole 3 inner 2@6.0"
+  },
+  {
+   "p": [-16.0, 0.0, 37.9],
+   "label": "radial hole 3 inner 3@6.0"
+  }
+ ],
+ "sections": [
+  {
+   "label": "dimple 0deg row1 z=10.2",
+   "origin": [0.0, 0.0, 10.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [14.0, -5.0, 20.0, 5.0],
+   "area": 28.1883,
+   "tol_area": 1.0,
+   "perimeter": 12.6284,
+   "tol_perimeter": 0.8
+  },
+  {
+   "label": "dimple 15deg row2 z=20.2",
+   "origin": [0.0, 0.0, 20.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.965926, 0.258819, 0.0],
+   "window": [14.0, -5.0, 20.0, 5.0],
+   "area": 28.1882,
+   "tol_area": 1.0,
+   "perimeter": 12.6284,
+   "tol_perimeter": 0.8
+  },
+  {
+   "label": "no dimple 0deg row2 z=20.2",
+   "origin": [0.0, 0.0, 20.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [14.0, -5.0, 20.0, 5.0],
+   "area": 24.899,
+   "tol_area": 1.0,
+   "perimeter": 13.9094,
+   "tol_perimeter": 0.8
+  },
+  {
+   "label": "radial hole z=37.2",
+   "origin": [0.0, 0.0, 37.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [13.0, -4.0, 19.0, 4.0],
+   "area": 20.4386,
+   "tol_area": 0.8,
+   "perimeter": 18.2603,
+   "tol_perimeter": 0.8
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "dimple 0deg row1",
+   "origin": [30.0, 0.0, 10.0],
+   "dir": [-1.0, 0.0, 0.0],
+   "profile": [1.5, 28.0, 1.5],
+   "tol": 0.1,
+   "first_hit": 14.5
+  },
+  {
+   "label": "dimple 15deg row2",
+   "origin": [28.9778, 7.7646, 20.0],
+   "dir": [-0.965926, -0.258819, 0.0],
+   "profile": [1.5, 28.0, 1.5],
+   "tol": 0.1,
+   "first_hit": 14.5
+  },
+  {
+   "label": "no dimple 0deg row2",
+   "origin": [30.0, 0.0, 20.0],
+   "dir": [-1.0, 0.0, 0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.1,
+   "first_hit": 12.0
+  },
+  {
+   "label": "dimple 0deg row3",
+   "origin": [30.0, 0.0, 30.0],
+   "dir": [-1.0, 0.0, 0.0],
+   "profile": [1.5, 28.0, 1.5],
+   "tol": 0.1,
+   "first_hit": 14.5
+  },
+  {
+   "label": "dimple 45deg row3? none",
+   "origin": [21.2132, 21.2132, 30.0],
+   "dir": [-0.707107, -0.707107, 0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.1,
+   "first_hit": 12.0
+  },
+  {
+   "label": "radial hole 0 clear 0",
+   "origin": [30.0, 1.35, 37.0],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 0 clear 1",
+   "origin": [30.0, -1.35, 37.0],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 0 clear 2",
+   "origin": [30.0, 0.0, 35.65],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 0 clear 3",
+   "origin": [30.0, 0.0, 38.35],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 0 solid 0",
+   "origin": [30.0, 1.65, 37.0],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [4.0218, 27.8049, 4.0218],
+   "tol": 0.07,
+   "first_hit": 12.0758
+  },
+  {
+   "label": "radial hole 0 solid 1",
+   "origin": [30.0, -1.65, 37.0],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [4.0218, 27.8049, 4.0218],
+   "tol": 0.07,
+   "first_hit": 12.0758
+  },
+  {
+   "label": "radial hole 0 solid 2",
+   "origin": [30.0, 0.0, 35.35],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "radial hole 0 solid 3",
+   "origin": [30.0, 0.0, 38.65],
+   "dir": [-1.0, -0.0, -0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "radial hole 1 clear 0",
+   "origin": [13.8309, 26.6558, 37.0],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 1 clear 1",
+   "origin": [16.1691, 25.3058, 37.0],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 1 clear 2",
+   "origin": [15.0, 25.9808, 35.65],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 1 clear 3",
+   "origin": [15.0, 25.9808, 38.35],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [],
+   "tol": 0.07
+  },
+  {
+   "label": "radial hole 1 solid 0",
+   "origin": [13.5711, 26.8058, 37.0],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [4.0218, 27.8049, 4.0218],
+   "tol": 0.07,
+   "first_hit": 12.0758
+  },
+  {
+   "label": "radial hole 1 solid 1",
+   "origin": [16.4289, 25.1558, 37.0],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [4.0218, 27.8049, 4.0218],
+   "tol": 0.07,
+   "first_hit": 12.0758
+  },
+  {
+   "label": "radial hole 1 solid 2",
+   "origin": [15.0, 25.9808, 35.35],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  },
+  {
+   "label": "radial hole 1 solid 3",
+   "origin": [15.0, 25.9808, 38.65],
+   "dir": [-0.5, -0.866025, -0.0],
+   "profile": [4.0, 28.0, 4.0],
+   "tol": 0.07,
+   "first_hit": 12.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [15.5, 0.0, 10.0],
+   "label": "dimple row1 0deg floor",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 0.0, 12.0],
+   "label": "dimple row1 0deg up",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 0.0, 8.0],
+   "label": "dimple row1 0deg down",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 2.0, 10.0],
+   "label": "dimple row1 0deg side+",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, -2.0, 10.0],
+   "label": "dimple row1 0deg side-",
+   "tol": 0.06
+  },
+  {
+   "p": [14.9719, 4.0117, 20.0],
+   "label": "dimple row2 15deg floor",
+   "tol": 0.06
+  },
+  {
+   "p": [15.9378, 4.2705, 22.0],
+   "label": "dimple row2 15deg up",
+   "tol": 0.06
+  },
+  {
+   "p": [15.9378, 4.2705, 18.0],
+   "label": "dimple row2 15deg down",
+   "tol": 0.06
+  },
+  {
+   "p": [15.4201, 6.2024, 20.0],
+   "label": "dimple row2 15deg side+",
+   "tol": 0.06
+  },
+  {
+   "p": [16.4554, 2.3387, 20.0],
+   "label": "dimple row2 15deg side-",
+   "tol": 0.06
+  },
+  {
+   "p": [15.5, 0.0, 30.0],
+   "label": "dimple row3 0deg floor",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 0.0, 32.0],
+   "label": "dimple row3 0deg up",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 0.0, 28.0],
+   "label": "dimple row3 0deg down",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, 2.0, 30.0],
+   "label": "dimple row3 0deg side+",
+   "tol": 0.06
+  },
+  {
+   "p": [16.5, -2.0, 30.0],
+   "label": "dimple row3 0deg side-",
+   "tol": 0.06
+  },
+  {
+   "p": [16.0, 0.0, 40.0],
+   "label": "top face",
+   "tol": 0.05
+  },
+  {
+   "p": [16.0, 0.0, 0.0],
+   "label": "bottom face",
+   "tol": 0.05
+  }
+ ],
+ "center_of_mass": {
+  "value": [-0.0092, 0.0131, 19.8022],
+  "tol": 0.1
+ },
+ "topology": {
+  "genus": 7
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 14767.658,
+  "analytic_volume": null,
+  "stl_volume": 14774.258,
+  "stl_vs_brep_rel": 0.000447
+ }
+}

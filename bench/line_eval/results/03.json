@@ -1,0 +1,20 @@
+{
+ "part": "03-spacer",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 14208,
+ "images_viewed": 1,
+ "duration_s": 195,
+ "notes": "Benim hatam: add_input 'text' alanıyla çağrıldı, 'input:{kind,text}' gerekiyor; workflow kılavuzu şemayı göstermiyor (hata mesajı örnek veriyor). Ardından intake HALTED oldu, rerun intake gerekti (add_input sonrası intake otomatik yeniden çalışmıyor; advance halted run için rerun istiyor). 'passed: intake (1 failed gate)' etiketi yanıltıcı: kapı sonradan geçti ama sayaç kalıyor. Her submit yanıtı tüm iş talebini yeniden basıyor (token israfı). Model ilk denemede geçti."
+}

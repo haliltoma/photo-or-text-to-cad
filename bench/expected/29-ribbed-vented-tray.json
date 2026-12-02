@@ -1,0 +1,502 @@
+{
+ "part": "29-ribbed-vented-tray",
+ "units": "mm",
+ "volume": {
+  "value": 13698.378,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-35.0, -25.0, -0.0],
+  "max": [35.0, 25.0, 22.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [0.0, 0.0, 0.8],
+   "label": "floor"
+  },
+  {
+   "p": [0.0, 24.4, 12.0],
+   "label": "wall +y"
+  },
+  {
+   "p": [0.0, -24.4, 12.0],
+   "label": "wall -y"
+  },
+  {
+   "p": [34.4, 0.0, 12.0],
+   "label": "wall +x"
+  },
+  {
+   "p": [-34.4, 0.0, 12.0],
+   "label": "wall -x"
+  },
+  {
+   "p": [0.0, 24.4, 21.0],
+   "label": "wall top +y"
+  },
+  {
+   "p": [12.0, 0.0, 6.0],
+   "label": "rib 1"
+  },
+  {
+   "p": [-12.0, 10.0, 6.0],
+   "label": "rib 2"
+  },
+  {
+   "p": [12.0, -10.0, 10.5],
+   "label": "rib 1 high"
+  },
+  {
+   "p": [33.0, 21.0, 4.0],
+   "label": "post under pilot +x+y"
+  },
+  {
+   "p": [-28.6, 21.0, 10.0],
+   "label": "post body"
+  },
+  {
+   "p": [31.0, -23.4, 10.0],
+   "label": "post/wall"
+  },
+  {
+   "p": [32.85, 21.0, 11.0],
+   "label": "pilot 0 rim 0"
+  },
+  {
+   "p": [29.15, 21.0, 11.0],
+   "label": "pilot 0 rim 1"
+  },
+  {
+   "p": [31.0, 22.85, 11.0],
+   "label": "pilot 0 rim 2"
+  },
+  {
+   "p": [31.0, 19.15, 11.0],
+   "label": "pilot 0 rim 3"
+  },
+  {
+   "p": [-29.15, 21.0, 11.0],
+   "label": "pilot 1 rim 0"
+  },
+  {
+   "p": [-32.85, 21.0, 11.0],
+   "label": "pilot 1 rim 1"
+  },
+  {
+   "p": [-31.0, 22.85, 11.0],
+   "label": "pilot 1 rim 2"
+  },
+  {
+   "p": [-31.0, 19.15, 11.0],
+   "label": "pilot 1 rim 3"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [0.0, 10.0, 12.0],
+   "label": "cavity"
+  },
+  {
+   "p": [6.0, 0.0, 6.0],
+   "label": "between ribs"
+  },
+  {
+   "p": [0.0, 0.0, 25.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, -1.0],
+   "label": "below"
+  },
+  {
+   "p": [3.0, 24.4, 13.0],
+   "label": "slot +y"
+  },
+  {
+   "p": [-9.0, -24.4, 13.0],
+   "label": "slot -y"
+  },
+  {
+   "p": [9.0, 24.4, 8.0],
+   "label": "slot low +y"
+  },
+  {
+   "p": [40.0, 0.0, 10.0],
+   "label": "outside +x"
+  },
+  {
+   "p": [0.0, 30.0, 10.0],
+   "label": "outside +y"
+  },
+  {
+   "p": [12.0, 0.0, 13.0],
+   "label": "above rib"
+  },
+  {
+   "p": [34.9, 24.9, 10.0],
+   "label": "outside corner"
+  },
+  {
+   "p": [31.0, 21.0, 11.0],
+   "label": "pilot 0 axis"
+  },
+  {
+   "p": [31.6, 21.0, 11.0],
+   "label": "pilot 0 inner 0"
+  },
+  {
+   "p": [30.4, 21.0, 11.0],
+   "label": "pilot 0 inner 1"
+  },
+  {
+   "p": [31.0, 21.6, 11.0],
+   "label": "pilot 0 inner 2"
+  },
+  {
+   "p": [31.0, 20.4, 11.0],
+   "label": "pilot 0 inner 3"
+  },
+  {
+   "p": [-31.0, 21.0, 11.0],
+   "label": "pilot 1 axis"
+  },
+  {
+   "p": [-30.4, 21.0, 11.0],
+   "label": "pilot 1 inner 0"
+  },
+  {
+   "p": [-31.6, 21.0, 11.0],
+   "label": "pilot 1 inner 1"
+  },
+  {
+   "p": [-31.0, 21.6, 11.0],
+   "label": "pilot 1 inner 2"
+  },
+  {
+   "p": [-31.0, 20.4, 11.0],
+   "label": "pilot 1 inner 3"
+  }
+ ],
+ "sections": [
+  {
+   "label": "plan z=14.37",
+   "origin": [0.0, 0.0, 14.37],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 364.6325,
+   "tol_area": 2.0,
+   "perimeter": 494.1041,
+   "tol_perimeter": 2.0
+  },
+  {
+   "label": "vent window z=13.13",
+   "origin": [0.0, 0.0, 13.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-10.0, 22.0, 10.0, 26.0],
+   "area": 16.32,
+   "tol_area": 0.3,
+   "perimeter": 36.8,
+   "tol_perimeter": 0.3
+  },
+  {
+   "label": "rib z=6.13",
+   "origin": [0.0, 0.0, 6.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [8.0, -26.0, 16.0, 26.0],
+   "area": 76.32,
+   "tol_area": 0.3,
+   "perimeter": 124.8,
+   "tol_perimeter": 0.3
+  },
+  {
+   "label": "XZ y=0.37",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-36.0, -1.0, 36.0, 23.0],
+   "area": 184.9543,
+   "tol_area": 0.4,
+   "perimeter": 265.1124,
+   "tol_perimeter": 0.6
+  },
+  {
+   "label": "corner post z=10.13",
+   "origin": [0.0, 0.0, 10.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [26.0, 16.0, 36.0, 26.0],
+   "area": 46.5181,
+   "tol_area": 1.0,
+   "perimeter": 41.926,
+   "tol_perimeter": 1.0
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "wall thickness along Y x=0.5",
+   "origin": [0.5, -40.0, 12.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [1.2, 47.6, 1.2],
+   "tol": 0.05,
+   "first_hit": 15.0
+  },
+  {
+   "label": "wall thickness along X y=0.37",
+   "origin": [-45.0, 0.37, 6.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [1.2, 21.2, 1.2, 22.8, 1.2, 21.2, 1.2],
+   "tol": 0.05,
+   "first_hit": 10.0
+  },
+  {
+   "label": "rib + floor down x=12",
+   "origin": [12.0, 0.37, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [12.0],
+   "tol": 0.05,
+   "first_hit": 18.0
+  },
+  {
+   "label": "floor down",
+   "origin": [0.0, 0.37, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [1.6],
+   "tol": 0.05,
+   "first_hit": 28.4
+  },
+  {
+   "label": "wall height",
+   "origin": [0.5, 24.4, 40.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [21.7],
+   "tol": 0.05,
+   "first_hit": 18.0
+  },
+  {
+   "label": "slot centre through both walls",
+   "origin": [3.0, -40.0, 13.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.05
+  },
+  {
+   "label": "slot width clear -0.65",
+   "origin": [2.35, -40.0, 13.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.05
+  },
+  {
+   "label": "slot width clear 0.65",
+   "origin": [3.65, -40.0, 13.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.05
+  },
+  {
+   "label": "slot width solid -0.95",
+   "origin": [2.05, -40.0, 13.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [1.2, 47.6, 1.2],
+   "tol": 0.05,
+   "first_hit": 15.0
+  },
+  {
+   "label": "slot width solid 0.95",
+   "origin": [3.95, -40.0, 13.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [1.2, 47.6, 1.2],
+   "tol": 0.05,
+   "first_hit": 15.0
+  },
+  {
+   "label": "slot height clear 7.15",
+   "origin": [3.0, -40.0, 7.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.05
+  },
+  {
+   "label": "slot height clear 18.85",
+   "origin": [3.0, -40.0, 18.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [],
+   "tol": 0.05
+  },
+  {
+   "label": "slot height solid 6.85",
+   "origin": [3.0, -40.0, 6.85],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [1.2, 47.6, 1.2],
+   "tol": 0.05,
+   "first_hit": 15.0
+  },
+  {
+   "label": "slot height solid 19.15",
+   "origin": [3.0, -40.0, 19.15],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [1.2, 47.6, 1.2],
+   "tol": 0.05,
+   "first_hit": 15.0
+  },
+  {
+   "label": "bottom fillet scan y=-24.0",
+   "origin": [0.5, -24.0, -10.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [21.9142],
+   "tol": 0.05,
+   "first_hit": 10.0858
+  },
+  {
+   "label": "bottom fillet scan y=-24.5",
+   "origin": [0.5, -24.5, -10.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [21.618],
+   "tol": 0.05,
+   "first_hit": 10.382
+  },
+  {
+   "label": "bottom fillet scan y=-24.8",
+   "origin": [0.5, -24.8, -10.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [21.2483],
+   "tol": 0.05,
+   "first_hit": 10.7517
+  },
+  {
+   "label": "pilot 0 clear 0",
+   "origin": [31.0, 19.9, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06
+  },
+  {
+   "label": "pilot 0 clear 1",
+   "origin": [31.0, 22.1, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06
+  },
+  {
+   "label": "pilot 0 clear 2",
+   "origin": [29.9, 21.0, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06
+  },
+  {
+   "label": "pilot 0 clear 3",
+   "origin": [32.1, 21.0, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [6.0],
+   "tol": 0.06
+  },
+  {
+   "label": "pilot 0 solid 0",
+   "origin": [31.0, 19.6, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [16.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pilot 0 solid 1",
+   "origin": [31.0, 22.4, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [16.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pilot 0 solid 2",
+   "origin": [29.6, 21.0, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [16.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "pilot 0 solid 3",
+   "origin": [32.4, 21.0, 28.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [16.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [0.5, -24.5607, 0.4393],
+   "label": "bottom fillet mid",
+   "tol": 0.05
+  },
+  {
+   "p": [33.828, 23.828, 10.0],
+   "label": "outer corner arc",
+   "tol": 0.06
+  },
+  {
+   "p": [32.98, 22.98, 19.0],
+   "label": "inner corner arc",
+   "tol": 0.06
+  },
+  {
+   "p": [0.5, 24.4, 22.0],
+   "label": "wall top",
+   "tol": 0.05
+  },
+  {
+   "p": [12.0, 5.0, 12.0],
+   "label": "rib top",
+   "tol": 0.05
+  },
+  {
+   "p": [0.0, 5.0, 1.6],
+   "label": "floor top",
+   "tol": 0.05
+  },
+  {
+   "p": [33.4, 21.0, 16.0],
+   "label": "post top",
+   "tol": 0.05
+  },
+  {
+   "p": [31.5, 21.0, 6.0],
+   "label": "pilot floor",
+   "tol": 0.05
+  },
+  {
+   "p": [3.8, 24.4, 13.0],
+   "label": "slot side",
+   "tol": 0.05
+  },
+  {
+   "p": [3.0, 24.4, 19.0],
+   "label": "slot top",
+   "tol": 0.05
+  },
+  {
+   "p": [3.0, 24.4, 7.0],
+   "label": "slot bottom",
+   "tol": 0.05
+  }
+ ],
+ "center_of_mass": {
+  "value": [0.0, 0.0, 6.5512],
+  "tol": 0.15
+ },
+ "topology": {
+  "genus": 12
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 13698.378,
+  "analytic_volume": null,
+  "stl_volume": 13698.138,
+  "stl_vs_brep_rel": -1.8e-05
+ }
+}

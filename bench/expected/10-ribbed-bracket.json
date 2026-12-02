@@ -1,0 +1,230 @@
+{
+ "part": "10-ribbed-bracket",
+ "units": "mm",
+ "volume": {
+  "value": 20625.841,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 40.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [25.1, 8.0, 2.0],
+   "label": "base hole 0 rim 0"
+  },
+  {
+   "p": [18.9, 8.0, 2.0],
+   "label": "base hole 0 rim 1"
+  },
+  {
+   "p": [22.0, 11.1, 2.0],
+   "label": "base hole 0 rim 2"
+  },
+  {
+   "p": [22.0, 4.9, 2.0],
+   "label": "base hole 0 rim 3"
+  },
+  {
+   "p": [-18.9, 8.0, 2.0],
+   "label": "base hole 1 rim 0"
+  },
+  {
+   "p": [-25.1, 8.0, 2.0],
+   "label": "base hole 1 rim 1"
+  },
+  {
+   "p": [-22.0, 11.1, 2.0],
+   "label": "base hole 1 rim 2"
+  },
+  {
+   "p": [-22.0, 4.9, 2.0],
+   "label": "base hole 1 rim 3"
+  },
+  {
+   "p": [25.1, -18.0, 28.0],
+   "label": "upright hole 0 rim 0"
+  },
+  {
+   "p": [18.9, -18.0, 28.0],
+   "label": "upright hole 0 rim 1"
+  },
+  {
+   "p": [22.0, -18.0, 31.1],
+   "label": "upright hole 0 rim 2"
+  },
+  {
+   "p": [22.0, -18.0, 24.9],
+   "label": "upright hole 0 rim 3"
+  },
+  {
+   "p": [-18.9, -18.0, 28.0],
+   "label": "upright hole 1 rim 0"
+  },
+  {
+   "p": [-25.1, -18.0, 28.0],
+   "label": "upright hole 1 rim 1"
+  },
+  {
+   "p": [-22.0, -18.0, 31.1],
+   "label": "upright hole 1 rim 2"
+  },
+  {
+   "p": [-22.0, -18.0, 24.9],
+   "label": "upright hole 1 rim 3"
+  },
+  {
+   "p": [0.0, 0.0, 2.0],
+   "label": "base centre"
+  },
+  {
+   "p": [0.0, -18.0, 20.0],
+   "label": "upright"
+  },
+  {
+   "p": [0.0, -18.0, 36.0],
+   "label": "upright top"
+  },
+  {
+   "p": [15.0, -10.0, 8.0],
+   "label": "rib 1 low"
+  },
+  {
+   "p": [15.0, -8.0, 20.0],
+   "label": "rib 1 near hypotenuse"
+  },
+  {
+   "p": [-15.0, -8.0, 20.0],
+   "label": "rib 2"
+  },
+  {
+   "p": [-15.0, -10.0, 8.0],
+   "label": "rib 2 low"
+  },
+  {
+   "p": [27.0, 15.0, 2.0],
+   "label": "base corner"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [22.0, 8.0, 2.0],
+   "label": "base hole 0 axis"
+  },
+  {
+   "p": [23.9, 8.0, 2.0],
+   "label": "base hole 0 inner 0"
+  },
+  {
+   "p": [20.1, 8.0, 2.0],
+   "label": "base hole 0 inner 1"
+  },
+  {
+   "p": [22.0, 9.9, 2.0],
+   "label": "base hole 0 inner 2"
+  },
+  {
+   "p": [22.0, 6.1, 2.0],
+   "label": "base hole 0 inner 3"
+  },
+  {
+   "p": [-22.0, 8.0, 2.0],
+   "label": "base hole 1 axis"
+  },
+  {
+   "p": [-20.1, 8.0, 2.0],
+   "label": "base hole 1 inner 0"
+  },
+  {
+   "p": [-23.9, 8.0, 2.0],
+   "label": "base hole 1 inner 1"
+  },
+  {
+   "p": [-22.0, 9.9, 2.0],
+   "label": "base hole 1 inner 2"
+  },
+  {
+   "p": [-22.0, 6.1, 2.0],
+   "label": "base hole 1 inner 3"
+  },
+  {
+   "p": [22.0, -18.0, 28.0],
+   "label": "upright hole 0 axis"
+  },
+  {
+   "p": [23.9, -18.0, 28.0],
+   "label": "upright hole 0 inner 0"
+  },
+  {
+   "p": [20.1, -18.0, 28.0],
+   "label": "upright hole 0 inner 1"
+  },
+  {
+   "p": [22.0, -18.0, 29.9],
+   "label": "upright hole 0 inner 2"
+  },
+  {
+   "p": [22.0, -18.0, 26.1],
+   "label": "upright hole 0 inner 3"
+  },
+  {
+   "p": [-22.0, -18.0, 28.0],
+   "label": "upright hole 1 axis"
+  },
+  {
+   "p": [-20.1, -18.0, 28.0],
+   "label": "upright hole 1 inner 0"
+  },
+  {
+   "p": [-23.9, -18.0, 28.0],
+   "label": "upright hole 1 inner 1"
+  },
+  {
+   "p": [-22.0, -18.0, 29.9],
+   "label": "upright hole 1 inner 2"
+  },
+  {
+   "p": [-22.0, -18.0, 26.1],
+   "label": "upright hole 1 inner 3"
+  },
+  {
+   "p": [0.0, -5.0, 10.0],
+   "label": "between ribs"
+  },
+  {
+   "p": [15.0, 0.0, 22.0],
+   "label": "above rib hypotenuse"
+  },
+  {
+   "p": [-15.0, 0.0, 22.0],
+   "label": "above rib 2 hypotenuse"
+  },
+  {
+   "p": [15.0, 10.0, 10.0],
+   "label": "in front of ribs"
+  },
+  {
+   "p": [0.0, 0.0, 8.0],
+   "label": "above base"
+  },
+  {
+   "p": [0.0, -22.0, 20.0],
+   "label": "behind upright"
+  },
+  {
+   "p": [10.0, -10.0, 30.0],
+   "label": "beside rib"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 20625.841,
+  "stl_volume": 20625.873,
+  "stl_vs_brep_rel": 2e-06,
+  "analytic_volume": 20625.841,
+  "analytic_vs_brep_rel": 0.0
+ }
+}

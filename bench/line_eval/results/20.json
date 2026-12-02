@@ -1,0 +1,27 @@
+{
+ "part": "20-print-in-place-pin",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "analysis_consistency": 1,
+  "visual_verify": 3
+ },
+ "questions_asked": 3,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "images_viewed": 1,
+ "duration_s": 600,
+ "notes": "HAT TAMAMLANAMADI (YANLIS ALARM kalibi, 11 ve 14 ile ayni). Model ilk gonderimde numeric_verify gecti (2 govde, bosluklar dogru; hakem build STL uzerinde bilgi amacli: tum kontroller gecti, teslim STL yok). (1) brief.consistent.positive: Z parametreleri negatif olamiyor (shaft_z0=-2.4 reddedildi) - mantikli ama kilavuzda yok; alt/ust tasma parametrelerine cevirdim. (2) Gorsel kontrol listesi 3 delik soruyor; merkez delik pimle dolu, 0.3 mm bosluk render cozunurlugunde gorunmuyor; durustce yalniz 2 delik gordum, hole_count ve holes_neg_z ok:false -> halt. Kullanici visual_review sorusuna Devam et dedim, hat yine HALTED (yalniz uygulamadaki kullanici kabul edebilir). Kapi, pim dolu delik gibi tasarim geregi gorunmeyen delikleri sayamiyor. Ayrica bir yerde yanlislikla baska parcanin run idsine wait cagrisi yaptim (zararsiz). Hakem raporu 9 kontrol (sections, ray_thickness, topology dahil) icerdi.",
+ "mcp_text_chars": 28863,
+ "silent_error": false
+}

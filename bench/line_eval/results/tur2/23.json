@@ -1,0 +1,19 @@
+{
+ "part": "23-compound-angle-block",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify": 2
+ },
+ "questions_asked": 1,
+ "bench_pass": null,
+ "bench_checks": null,
+ "silent_error": false,
+ "mcp_text_chars": 11842,
+ "images_viewed": 0,
+ "duration_s": 900,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 0,
+ "notes": "hat tamamlanamadi: YANLIS ALARM. Model correct by my own computation (local build123d volume 72142.29 vs brief 72142.2; and the line itself passed volume, bbox, all four hole axes and diameters, h1 and h4 positions, solid/void points and the z=15 section). Failed: hole.h2.position and hole.h3.position (measured at z=29.00 / 29.32 instead of the entry point on Z=30; message admits 'giriş yüzüne bağlanamadı; konum silindirik bölümün başladığı yerden'). The measured point is on the axis but about r*tan(theta) below the face centre, i.e. the checker took the start of the cylindrical face of an oblique hole, not where the axis meets the outer face, contradicting the brief guide ('hole.position = the axis meets the OUTER face plane'). The suggested fix (shift hole centre +1.00 mm in Z) is meaningless for a drilled oblique hole; following it would move the hole off the spec. h1 (22 deg) and h4 (33 deg side entry) passed, h2 (28 deg) and h3 (16 deg) failed, so the behaviour is inconsistent. Deterministic (retry gave identical numbers). I did not edit positions to the measured values or widen tolerance, because that would defeat the check; the only way past is the user waiving in the app. Also 4 checks 'ölçülemedi' (not measurable) were listed as blocking-count text. No render stage reached."
+}

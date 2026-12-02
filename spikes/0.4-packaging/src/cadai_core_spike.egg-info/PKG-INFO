@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: cadai-core-spike
+Version: 0.0.1
+Requires-Python: <3.13,>=3.12
+Requires-Dist: build123d
+Requires-Dist: trimesh
+Requires-Dist: manifold3d
+Requires-Dist: lib3mf

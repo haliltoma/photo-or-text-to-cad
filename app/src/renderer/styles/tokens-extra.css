@@ -1,0 +1,12 @@
+/* cadai-maker — ek anlamsal belirteç (design/tokens.css'e dokunmadan).
+ *
+ * "Yapay zekâ bekleniyor": istasyon işin bir kısmını yapay zekâdan bekliyor. Hata değildir ve kullanıcıdan
+ * eylem beklemez; bu yüzden kırmızıdan (durdu), kehribardan (seni bekliyorum), camgöbeğinden (çalışıyor)
+ * ve mordan (kontrol edilmedi) ayrışan sakin bir mavi. Renk tek başına anlam taşımaz: altıgen ikon + metin.
+ * Kontrast oranları tests/unit/tokens-extra.test.ts içinde hesaplanıp denetlenir (>= 4,5:1).
+ */
+:root {
+  --status-agent: light-dark(#2c5598, #92b6f2);
+  --status-agent-bg: light-dark(#e1eaf7, #15233b);
+  --status-agent-edge: light-dark(#9bb4dd, #3d65a3);
+}

@@ -1,0 +1,158 @@
+{
+ "part": "09-wall-hook",
+ "units": "mm",
+ "volume": {
+  "value": 7836.814,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-0.0, -10.0, 0.0],
+  "max": [32.0, 10.0, 40.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [2.0, 2.6, 12.0],
+   "label": "hole 0 rim 0"
+  },
+  {
+   "p": [2.0, -2.6, 12.0],
+   "label": "hole 0 rim 1"
+  },
+  {
+   "p": [2.0, 0.0, 14.6],
+   "label": "hole 0 rim 2"
+  },
+  {
+   "p": [2.0, 0.0, 9.4],
+   "label": "hole 0 rim 3"
+  },
+  {
+   "p": [2.0, 2.6, 32.0],
+   "label": "hole 1 rim 0"
+  },
+  {
+   "p": [2.0, -2.6, 32.0],
+   "label": "hole 1 rim 1"
+  },
+  {
+   "p": [2.0, 0.0, 34.6],
+   "label": "hole 1 rim 2"
+  },
+  {
+   "p": [2.0, 0.0, 29.4],
+   "label": "hole 1 rim 3"
+  },
+  {
+   "p": [2.0, 0.0, 22.0],
+   "label": "plate between holes"
+  },
+  {
+   "p": [2.0, 0.0, 37.0],
+   "label": "plate top"
+  },
+  {
+   "p": [15.0, 0.0, 2.5],
+   "label": "arm mid"
+  },
+  {
+   "p": [29.0, 0.0, 12.0],
+   "label": "tip"
+  },
+  {
+   "p": [29.0, 0.0, 2.0],
+   "label": "arm/tip root"
+  },
+  {
+   "p": [4.7, 0.0, 5.7],
+   "label": "fillet fill 1"
+  },
+  {
+   "p": [25.3, 0.0, 5.7],
+   "label": "fillet fill 2"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [2.0, 0.0, 12.0],
+   "label": "hole 0 axis"
+  },
+  {
+   "p": [2.0, 1.4, 12.0],
+   "label": "hole 0 inner 0"
+  },
+  {
+   "p": [2.0, -1.4, 12.0],
+   "label": "hole 0 inner 1"
+  },
+  {
+   "p": [2.0, 0.0, 13.4],
+   "label": "hole 0 inner 2"
+  },
+  {
+   "p": [2.0, 0.0, 10.6],
+   "label": "hole 0 inner 3"
+  },
+  {
+   "p": [2.0, 0.0, 32.0],
+   "label": "hole 1 axis"
+  },
+  {
+   "p": [2.0, 1.4, 32.0],
+   "label": "hole 1 inner 0"
+  },
+  {
+   "p": [2.0, -1.4, 32.0],
+   "label": "hole 1 inner 1"
+  },
+  {
+   "p": [2.0, 0.0, 33.4],
+   "label": "hole 1 inner 2"
+  },
+  {
+   "p": [2.0, 0.0, 30.6],
+   "label": "hole 1 inner 3"
+  },
+  {
+   "p": [15.0, 0.0, 10.0],
+   "label": "above arm"
+  },
+  {
+   "p": [34.0, 0.0, 10.0],
+   "label": "beyond tip"
+  },
+  {
+   "p": [29.0, 0.0, 22.0],
+   "label": "above tip"
+  },
+  {
+   "p": [-2.0, 0.0, 20.0],
+   "label": "behind plate"
+  },
+  {
+   "p": [15.0, 12.0, 2.5],
+   "label": "beside arm"
+  },
+  {
+   "p": [7.0, 0.0, 8.0],
+   "label": "fillet void 1"
+  },
+  {
+   "p": [23.0, 0.0, 8.0],
+   "label": "fillet void 2"
+  },
+  {
+   "p": [15.0, 0.0, -2.0],
+   "label": "below arm"
+  }
+ ],
+ "meta": {
+  "level": "medium",
+  "brep_volume": 7836.814,
+  "stl_volume": 7836.877,
+  "stl_vs_brep_rel": 8e-06,
+  "analytic_volume": 7836.814,
+  "analytic_vs_brep_rel": 0.0
+ }
+}

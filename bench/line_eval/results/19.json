@@ -1,0 +1,24 @@
+{
+ "part": "19-snap-fit-latch",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 13073,
+ "images_viewed": 1,
+ "duration_s": 26,
+ "notes": "Sorunsuz. R1 kok fillet'i (4.3 mm3) icin hat tarafinda dogrulama yok (nokta yerlestirilemez); hakem sections/topology gecti."
+}

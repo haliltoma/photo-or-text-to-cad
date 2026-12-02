@@ -1,0 +1,246 @@
+{
+ "part": "16-handle-sweep",
+ "units": "mm",
+ "volume": {
+  "value": 7165.331,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-45.0, -7.0, 0.0],
+  "max": [45.0, 7.0, 29.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [23.6, 0.0, 1.5],
+   "label": "foot hole 0 rim 0"
+  },
+  {
+   "p": [18.4, 0.0, 1.5],
+   "label": "foot hole 0 rim 1"
+  },
+  {
+   "p": [21.0, 2.6, 1.5],
+   "label": "foot hole 0 rim 2"
+  },
+  {
+   "p": [21.0, -2.6, 1.5],
+   "label": "foot hole 0 rim 3"
+  },
+  {
+   "p": [41.6, 0.0, 1.5],
+   "label": "foot hole 1 rim 0"
+  },
+  {
+   "p": [36.4, 0.0, 1.5],
+   "label": "foot hole 1 rim 1"
+  },
+  {
+   "p": [39.0, 2.6, 1.5],
+   "label": "foot hole 1 rim 2"
+  },
+  {
+   "p": [39.0, -2.6, 1.5],
+   "label": "foot hole 1 rim 3"
+  },
+  {
+   "p": [-18.4, 0.0, 1.5],
+   "label": "foot hole 2 rim 0"
+  },
+  {
+   "p": [-23.6, 0.0, 1.5],
+   "label": "foot hole 2 rim 1"
+  },
+  {
+   "p": [-21.0, 2.6, 1.5],
+   "label": "foot hole 2 rim 2"
+  },
+  {
+   "p": [-21.0, -2.6, 1.5],
+   "label": "foot hole 2 rim 3"
+  },
+  {
+   "p": [-36.4, 0.0, 1.5],
+   "label": "foot hole 3 rim 0"
+  },
+  {
+   "p": [-41.6, 0.0, 1.5],
+   "label": "foot hole 3 rim 1"
+  },
+  {
+   "p": [-39.0, 2.6, 1.5],
+   "label": "foot hole 3 rim 2"
+  },
+  {
+   "p": [-39.0, -2.6, 1.5],
+   "label": "foot hole 3 rim 3"
+  },
+  {
+   "p": [-30.0, 0.0, 10.0],
+   "label": "tube left leg"
+  },
+  {
+   "p": [30.0, 0.0, 10.0],
+   "label": "tube right leg"
+  },
+  {
+   "p": [0.0, 0.0, 25.0],
+   "label": "tube top"
+  },
+  {
+   "p": [0.0, 0.0, 22.2],
+   "label": "tube top inner"
+  },
+  {
+   "p": [-27.0711, 0.0, 22.0711],
+   "label": "tube left bend"
+  },
+  {
+   "p": [27.0711, 0.0, 22.0711],
+   "label": "tube right bend"
+  },
+  {
+   "p": [-43.0, 0.0, 1.5],
+   "label": "foot left"
+  },
+  {
+   "p": [43.0, 4.0, 1.5],
+   "label": "foot right"
+  },
+  {
+   "p": [-30.0, 5.5, 1.5],
+   "label": "foot beside tube"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [21.0, 0.0, 1.5],
+   "label": "foot hole 0 axis"
+  },
+  {
+   "p": [22.4, 0.0, 1.5],
+   "label": "foot hole 0 inner 0"
+  },
+  {
+   "p": [19.6, 0.0, 1.5],
+   "label": "foot hole 0 inner 1"
+  },
+  {
+   "p": [21.0, 1.4, 1.5],
+   "label": "foot hole 0 inner 2"
+  },
+  {
+   "p": [21.0, -1.4, 1.5],
+   "label": "foot hole 0 inner 3"
+  },
+  {
+   "p": [39.0, 0.0, 1.5],
+   "label": "foot hole 1 axis"
+  },
+  {
+   "p": [40.4, 0.0, 1.5],
+   "label": "foot hole 1 inner 0"
+  },
+  {
+   "p": [37.6, 0.0, 1.5],
+   "label": "foot hole 1 inner 1"
+  },
+  {
+   "p": [39.0, 1.4, 1.5],
+   "label": "foot hole 1 inner 2"
+  },
+  {
+   "p": [39.0, -1.4, 1.5],
+   "label": "foot hole 1 inner 3"
+  },
+  {
+   "p": [-21.0, 0.0, 1.5],
+   "label": "foot hole 2 axis"
+  },
+  {
+   "p": [-19.6, 0.0, 1.5],
+   "label": "foot hole 2 inner 0"
+  },
+  {
+   "p": [-22.4, 0.0, 1.5],
+   "label": "foot hole 2 inner 1"
+  },
+  {
+   "p": [-21.0, 1.4, 1.5],
+   "label": "foot hole 2 inner 2"
+  },
+  {
+   "p": [-21.0, -1.4, 1.5],
+   "label": "foot hole 2 inner 3"
+  },
+  {
+   "p": [-39.0, 0.0, 1.5],
+   "label": "foot hole 3 axis"
+  },
+  {
+   "p": [-37.6, 0.0, 1.5],
+   "label": "foot hole 3 inner 0"
+  },
+  {
+   "p": [-40.4, 0.0, 1.5],
+   "label": "foot hole 3 inner 1"
+  },
+  {
+   "p": [-39.0, 1.4, 1.5],
+   "label": "foot hole 3 inner 2"
+  },
+  {
+   "p": [-39.0, -1.4, 1.5],
+   "label": "foot hole 3 inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 18.0],
+   "label": "under bridge"
+  },
+  {
+   "p": [0.0, 0.0, 10.0],
+   "label": "between legs"
+  },
+  {
+   "p": [0.0, 0.0, 31.0],
+   "label": "above bridge"
+  },
+  {
+   "p": [-22.0, 0.0, 17.0],
+   "label": "inside left bend"
+  },
+  {
+   "p": [22.0, 0.0, 17.0],
+   "label": "inside right bend"
+  },
+  {
+   "p": [-32.0208, 0.0, 27.0208],
+   "label": "outside left bend"
+  },
+  {
+   "p": [32.0208, 0.0, 27.0208],
+   "label": "outside right bend"
+  },
+  {
+   "p": [-43.0, 0.0, 5.0],
+   "label": "above foot"
+  },
+  {
+   "p": [0.0, 6.0, 1.5],
+   "label": "beside tube y"
+  },
+  {
+   "p": [-30.0, 0.0, -2.0],
+   "label": "below"
+  }
+ ],
+ "meta": {
+  "level": "hard",
+  "brep_volume": 7165.331,
+  "stl_volume": 7164.686,
+  "stl_vs_brep_rel": -9e-05,
+  "analytic_volume": 7165.331,
+  "analytic_vs_brep_rel": 0.0
+ }
+}

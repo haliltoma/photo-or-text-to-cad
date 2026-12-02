@@ -1,0 +1,26 @@
+{
+ "part": "23-compound-angle-block",
+ "line_completed": false,
+ "model_submissions": 1,
+ "failed_gates": {
+  "visual_verify": 3
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "images_viewed": 1,
+ "duration_s": 500,
+ "notes": "HAT TAMAMLANAMADI (YANLIS ALARM). Model ilk gonderimde numeric_verify gecti (acili delik eksenleri brifte axis vektoru olarak dogrulandi); hakem build STL uzerinde bilgi amacli: tum kontroller gecti. Gorsel: (1) onay ozeti delik eksen yonlerini/acilari GOSTERMIYOR (yalniz giris konumu), kullanici aci hatasini onay kartinda goremez; (2) kontrol listesi delikleri 3 egik + 1 -Z diye siniflandiriyor, oysa dort delik de egik (delik 4 yatayin 30 derece altinda): hatali sinif; (3) render (iso/front/right) blogun -X yuzunu hic gostermiyor, delik 4 gorunmuyor; ust deliklerin cikis yuzu de gorunmuyor. Durustce hole_count ve holes_neg_z ok:false, matches:false verdim -> halt; visual_review Devam et, hat yine halted. Not: parametre negatif olamadigindan phi3=-80 yerine 280 yazdim.",
+ "mcp_text_chars": 29334,
+ "silent_error": false
+}

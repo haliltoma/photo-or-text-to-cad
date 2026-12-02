@@ -1,0 +1,344 @@
+{
+  "a_c136d77d846bf8be26126d04": {
+    "id": "a_c136d77d846bf8be26126d04",
+    "kind": "input_text",
+    "path": "inputs/a25bc7cbab97/input.txt",
+    "sha256": "289120b496a9cc018ee512949d4a0028fe15d5244ac832f4caeecd7bc7e09a4d",
+    "size_bytes": 128,
+    "station": "intake",
+    "attempt": 1,
+    "meta": {
+      "input": true
+    }
+  },
+  "a_d6a2d664ea9e79987d40d957": {
+    "id": "a_d6a2d664ea9e79987d40d957",
+    "kind": "report",
+    "path": "stations/00-intake/attempt-1/inputs.json",
+    "sha256": "cea2ae4b0b8348399665dbd9f269a068c5ab79be82e2adc73a678e5ba65ea7de",
+    "size_bytes": 223,
+    "station": "intake",
+    "attempt": 1,
+    "meta": {
+      "report": "inputs"
+    }
+  },
+  "a_710dc951f860a0ac5c912293": {
+    "id": "a_710dc951f860a0ac5c912293",
+    "kind": "submission",
+    "path": "submissions/01-analysis/design_brief/v1.txt",
+    "sha256": "5980a27259ad9f86dcd7c026e1c73ceafad0b21d5c9808dcd3a3622e1fb3088d",
+    "size_bytes": 1969,
+    "station": "analysis",
+    "attempt": 1,
+    "meta": {
+      "submission": true,
+      "work_id": "design_brief",
+      "version": 1
+    }
+  },
+  "a_f74ddb01a4748858f95fcc36": {
+    "id": "a_f74ddb01a4748858f95fcc36",
+    "kind": "submission",
+    "path": "submissions/01-analysis/design_brief/v2.txt",
+    "sha256": "ddf3bab35cfdc3c4fc12c8768f3dceb1e620d9014ed36b988222485a09b5b619",
+    "size_bytes": 1920,
+    "station": "analysis",
+    "attempt": 3,
+    "meta": {
+      "submission": true,
+      "work_id": "design_brief",
+      "version": 2
+    }
+  },
+  "a_9bf427b471bf269429d03a86": {
+    "id": "a_9bf427b471bf269429d03a86",
+    "kind": "design_brief",
+    "path": "stations/01-analysis/attempt-5/brief.json",
+    "sha256": "e36fa83684ed5e40ba6829d09fa576ed5814d652400618d8c0d46b4bd0bb8126",
+    "size_bytes": 5091,
+    "station": "analysis",
+    "attempt": 5,
+    "meta": {}
+  },
+  "a_b5f3d2b4f0e77a8775338d76": {
+    "id": "a_b5f3d2b4f0e77a8775338d76",
+    "kind": "report",
+    "path": "stations/01-analysis/attempt-5/brief.md",
+    "sha256": "d21f760f9b0110f2e1d2eab93ca22d65f1a90e8c1eec97810803d02102ede5eb",
+    "size_bytes": 815,
+    "station": "analysis",
+    "attempt": 5,
+    "meta": {
+      "report": "brief"
+    }
+  },
+  "a_a982a18dcb787ea582728597": {
+    "id": "a_a982a18dcb787ea582728597",
+    "kind": "report",
+    "path": "stations/02-route/attempt-1/route.json",
+    "sha256": "015b50739c4a688a1057bfbf35524fefb9a06565f9008184399f1fb61ac9d248",
+    "size_bytes": 159,
+    "station": "route",
+    "attempt": 1,
+    "meta": {
+      "report": "route"
+    }
+  },
+  "a_ee8dda89ffc6512937160f9a": {
+    "id": "a_ee8dda89ffc6512937160f9a",
+    "kind": "submission",
+    "path": "submissions/03-build/model_source/v1.txt",
+    "sha256": "0da6fd105874c031850de420e349ecade34c08c6bc68c16a312de77cb1d84f7f",
+    "size_bytes": 702,
+    "station": "build",
+    "attempt": 1,
+    "meta": {
+      "submission": true,
+      "work_id": "model_source",
+      "version": 1
+    }
+  },
+  "a_5b08d5ebc6594a69fdfadb6a": {
+    "id": "a_5b08d5ebc6594a69fdfadb6a",
+    "kind": "cad_source",
+    "path": "stations/03-build/attempt-2/build/model.py",
+    "sha256": "0da6fd105874c031850de420e349ecade34c08c6bc68c16a312de77cb1d84f7f",
+    "size_bytes": 702,
+    "station": "build",
+    "attempt": 2,
+    "meta": {}
+  },
+  "a_583f21eeff388aa1481e148f": {
+    "id": "a_583f21eeff388aa1481e148f",
+    "kind": "step",
+    "path": "stations/03-build/attempt-2/build/model.step",
+    "sha256": "af5ed108437b84e2bb2df1aea23e4c726bafce6cb7e67562d642acccddb3401d",
+    "size_bytes": 36772,
+    "station": "build",
+    "attempt": 2,
+    "meta": {}
+  },
+  "a_d9b48da8b30c42336afe0cf8": {
+    "id": "a_d9b48da8b30c42336afe0cf8",
+    "kind": "stl",
+    "path": "stations/03-build/attempt-2/build/model.stl",
+    "sha256": "5c985aa994beea1d68c922638a1a5247051a42949384043ccc503919e678cf02",
+    "size_bytes": 102684,
+    "station": "build",
+    "attempt": 2,
+    "meta": {}
+  },
+  "a_7891e412287911d35b87885c": {
+    "id": "a_7891e412287911d35b87885c",
+    "kind": "glb",
+    "path": "stations/03-build/attempt-2/build/model.glb",
+    "sha256": "e8a112c221b9a801d2a3aae02b196cc87ef83b48c06935ba1a2fdfe2dd46e8fa",
+    "size_bytes": 84676,
+    "station": "build",
+    "attempt": 2,
+    "meta": {}
+  },
+  "a_8752ac0d7ea7dcaba69d549a": {
+    "id": "a_8752ac0d7ea7dcaba69d549a",
+    "kind": "report",
+    "path": "stations/03-build/attempt-2/geometry.json",
+    "sha256": "0a8c312d1bb4644e57e9e18eda86edc20b692c8cd2ca21c643128e0c2f28ab9b",
+    "size_bytes": 3286,
+    "station": "build",
+    "attempt": 2,
+    "meta": {
+      "role": "geometry"
+    }
+  },
+  "a_122088080d952f864a2bafda": {
+    "id": "a_122088080d952f864a2bafda",
+    "kind": "report",
+    "path": "stations/04-numeric_verify/attempt-1/numeric.json",
+    "sha256": "0f5de912061a522ff811d8693dd37c763162ca2e7bd68cfdb506ddc4018eee0c",
+    "size_bytes": 9583,
+    "station": "numeric_verify",
+    "attempt": 1,
+    "meta": {
+      "role": "numeric",
+      "stl_sha256": "5c985aa994beea1d68c922638a1a5247051a42949384043ccc503919e678cf02"
+    }
+  },
+  "a_1a62711e241e84cb679a743f": {
+    "id": "a_1a62711e241e84cb679a743f",
+    "kind": "submission",
+    "path": "submissions/03-build/model_source/v2.txt",
+    "sha256": "595ec064141270ef89ad8d71517adf4b54c3a4e9c18169d14a42ec2036612cc8",
+    "size_bytes": 693,
+    "station": "build",
+    "attempt": 2,
+    "meta": {
+      "submission": true,
+      "work_id": "model_source",
+      "version": 2
+    }
+  },
+  "a_bd93a890e215cffa048b8c09": {
+    "id": "a_bd93a890e215cffa048b8c09",
+    "kind": "cad_source",
+    "path": "stations/03-build/attempt-3/build/model.py",
+    "sha256": "595ec064141270ef89ad8d71517adf4b54c3a4e9c18169d14a42ec2036612cc8",
+    "size_bytes": 693,
+    "station": "build",
+    "attempt": 3,
+    "meta": {}
+  },
+  "a_e34431eef9bac9da580d8a7b": {
+    "id": "a_e34431eef9bac9da580d8a7b",
+    "kind": "step",
+    "path": "stations/03-build/attempt-3/build/model.step",
+    "sha256": "946cbfb7c2b4df18df61438fae9071fd9132ba3125fee8edb28878c423659eae",
+    "size_bytes": 36772,
+    "station": "build",
+    "attempt": 3,
+    "meta": {}
+  },
+  "a_c63c85e4dd9f69791ce28d2e": {
+    "id": "a_c63c85e4dd9f69791ce28d2e",
+    "kind": "stl",
+    "path": "stations/03-build/attempt-3/build/model.stl",
+    "sha256": "2034f746ec73279c3546421aa9ef3546283ab7f5dbc5a01d8e44285402574d79",
+    "size_bytes": 102684,
+    "station": "build",
+    "attempt": 3,
+    "meta": {}
+  },
+  "a_228f60972f97349a00bd2b5d": {
+    "id": "a_228f60972f97349a00bd2b5d",
+    "kind": "glb",
+    "path": "stations/03-build/attempt-3/build/model.glb",
+    "sha256": "f39064d640f03435d8f9cc8e26b15a423c17f434ef74548fcf5500fec11be4d1",
+    "size_bytes": 84676,
+    "station": "build",
+    "attempt": 3,
+    "meta": {}
+  },
+  "a_e25e0e4a061aa04efe7d646a": {
+    "id": "a_e25e0e4a061aa04efe7d646a",
+    "kind": "report",
+    "path": "stations/03-build/attempt-3/geometry.json",
+    "sha256": "ac868e25a9bb25a035dcb8ebcbe321724674dcf0c231cc075f3dfe48be92ddff",
+    "size_bytes": 3256,
+    "station": "build",
+    "attempt": 3,
+    "meta": {
+      "role": "geometry"
+    }
+  },
+  "a_7c19f36cdffeedd29529e8ef": {
+    "id": "a_7c19f36cdffeedd29529e8ef",
+    "kind": "report",
+    "path": "stations/04-numeric_verify/attempt-2/numeric.json",
+    "sha256": "a17ca2bfcdffe39208e11e03acf5a446db2c9deed17335493c0c6f8ffd786f5a",
+    "size_bytes": 8022,
+    "station": "numeric_verify",
+    "attempt": 2,
+    "meta": {
+      "role": "numeric",
+      "stl_sha256": "2034f746ec73279c3546421aa9ef3546283ab7f5dbc5a01d8e44285402574d79"
+    }
+  },
+  "a_32815c9f1b5f196f27cc234d": {
+    "id": "a_32815c9f1b5f196f27cc234d",
+    "kind": "render",
+    "path": "stations/05-visual_verify/attempt-1/overview.png",
+    "sha256": "525fada2bbc8dd8d394eff6459c9100647b6f9ae59095672399cd6c052764574",
+    "size_bytes": 17172,
+    "station": "visual_verify",
+    "attempt": 1,
+    "meta": {
+      "render_id": "rv_2034f746ec",
+      "sheet": "overview",
+      "width": 1092,
+      "height": 1092
+    }
+  },
+  "a_2d90dde740e3000ac77fdf01": {
+    "id": "a_2d90dde740e3000ac77fdf01",
+    "kind": "render",
+    "path": "stations/05-visual_verify/attempt-1/section.png",
+    "sha256": "39f126ccf6ba15788fa2ea84faeac17a938a55c87b4bed1027fa4fa760d75175",
+    "size_bytes": 26860,
+    "station": "visual_verify",
+    "attempt": 1,
+    "meta": {
+      "render_id": "rv_2034f746ec",
+      "sheet": "section",
+      "width": 1092,
+      "height": 1092
+    }
+  },
+  "a_23690ec3b95fbe3fef7e0958": {
+    "id": "a_23690ec3b95fbe3fef7e0958",
+    "kind": "submission",
+    "path": "submissions/05-visual_verify/visual_verdict/v1.txt",
+    "sha256": "dce4ca311bcc28e7012b679975b2f691891e82562acf60d64612623c18a929d6",
+    "size_bytes": 689,
+    "station": "visual_verify",
+    "attempt": 1,
+    "meta": {
+      "submission": true,
+      "work_id": "visual_verdict",
+      "version": 1
+    }
+  },
+  "a_4373daa3073b407db861c708": {
+    "id": "a_4373daa3073b407db861c708",
+    "kind": "render",
+    "path": "stations/05-visual_verify/attempt-2/overview.png",
+    "sha256": "525fada2bbc8dd8d394eff6459c9100647b6f9ae59095672399cd6c052764574",
+    "size_bytes": 17172,
+    "station": "visual_verify",
+    "attempt": 2,
+    "meta": {
+      "render_id": "rv_2034f746ec",
+      "sheet": "overview",
+      "width": 1092,
+      "height": 1092
+    }
+  },
+  "a_a30534ce6df4410124aadcf9": {
+    "id": "a_a30534ce6df4410124aadcf9",
+    "kind": "render",
+    "path": "stations/05-visual_verify/attempt-2/section.png",
+    "sha256": "39f126ccf6ba15788fa2ea84faeac17a938a55c87b4bed1027fa4fa760d75175",
+    "size_bytes": 26860,
+    "station": "visual_verify",
+    "attempt": 2,
+    "meta": {
+      "render_id": "rv_2034f746ec",
+      "sheet": "section",
+      "width": 1092,
+      "height": 1092
+    }
+  },
+  "a_d04befe1801617d663e0b9ea": {
+    "id": "a_d04befe1801617d663e0b9ea",
+    "kind": "report",
+    "path": "stations/10-deliver/attempt-1/delivery.json",
+    "sha256": "69921e4daa91072715afd69fd0a16c47648cc035f1fdee2679befc7c11f7aa36",
+    "size_bytes": 2916,
+    "station": "deliver",
+    "attempt": 1,
+    "meta": {
+      "role": "delivery"
+    }
+  },
+  "a_60765b7bf9973ef46c351e46": {
+    "id": "a_60765b7bf9973ef46c351e46",
+    "kind": "report",
+    "path": "stations/10-deliver/attempt-1/delivery.md",
+    "sha256": "cb72444f2274981f6b0e22240b67571ed1634dafb008904ece442b599cb3d3c8",
+    "size_bytes": 1410,
+    "station": "deliver",
+    "attempt": 1,
+    "meta": {
+      "role": "delivery_md"
+    }
+  }
+}

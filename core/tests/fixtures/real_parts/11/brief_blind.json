@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "title": "Boru adaptörü",
+  "summary": "Z ekseninde dönel adaptör: Ø28x12 silindir, Ø28'den Ø18'e 10 mm koni, Ø18x12 silindir; Ø12 eksenel delik, altta Ø18x8 yuva ve üst silindirde Ø15 tabanlı 2 mm O-ring kanalı.",
+  "route": "parametric",
+  "placement": {
+    "description": "Eksen Z, XY merkezi (0,0), Z 0..34, alt yüz Z=0"
+  },
+  "parameters": [
+    {
+      "name": "d_big",
+      "label": "Büyük dış çap",
+      "dim": {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "d_small",
+      "label": "Küçük dış çap",
+      "dim": {
+        "value": 18.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "z_cone0",
+      "label": "Koni başlangıcı Z",
+      "dim": {
+        "value": 12.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "z_cone1",
+      "label": "Koni bitişi Z",
+      "dim": {
+        "value": 22.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "height",
+      "label": "Toplam boy",
+      "dim": {
+        "value": 34.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "bore_d",
+      "label": "Eksenel delik çapı",
+      "dim": {
+        "value": 12.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "socket_d",
+      "label": "Alt yuva çapı",
+      "dim": {
+        "value": 18.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "socket_depth",
+      "label": "Alt yuva derinliği",
+      "dim": {
+        "value": 8.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "groove_z0",
+      "label": "Kanal alt Z",
+      "dim": {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "groove_z1",
+      "label": "Kanal üst Z",
+      "dim": {
+        "value": 30.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "groove_d",
+      "label": "Kanal taban çapı",
+      "dim": {
+        "value": 15.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 34.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    ],
+    "bbox_min": [
+      -14.0,
+      -14.0,
+      0.0
+    ],
+    "volume_mm3": 9531.07,
+    "volume_tol_rel": 0.02,
+    "solids": 1,
+    "holes": [
+      {
+        "id": "h1",
+        "diameter": {
+          "value": 12.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          0.0,
+          0.0,
+          34.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": false,
+        "depth": {
+          "value": 26.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "derived",
+          "confirmed": false,
+          "critical": true,
+          "note": "34 - 8 yuva tabani"
+        },
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "h2",
+        "diameter": {
+          "value": 18.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_tol": 0.2,
+        "through": false,
+        "depth": {
+          "value": 8.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "detail": null,
+        "mouth": null
+      }
+    ],
+    "slots": [],
+    "features_exhaustive": false,
+    "solid_points": [
+      [
+        13.0,
+        0.0,
+        5.0
+      ],
+      [
+        10.0,
+        0.0,
+        14.0
+      ],
+      [
+        8.5,
+        0.0,
+        31.0
+      ]
+    ],
+    "void_points": [
+      [
+        0.0,
+        0.0,
+        17.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ],
+      [
+        8.25,
+        0.0,
+        29.0
+      ]
+    ],
+    "sections": [
+      {
+        "id": "z4",
+        "point": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 361.28,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "z15",
+        "point": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 377.78,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "z29",
+        "point": [
+          0.0,
+          0.0,
+          29.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 63.62,
+        "tol_rel": 0.03
+      }
+    ],
+    "walls": [
+      {
+        "id": "w_groove",
+        "origin": [
+          7.5,
+          0.0,
+          29.0
+        ],
+        "direction": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "thickness": {
+          "value": 1.5,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        }
+      }
+    ],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Farklı çaplı boruları birleştiren O-ring kanallı adaptör",
+    "load": null,
+    "fit": "none",
+    "mates_with": null,
+    "material_hint": null,
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [],
+  "open_questions": []
+}

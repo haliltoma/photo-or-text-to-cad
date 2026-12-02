@@ -1,0 +1,19 @@
+{
+ "part": "11-pipe-adapter",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": "watertight,volume,bbox,solid_points,void_points pass",
+ "silent_error": false,
+ "mcp_text_chars": 12480,
+ "images_viewed": 2,
+ "duration_s": 900,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "notes": "FALSE ALARM (summary side): I declared the stepped bore as h1 (Ø12 through from top) and h2 (Ø18 socket from bottom). numeric_verify failed hole.h1.through: 'h1 boydan boya olmalıydı ama karşı yüze çıkmıyor (tabanı ya da basamağı var)'. Model was correct. The brief guide says stepped holes = one hole per bore, but does not say a through bore that meets a wider socket must be declared blind with depth to the step floor; I fixed it by h1 through:false depth 26 and a new analysis round (re-approval). Message did say 'özet yanlışsa' so the direction was reasonable. Render sheets: both clear, section sheet showed bore, socket, groove well."
+}

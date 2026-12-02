@@ -1,0 +1,20 @@
+{
+ "part": "08-enclosure-lid",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "images_viewed": 2,
+ "duration_s": 120,
+ "notes": "Sorunsuz. min_wall_mm sayi olarak kabul edildi. Havalandirma yuvalari (dikdortgen) brifte delik degil; yalniz void_point ve hacimle dogrulandi, gorsel kontrol listesinde yuva maddesi yok (hat yuva sayisini/konumunu ayrica sormuyor). duration_s yaklasik.",
+ "mcp_text_chars": 13544,
+ "silent_error": false
+}

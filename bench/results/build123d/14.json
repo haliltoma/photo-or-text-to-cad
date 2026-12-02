@@ -1,0 +1,15 @@
+{
+  "part": "14-fluted-knob",
+  "kernel": "build123d",
+  "submissions": 2,
+  "passed": true,
+  "final_checks": {
+    "watertight": "pass",
+    "volume": "pass",
+    "bbox": "pass",
+    "solid_points": "pass",
+    "void_points": "pass"
+  },
+  "duration_s": 400.0,
+  "notes": "ilk gönderim: watertight fail; Sphere'in kutbu (Z ekseni) kesim bölgesinde kalınca tessellation deliği oluştu. Çözüm: Solid.make_sphere(20, Plane.YZ, -90, 90, 360) ile kutupları X eksenine alıp taşımak. Sphere'i Rot/rotation ile döndürmek boolean'ı geçersiz kıldı. Süre yaklaşık."
+}

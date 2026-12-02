@@ -1,0 +1,572 @@
+{
+ "part": "24-m3-countersunk-plate",
+ "units": "mm",
+ "volume": {
+  "value": 16049.119,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-35.0, -20.0, 0.0],
+  "max": [35.0, 20.0, 6.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [-22.7, 10.0, 2.2],
+   "label": "M3 hole 0 rim 0"
+  },
+  {
+   "p": [-27.3, 10.0, 2.2],
+   "label": "M3 hole 0 rim 1"
+  },
+  {
+   "p": [-25.0, 12.3, 2.2],
+   "label": "M3 hole 0 rim 2"
+  },
+  {
+   "p": [-25.0, 7.7, 2.2],
+   "label": "M3 hole 0 rim 3"
+  },
+  {
+   "p": [-22.7, -10.0, 2.2],
+   "label": "M3 hole 1 rim 0"
+  },
+  {
+   "p": [-27.3, -10.0, 2.2],
+   "label": "M3 hole 1 rim 1"
+  },
+  {
+   "p": [-25.0, -7.7, 2.2],
+   "label": "M3 hole 1 rim 2"
+  },
+  {
+   "p": [-25.0, -12.3, 2.2],
+   "label": "M3 hole 1 rim 3"
+  },
+  {
+   "p": [-21.5, 10.0, 5.2],
+   "label": "around cone +x 0"
+  },
+  {
+   "p": [-25.0, 6.5, 5.2],
+   "label": "around cone -y 0"
+  },
+  {
+   "p": [-21.5, -10.0, 5.2],
+   "label": "around cone +x 1"
+  },
+  {
+   "p": [-25.0, -13.5, 5.2],
+   "label": "around cone -y 1"
+  },
+  {
+   "p": [0.0, 4.2, 1.5],
+   "label": "beside nut flat"
+  },
+  {
+   "p": [4.8, 0.0, 1.5],
+   "label": "beyond nut corner"
+  },
+  {
+   "p": [-4.8, 0.0, 1.5],
+   "label": "beyond nut corner -"
+  },
+  {
+   "p": [2.85, 0.0, 5.0],
+   "label": "M4 hole wall"
+  },
+  {
+   "p": [3.0, 0.0, 4.2],
+   "label": "above nut pocket"
+  },
+  {
+   "p": [28.4, 0.0, 3.0],
+   "label": "slot wall +x"
+  },
+  {
+   "p": [25.0, 7.4, 3.0],
+   "label": "beyond slot end"
+  },
+  {
+   "p": [21.6, 3.0, 3.0],
+   "label": "slot wall -x"
+  },
+  {
+   "p": [10.0, 0.0, 3.0],
+   "label": "plate"
+  },
+  {
+   "p": [0.0, 15.0, 3.0],
+   "label": "plate +y"
+  },
+  {
+   "p": [30.0, -15.0, 3.0],
+   "label": "plate corner"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [-25.0, 10.0, 2.2],
+   "label": "M3 hole 0 axis"
+  },
+  {
+   "p": [-23.9, 10.0, 2.2],
+   "label": "M3 hole 0 inner 0"
+  },
+  {
+   "p": [-26.1, 10.0, 2.2],
+   "label": "M3 hole 0 inner 1"
+  },
+  {
+   "p": [-25.0, 11.1, 2.2],
+   "label": "M3 hole 0 inner 2"
+  },
+  {
+   "p": [-25.0, 8.9, 2.2],
+   "label": "M3 hole 0 inner 3"
+  },
+  {
+   "p": [-25.0, -10.0, 2.2],
+   "label": "M3 hole 1 axis"
+  },
+  {
+   "p": [-23.9, -10.0, 2.2],
+   "label": "M3 hole 1 inner 0"
+  },
+  {
+   "p": [-26.1, -10.0, 2.2],
+   "label": "M3 hole 1 inner 1"
+  },
+  {
+   "p": [-25.0, -8.9, 2.2],
+   "label": "M3 hole 1 inner 2"
+  },
+  {
+   "p": [-25.0, -11.1, 2.2],
+   "label": "M3 hole 1 inner 3"
+  },
+  {
+   "p": [-25.0, 10.0, 5.4],
+   "label": "cone axis 0"
+  },
+  {
+   "p": [-23.2, 10.0, 5.2],
+   "label": "cone inner +x 0"
+  },
+  {
+   "p": [-25.0, 11.8, 5.2],
+   "label": "cone inner +y 0"
+  },
+  {
+   "p": [-25.0, -10.0, 5.4],
+   "label": "cone axis 1"
+  },
+  {
+   "p": [-23.2, -10.0, 5.2],
+   "label": "cone inner +x 1"
+  },
+  {
+   "p": [-25.0, -8.2, 5.2],
+   "label": "cone inner +y 1"
+  },
+  {
+   "p": [0.0, 0.0, 1.5],
+   "label": "nut pocket centre"
+  },
+  {
+   "p": [2.9, 0.0, 1.5],
+   "label": "nut pocket +x"
+  },
+  {
+   "p": [0.0, 3.0, 1.5],
+   "label": "nut pocket +y"
+  },
+  {
+   "p": [0.0, -3.0, 1.5],
+   "label": "nut pocket -y"
+  },
+  {
+   "p": [0.0, 0.0, 5.0],
+   "label": "M4 hole"
+  },
+  {
+   "p": [25.0, 0.0, 3.0],
+   "label": "slot centre"
+  },
+  {
+   "p": [25.0, 6.0, 3.0],
+   "label": "slot end +"
+  },
+  {
+   "p": [25.0, -6.0, 3.0],
+   "label": "slot end -"
+  },
+  {
+   "p": [27.0, 0.0, 3.0],
+   "label": "slot side"
+  }
+ ],
+ "sections": [
+  {
+   "label": "cone z=5.2 hole 0",
+   "origin": [0.0, 0.0, 5.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-29.5, 5.5, -20.5, 14.5],
+   "area": 60.5718,
+   "tol_area": 0.4,
+   "perimeter": 16.0221,
+   "tol_perimeter": 0.2
+  },
+  {
+   "label": "clearance z=2.13 hole 0",
+   "origin": [0.0, 0.0, 2.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-28.0, 7.0, -22.0, 13.0],
+   "area": 26.9208,
+   "tol_area": 0.3,
+   "perimeter": 10.6814,
+   "tol_perimeter": 0.15
+  },
+  {
+   "label": "cone z=5.2 hole 1",
+   "origin": [0.0, 0.0, 5.2],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-29.5, -14.5, -20.5, -5.5],
+   "area": 60.5718,
+   "tol_area": 0.4,
+   "perimeter": 16.0221,
+   "tol_perimeter": 0.2
+  },
+  {
+   "label": "clearance z=2.13 hole 1",
+   "origin": [0.0, 0.0, 2.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-28.0, -13.0, -22.0, -7.0],
+   "area": 26.9208,
+   "tol_area": 0.3,
+   "perimeter": 10.6814,
+   "tol_perimeter": 0.15
+  },
+  {
+   "label": "hex pocket z=1.37",
+   "origin": [0.0, 0.0, 1.37],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-6.0, -6.0, 6.0, 6.0],
+   "area": 99.1052,
+   "tol_area": 0.4,
+   "perimeter": 24.9415,
+   "tol_perimeter": 0.3
+  },
+  {
+   "label": "M4 hole z=4.77",
+   "origin": [0.0, 0.0, 4.77],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-4.0, -4.0, 4.0, 4.0],
+   "area": 48.0957,
+   "tol_area": 0.4,
+   "perimeter": 14.1372,
+   "tol_perimeter": 0.2
+  },
+  {
+   "label": "slot z=3.13",
+   "origin": [0.0, 0.0, 3.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [20.0, -9.0, 30.0, 9.0],
+   "area": 112.2417,
+   "tol_area": 0.5,
+   "perimeter": 33.2788,
+   "tol_perimeter": 0.4
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "along X through slot and nut pocket z=3",
+   "origin": [45.0, 0.0, 3.0],
+   "dir": [-1.0, 0.0, 0.0],
+   "profile": [7.25, 5.5, 18.0931, 8.3138, 30.8431],
+   "tol": 0.06,
+   "first_hit": 10.0
+  },
+  {
+   "label": "along Y through nut pocket z=1.75",
+   "origin": [0.0, -30.0, 1.75],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [16.4, 7.2, 16.4],
+   "tol": 0.06,
+   "first_hit": 10.0
+  },
+  {
+   "label": "along Y through slot z=3",
+   "origin": [25.0, -30.0, 3.0],
+   "dir": [0.0, 1.0, 0.0],
+   "profile": [13.25, 13.5, 13.25],
+   "tol": 0.06,
+   "first_hit": 10.0
+  },
+  {
+   "label": "M3 hole 0 clear 0",
+   "origin": [-25.0, 11.55, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 0 clear 1",
+   "origin": [-25.0, 8.45, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 0 clear 2",
+   "origin": [-26.55, 10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 0 clear 3",
+   "origin": [-23.45, 10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 0 solid 0",
+   "origin": [-25.0, 11.85, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 0 solid 1",
+   "origin": [-25.0, 8.15, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 0 solid 2",
+   "origin": [-26.85, 10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 0 solid 3",
+   "origin": [-23.15, 10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 1 clear 0",
+   "origin": [-25.0, -8.45, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 1 clear 1",
+   "origin": [-25.0, -11.55, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 1 clear 2",
+   "origin": [-26.55, -10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 1 clear 3",
+   "origin": [-23.45, -10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M3 hole 1 solid 0",
+   "origin": [-25.0, -8.15, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 1 solid 1",
+   "origin": [-25.0, -11.85, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 1 solid 2",
+   "origin": [-26.85, -10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M3 hole 1 solid 3",
+   "origin": [-23.15, -10.0, -12.0],
+   "dir": [0.0, 0.0, 1.0],
+   "profile": [4.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M4 hole clear 0",
+   "origin": [0.0, -2.1, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M4 hole clear 1",
+   "origin": [0.0, 2.1, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M4 hole clear 2",
+   "origin": [-2.1, 0.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M4 hole clear 3",
+   "origin": [2.1, 0.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "M4 hole solid 0",
+   "origin": [0.0, -2.4, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M4 hole solid 1",
+   "origin": [0.0, 2.4, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M4 hole solid 2",
+   "origin": [-2.4, 0.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "M4 hole solid 3",
+   "origin": [2.4, 0.0, 18.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [2.5],
+   "tol": 0.06,
+   "first_hit": 12.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [-22.8133, 11.2625, 5.175],
+   "label": "cone mid 0",
+   "tol": 0.05
+  },
+  {
+   "p": [-22.0988, 11.675, 6.0],
+   "label": "cone rim 0",
+   "tol": 0.05
+  },
+  {
+   "p": [-23.5278, 10.85, 4.35],
+   "label": "cone foot 0",
+   "tol": 0.05
+  },
+  {
+   "p": [-22.8133, -8.7375, 5.175],
+   "label": "cone mid 1",
+   "tol": 0.05
+  },
+  {
+   "p": [-22.0988, -8.325, 6.0],
+   "label": "cone rim 1",
+   "tol": 0.05
+  },
+  {
+   "p": [-23.5278, -9.15, 4.35],
+   "label": "cone foot 1",
+   "tol": 0.05
+  },
+  {
+   "p": [4.1569, 0.0, 1.75],
+   "label": "hex corner edge",
+   "tol": 0.05
+  },
+  {
+   "p": [0.0, 3.6, 1.75],
+   "label": "hex flat",
+   "tol": 0.05
+  },
+  {
+   "p": [3.0, 0.5, 3.5],
+   "label": "hex ceiling",
+   "tol": 0.05
+  },
+  {
+   "p": [27.75, 0.0, 3.0],
+   "label": "slot wall",
+   "tol": 0.05
+  },
+  {
+   "p": [25.0, 6.75, 3.0],
+   "label": "slot end",
+   "tol": 0.05
+  },
+  {
+   "p": [10.0, 10.0, 6.0],
+   "label": "top",
+   "tol": 0.05
+  }
+ ],
+ "center_of_mass": {
+  "value": [-0.4036, -0.0, 3.0019],
+  "tol": 0.1
+ },
+ "topology": {
+  "genus": 4
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 16049.119,
+  "analytic_volume": 16049.119,
+  "analytic_vs_brep_rel": 0.0,
+  "stl_volume": 16049.17,
+  "stl_vs_brep_rel": 3e-06
+ }
+}

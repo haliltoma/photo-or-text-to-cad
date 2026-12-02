@@ -1,0 +1,11 @@
+src/shared/contracts.gen.ts
+schema/
+out/
+node_modules/
+test-results/
+playwright-report/
+pnpm-lock.yaml
+design/
+evidence/
+src/renderer/styles/tokens.css
+tests/fixtures/

@@ -1,0 +1,561 @@
+{
+ "part": "27-square-round-adapter",
+ "units": "mm",
+ "volume": {
+  "value": 12115.546,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-28.0, -28.0, -3.0],
+  "max": [28.0, 28.0, 30.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [26.85, 24.0, -1.5],
+   "label": "flange hole 0 rim 0"
+  },
+  {
+   "p": [21.15, 24.0, -1.5],
+   "label": "flange hole 0 rim 1"
+  },
+  {
+   "p": [24.0, 26.85, -1.5],
+   "label": "flange hole 0 rim 2"
+  },
+  {
+   "p": [24.0, 21.15, -1.5],
+   "label": "flange hole 0 rim 3"
+  },
+  {
+   "p": [-21.15, 24.0, -1.5],
+   "label": "flange hole 1 rim 0"
+  },
+  {
+   "p": [-26.85, 24.0, -1.5],
+   "label": "flange hole 1 rim 1"
+  },
+  {
+   "p": [-24.0, 26.85, -1.5],
+   "label": "flange hole 1 rim 2"
+  },
+  {
+   "p": [-24.0, 21.15, -1.5],
+   "label": "flange hole 1 rim 3"
+  },
+  {
+   "p": [26.85, -24.0, -1.5],
+   "label": "flange hole 2 rim 0"
+  },
+  {
+   "p": [21.15, -24.0, -1.5],
+   "label": "flange hole 2 rim 1"
+  },
+  {
+   "p": [24.0, -21.15, -1.5],
+   "label": "flange hole 2 rim 2"
+  },
+  {
+   "p": [24.0, -26.85, -1.5],
+   "label": "flange hole 2 rim 3"
+  },
+  {
+   "p": [-21.15, -24.0, -1.5],
+   "label": "flange hole 3 rim 0"
+  },
+  {
+   "p": [-26.85, -24.0, -1.5],
+   "label": "flange hole 3 rim 1"
+  },
+  {
+   "p": [-24.0, -21.15, -1.5],
+   "label": "flange hole 3 rim 2"
+  },
+  {
+   "p": [-24.0, -26.85, -1.5],
+   "label": "flange hole 3 rim 3"
+  },
+  {
+   "p": [17.5, 0.0, 7.5],
+   "label": "wall +x low"
+  },
+  {
+   "p": [-17.5, 0.0, 7.5],
+   "label": "wall -x low"
+  },
+  {
+   "p": [0.0, 17.5, 7.5],
+   "label": "wall +y low"
+  },
+  {
+   "p": [0.0, -17.5, 7.5],
+   "label": "wall -y low"
+  },
+  {
+   "p": [14.5, 0.0, 22.5],
+   "label": "wall +x high"
+  },
+  {
+   "p": [0.0, -14.5, 22.5],
+   "label": "wall -y high"
+  },
+  {
+   "p": [13.364, 13.364, 15.0],
+   "label": "wall corner mid"
+  },
+  {
+   "p": [22.0, 0.0, -1.5],
+   "label": "flange +x"
+  },
+  {
+   "p": [0.0, -22.0, -1.5],
+   "label": "flange -y"
+  },
+  {
+   "p": [-14.5, 0.0, 22.5],
+   "label": "wall -x high"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [24.0, 24.0, -1.5],
+   "label": "flange hole 0 axis"
+  },
+  {
+   "p": [25.65, 24.0, -1.5],
+   "label": "flange hole 0 inner 0"
+  },
+  {
+   "p": [22.35, 24.0, -1.5],
+   "label": "flange hole 0 inner 1"
+  },
+  {
+   "p": [24.0, 25.65, -1.5],
+   "label": "flange hole 0 inner 2"
+  },
+  {
+   "p": [24.0, 22.35, -1.5],
+   "label": "flange hole 0 inner 3"
+  },
+  {
+   "p": [-24.0, 24.0, -1.5],
+   "label": "flange hole 1 axis"
+  },
+  {
+   "p": [-22.35, 24.0, -1.5],
+   "label": "flange hole 1 inner 0"
+  },
+  {
+   "p": [-25.65, 24.0, -1.5],
+   "label": "flange hole 1 inner 1"
+  },
+  {
+   "p": [-24.0, 25.65, -1.5],
+   "label": "flange hole 1 inner 2"
+  },
+  {
+   "p": [-24.0, 22.35, -1.5],
+   "label": "flange hole 1 inner 3"
+  },
+  {
+   "p": [24.0, -24.0, -1.5],
+   "label": "flange hole 2 axis"
+  },
+  {
+   "p": [25.65, -24.0, -1.5],
+   "label": "flange hole 2 inner 0"
+  },
+  {
+   "p": [22.35, -24.0, -1.5],
+   "label": "flange hole 2 inner 1"
+  },
+  {
+   "p": [24.0, -22.35, -1.5],
+   "label": "flange hole 2 inner 2"
+  },
+  {
+   "p": [24.0, -25.65, -1.5],
+   "label": "flange hole 2 inner 3"
+  },
+  {
+   "p": [-24.0, -24.0, -1.5],
+   "label": "flange hole 3 axis"
+  },
+  {
+   "p": [-22.35, -24.0, -1.5],
+   "label": "flange hole 3 inner 0"
+  },
+  {
+   "p": [-25.65, -24.0, -1.5],
+   "label": "flange hole 3 inner 1"
+  },
+  {
+   "p": [-24.0, -22.35, -1.5],
+   "label": "flange hole 3 inner 2"
+  },
+  {
+   "p": [-24.0, -25.65, -1.5],
+   "label": "flange hole 3 inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 7.5],
+   "label": "bore low"
+  },
+  {
+   "p": [0.0, 0.0, -1.5],
+   "label": "bore flange"
+  },
+  {
+   "p": [0.0, 0.0, 31.0],
+   "label": "above"
+  },
+  {
+   "p": [16.5, 0.0, 25.0],
+   "label": "outside high"
+  },
+  {
+   "p": [13.5, 0.0, 15.0],
+   "label": "inside mid"
+  },
+  {
+   "p": [30.0, 0.0, -1.5],
+   "label": "beyond flange"
+  },
+  {
+   "p": [0.0, 0.0, -5.0],
+   "label": "below"
+  },
+  {
+   "p": [8.0, 8.0, 25.0],
+   "label": "bore high corner"
+  }
+ ],
+ "sections": [
+  {
+   "label": "ring z=7.37",
+   "origin": [0.0, 0.0, 7.37],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 259.9928,
+   "tol_area": 2.5,
+   "perimeter": 259.9928,
+   "tol_perimeter": 2.5
+  },
+  {
+   "label": "ring z=15.13",
+   "origin": [0.0, 0.0, 15.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 224.5772,
+   "tol_area": 2.5,
+   "perimeter": 224.5772,
+   "tol_perimeter": 2.5
+  },
+  {
+   "label": "ring z=22.37",
+   "origin": [0.0, 0.0, 22.37],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 195.6086,
+   "tol_area": 2.0,
+   "perimeter": 195.6086,
+   "tol_perimeter": 2.5
+  },
+  {
+   "label": "corner z=7.37",
+   "origin": [0.0, 0.0, 7.37],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [8.0, 8.0, 22.0, 22.0],
+   "area": 32.9982,
+   "tol_area": 0.5,
+   "perimeter": 32.9982,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "XZ y=0.37",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "area": 180.0,
+   "tol_area": 0.2,
+   "perimeter": 174.3765,
+   "tol_perimeter": 0.4
+  },
+  {
+   "label": "flange z=-1.5",
+   "origin": [0.0, 0.0, -1.5],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 1766.0819,
+   "tol_area": 3.0,
+   "perimeter": 414.2478,
+   "tol_perimeter": 3.0
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "wall along X z=3.0",
+   "origin": [-45.0, 0.37, 3.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 34.8, 2.0],
+   "tol": 0.05,
+   "first_hit": 25.6
+  },
+  {
+   "label": "wall along X z=7.5",
+   "origin": [-45.0, 0.37, 7.5],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 33.0, 2.0],
+   "tol": 0.05,
+   "first_hit": 26.5
+  },
+  {
+   "label": "wall along X z=12.0",
+   "origin": [-45.0, 0.37, 12.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 31.2, 2.0],
+   "tol": 0.05,
+   "first_hit": 27.4
+  },
+  {
+   "label": "wall along X z=18.0",
+   "origin": [-45.0, 0.37, 18.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 28.8, 2.0],
+   "tol": 0.05,
+   "first_hit": 28.6
+  },
+  {
+   "label": "wall along X z=25.0",
+   "origin": [-45.0, 0.37, 25.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 26.0, 2.0],
+   "tol": 0.05,
+   "first_hit": 30.0
+  },
+  {
+   "label": "wall along X z=29.0",
+   "origin": [-45.0, 0.37, 29.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [2.0, 24.4, 2.0],
+   "tol": 0.05,
+   "first_hit": 30.8
+  },
+  {
+   "label": "diagonal z=7.5",
+   "origin": [40.0, 40.0, 7.5],
+   "dir": [-0.707107, -0.707107, 0.0],
+   "profile": [2.0, 42.5269, 2.0],
+   "tol": 0.1,
+   "first_hit": 33.3051
+  },
+  {
+   "label": "diagonal z=15.13",
+   "origin": [40.0, 40.0, 15.13],
+   "dir": [-0.707107, -0.707107, 0.0],
+   "profile": [2.0, 35.7003, 2.0],
+   "tol": 0.1,
+   "first_hit": 36.7184
+  },
+  {
+   "label": "diagonal z=22.5",
+   "origin": [40.0, 40.0, 22.5],
+   "dir": [-0.707107, -0.707107, 0.0],
+   "profile": [2.0, 30.1066, 2.0],
+   "tol": 0.1,
+   "first_hit": 39.5152
+  },
+  {
+   "label": "down onto the sloped wall",
+   "origin": [17.5, 0.37, 40.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [10.0],
+   "tol": 0.06,
+   "first_hit": 27.5
+  },
+  {
+   "label": "flange hole 0 clear 0",
+   "origin": [24.0, 21.9, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 0 clear 1",
+   "origin": [24.0, 26.1, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 0 clear 2",
+   "origin": [21.9, 24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 0 clear 3",
+   "origin": [26.1, 24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 0 solid 0",
+   "origin": [24.0, 21.6, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 0 solid 1",
+   "origin": [24.0, 26.4, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 0 solid 2",
+   "origin": [21.6, 24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 0 solid 3",
+   "origin": [26.4, 24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 3 clear 0",
+   "origin": [-24.0, -26.1, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 3 clear 1",
+   "origin": [-24.0, -21.9, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 3 clear 2",
+   "origin": [-26.1, -24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 3 clear 3",
+   "origin": [-21.9, -24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "flange hole 3 solid 0",
+   "origin": [-24.0, -26.4, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 3 solid 1",
+   "origin": [-24.0, -21.6, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 3 solid 2",
+   "origin": [-26.4, -24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  },
+  {
+   "label": "flange hole 3 solid 3",
+   "origin": [-21.6, -24.0, 12.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06,
+   "first_hit": 12.0
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [16.4497, 16.4497, 7.5],
+   "label": "outer corner z=7.5",
+   "tol": 0.06
+  },
+  {
+   "p": [15.0355, 15.0355, 7.5],
+   "label": "inner corner z=7.5",
+   "tol": 0.06
+  },
+  {
+   "p": [14.0711, 14.0711, 15.0],
+   "label": "outer corner z=15",
+   "tol": 0.06
+  },
+  {
+   "p": [10.0459, 10.0459, 30.0],
+   "label": "outer corner top rim",
+   "tol": 0.06
+  },
+  {
+   "p": [18.5, 0.37, 7.5],
+   "label": "outer flat z=7.5",
+   "tol": 0.05
+  },
+  {
+   "p": [16.5, 0.37, 7.5],
+   "label": "inner flat z=7.5",
+   "tol": 0.05
+  },
+  {
+   "p": [22.0, 5.0, 0.0],
+   "label": "flange top",
+   "tol": 0.05
+  },
+  {
+   "p": [22.0, 5.0, -3.0],
+   "label": "flange bottom",
+   "tol": 0.05
+  },
+  {
+   "p": [13.0, 0.37, 30.0],
+   "label": "top rim face",
+   "tol": 0.05
+  }
+ ],
+ "center_of_mass": {
+  "value": [0.0, -0.0, 6.9882],
+  "tol": 0.1
+ },
+ "topology": {
+  "genus": 5
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 12115.546,
+  "analytic_volume": 12115.546,
+  "analytic_vs_brep_rel": 0.0,
+  "stl_volume": 12115.227,
+  "stl_vs_brep_rel": -2.6e-05
+ }
+}

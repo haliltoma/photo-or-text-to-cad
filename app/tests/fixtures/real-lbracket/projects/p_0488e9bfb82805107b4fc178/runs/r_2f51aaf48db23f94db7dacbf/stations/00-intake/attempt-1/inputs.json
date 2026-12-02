@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    {
+      "id": "a_c136d77d846bf8be26126d04",
+      "kind": "input_text",
+      "name": "input.txt",
+      "category": "text",
+      "size_bytes": 128,
+      "problem": null,
+      "chars": 120
+    }
+  ]
+}

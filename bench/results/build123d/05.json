@@ -1,0 +1,15 @@
+{
+  "part": "05-pocket-block",
+  "kernel": "build123d",
+  "submissions": 1,
+  "passed": true,
+  "final_checks": {
+    "watertight": "pass",
+    "volume": "pass",
+    "bbox": "pass",
+    "solid_points": "pass",
+    "void_points": "pass"
+  },
+  "duration_s": 60.0,
+  "notes": "ilk gönderimde geçti; süre yaklaşık (toplu ölçüm)"
+}

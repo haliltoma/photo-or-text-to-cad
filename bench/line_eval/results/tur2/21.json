@@ -1,0 +1,17 @@
+{
+ "part": "21-living-hinge-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": "all 9 pass",
+ "silent_error": false,
+ "mcp_text_chars": 9074,
+ "images_viewed": 2,
+ "duration_s": 600,
+ "unseen_items": 0,
+ "followup_rounds": 0,
+ "render_sheets": 2,
+ "notes": "Clean pass. The critical 0.5 mm hinge band is protected by my wall check (tol 0.05) and an x-section with tol_rel 0.005; the line's own checklist/visual cannot read 0.5 mm from pixels (my verdict says so). Own mistake caught locally before submission: first volume arithmetic used hole area instead of volume (my script check against the model exposed it), model itself was right."
+}

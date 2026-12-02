@@ -1,0 +1,378 @@
+{
+ "schema_version": 1,
+ "title": "Muhafaza kapağı",
+ "summary": "60x40x2 plaka (R4 köşe), üstünde 3 mm yüksek 1,2 mm duvarlı dudak, dört Ø3,2 vida deliği ve üç 20x2 havalandırma yuvası.",
+ "route": "parametric",
+ "placement": {
+  "description": "Plaka X -30..30, Y -20..20, Z 0..2; dudak Z 2..5 plakanın üstünde, merkezli; üstü açık, içi plakaya kadar boş. Baskı yönünde, kaydırma yok."
+ },
+ "parameters": [
+  {
+   "name": "plate_x",
+   "label": "Plaka X",
+   "dim": {
+    "value": 60,
+    "source": "user"
+   }
+  },
+  {
+   "name": "plate_y",
+   "label": "Plaka Y",
+   "dim": {
+    "value": 40,
+    "source": "user"
+   }
+  },
+  {
+   "name": "plate_t",
+   "label": "Plaka kalınlığı",
+   "dim": {
+    "value": 2,
+    "source": "user"
+   }
+  },
+  {
+   "name": "plate_r",
+   "label": "Plaka köşe R",
+   "dim": {
+    "value": 4,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_h",
+   "label": "Dudak yüksekliği",
+   "dim": {
+    "value": 3,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_out_x",
+   "label": "Dudak dış X",
+   "dim": {
+    "value": 55.6,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_out_y",
+   "label": "Dudak dış Y",
+   "dim": {
+    "value": 35.6,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_out_r",
+   "label": "Dudak dış R",
+   "dim": {
+    "value": 1.8,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_in_x",
+   "label": "Dudak iç X",
+   "dim": {
+    "value": 53.2,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_in_y",
+   "label": "Dudak iç Y",
+   "dim": {
+    "value": 33.2,
+    "source": "user"
+   }
+  },
+  {
+   "name": "lip_in_r",
+   "label": "Dudak iç R",
+   "dim": {
+    "value": 0.6,
+    "source": "user"
+   }
+  },
+  {
+   "name": "screw_d",
+   "label": "Vida deliği çapı",
+   "dim": {
+    "value": 3.2,
+    "source": "user"
+   }
+  },
+  {
+   "name": "screw_x",
+   "label": "Vida X",
+   "dim": {
+    "value": 22,
+    "source": "user"
+   }
+  },
+  {
+   "name": "screw_y",
+   "label": "Vida Y",
+   "dim": {
+    "value": 12,
+    "source": "user"
+   }
+  },
+  {
+   "name": "vent_len",
+   "label": "Yuva uzunluğu",
+   "dim": {
+    "value": 20,
+    "source": "user"
+   }
+  },
+  {
+   "name": "vent_w",
+   "label": "Yuva genişliği",
+   "dim": {
+    "value": 2,
+    "source": "user"
+   }
+  },
+  {
+   "name": "vent_pitch",
+   "label": "Yuva aralığı",
+   "dim": {
+    "value": 6,
+    "source": "user"
+   }
+  }
+ ],
+ "expectations": {
+  "size": [
+   {
+    "value": 60,
+    "source": "user"
+   },
+   {
+    "value": 40,
+    "source": "user"
+   },
+   {
+    "value": 5,
+    "source": "user"
+   }
+  ],
+  "bbox_min": [
+   -30,
+   -20,
+   0
+  ],
+  "volume_mm3": 5100.13,
+  "solids": 1,
+  "holes": [
+   {
+    "id": "s1",
+    "diameter": {
+     "value": 3.2,
+     "source": "user"
+    },
+    "position": [
+     22,
+     12,
+     2
+    ],
+    "through": true
+   },
+   {
+    "id": "s2",
+    "diameter": {
+     "value": 3.2,
+     "source": "user"
+    },
+    "position": [
+     -22,
+     12,
+     2
+    ],
+    "through": true
+   },
+   {
+    "id": "s3",
+    "diameter": {
+     "value": 3.2,
+     "source": "user"
+    },
+    "position": [
+     22,
+     -12,
+     2
+    ],
+    "through": true
+   },
+   {
+    "id": "s4",
+    "diameter": {
+     "value": 3.2,
+     "source": "user"
+    },
+    "position": [
+     -22,
+     -12,
+     2
+    ],
+    "through": true
+   }
+  ],
+  "solid_points": [
+   [
+    0,
+    12,
+    1
+   ],
+   [
+    -27.2,
+    0,
+    3.5
+   ],
+   [
+    0,
+    -17.2,
+    3.5
+   ],
+   [
+    28.5,
+    0,
+    1
+   ]
+  ],
+  "void_points": [
+   [
+    22,
+    12,
+    1
+   ],
+   [
+    -22,
+    12,
+    1
+   ],
+   [
+    22,
+    -12,
+    1
+   ],
+   [
+    -22,
+    -12,
+    1
+   ],
+   [
+    0,
+    -6,
+    1
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    6,
+    1
+   ],
+   [
+    0,
+    10,
+    3.5
+   ]
+  ],
+  "min_wall_mm": 1.2,
+  "slots": [
+   {
+    "id": "vent1",
+    "shape": "rect",
+    "width": {
+     "value": 2,
+     "source": "user"
+    },
+    "length": {
+     "value": 20,
+     "source": "user"
+    },
+    "position": [
+     0,
+     -6,
+     2
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "through": true
+   },
+   {
+    "id": "vent2",
+    "shape": "rect",
+    "width": {
+     "value": 2,
+     "source": "user"
+    },
+    "length": {
+     "value": 20,
+     "source": "user"
+    },
+    "position": [
+     0,
+     0,
+     2
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "through": true
+   },
+   {
+    "id": "vent3",
+    "shape": "rect",
+    "width": {
+     "value": 2,
+     "source": "user"
+    },
+    "length": {
+     "value": 20,
+     "source": "user"
+    },
+    "position": [
+     0,
+     6,
+     2
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "through": true
+   }
+  ]
+ },
+ "intent": {
+  "purpose": "07 kutusunun iç boşluğuna oturan havalandırma yuvalı kapak"
+ }
+}

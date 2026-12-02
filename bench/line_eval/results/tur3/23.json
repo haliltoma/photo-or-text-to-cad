@@ -1,0 +1,33 @@
+{
+ "part": "23-compound-angle-block",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "mcp_text_chars": 14311,
+ "images_viewed": 3,
+ "duration_s": 56,
+ "unseen_items": [
+  "holes_oblique",
+  "holes_oblique_2",
+  "holes_oblique_3",
+  "holes_oblique_4"
+ ],
+ "followup_rounds": 1,
+ "render_sheets": 3,
+ "visual_seconds": 20,
+ "notes": "Ilk gonderimde tum kapilar gecti (brief yon vektorleri ve hacim onceden hesaplandi). Gorsel: ana sayfada 4 delik sayilabildi ama eksen yonu/aci yalniz agizdan okunamadi, 4 maddeyi dürüstce unseen verdim. Hat followup_sheet2 ve 3 (her delik icin axis + cut gorunumu) cizdi; axis gorunumunde delikten isik gecen yuvarlak daire, cut gorunumunde egik kanal acik gorundu; 4 madde de true. Kesit gorunumunde kesit duzlemine dik egim bileseni (h3 -Y) dogrudan gorulemedi, notta belirttim; hat bunu istemedi. Acilar sayisal olarak gorselden dogrulanamaz; sayisal kapi yapiyor.",
+ "silent_error": false
+}

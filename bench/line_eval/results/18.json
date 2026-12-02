@@ -1,0 +1,22 @@
+{
+ "part": "18-flange-housing",
+ "line_completed": true,
+ "model_submissions": 2,
+ "failed_gates": {
+  "numeric_verify:hole.position x3 (set screws)": 1
+ },
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 17307,
+ "images_viewed": 1,
+ "duration_s": 54,
+ "notes": "GERÇEK HATA YAKALANDI (yanlış alarm değil): ilk modelde set vida silindirlerinin uzunluğunu yanlış hesapladım (dış yüzeye ulaşmıyor, kör delik oldu); hacim kapısı (%2 tolerans) bunu göremedi, delik konumu kapısı yakaladı (ölçülen giriş 17.5, beklenen 20). Düzeltme ipucu ('merkezi +2.5 mm kaydırın') nedeni doğru göstermiyor (delik yanlış konumda değil, kısa) ama yönlendirme yeterliydi. 2. gönderimde geçti. Kademeli delik (Ø22 geçiş + Ø30 üst yuva): bore'u silindirik bölümün başlangıcı (Z=20, through) ve yuvayı Ø30 kör delik derinlik 8 (Z=28) olarak yazdım, kapı bunu kabul etti (06'daki havşa dersi uygulandı). R3 köşe yuvarlaması ve delik çapları dışında yalnız solid nokta ile dolaylı. Kontrol listesi delik sayısını 11 saydı (yuva dahil), görsel olarak 10 farklı delik + yuva; sayma kuralı belirsiz."
+}

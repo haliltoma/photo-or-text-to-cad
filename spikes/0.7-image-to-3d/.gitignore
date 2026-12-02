@@ -1,0 +1,6 @@
+repos/
+downloads/
+.venv/
+hf-cache/
+work/
+__pycache__/

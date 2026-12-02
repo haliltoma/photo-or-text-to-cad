@@ -1,0 +1,27 @@
+{
+ "part": "22-insert-boss-plate",
+ "line_completed": true,
+ "model_submissions": 3,
+ "failed_gates": {
+  "build.ok": 2,
+  "numeric_verify:hole.position+depth": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "topology": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 24797,
+ "images_viewed": 1,
+ "duration_s": 76,
+ "notes": "2 build hatasi kendi build123d hatam (edge.radius/center). YANLIS ALARM: 0.4x45 pahli cepte hat deligin girisini Z=12.6, derinligi 5.6 olcuyor (silindirik kisim); tarifin 'Z=13'ten 6.0 derin'ine gore ozetim dogruydu, model dogruydu; hat 'merkezi +0.4 kaydir' diyor, ki yaniltici. Ozeti (12.6 / 5.6) uyarlayarak gectim. Eksenel es merkezli kilavuz delik ayri delik sayiliyor (7), gorselde ayirt edilemiyor."
+}

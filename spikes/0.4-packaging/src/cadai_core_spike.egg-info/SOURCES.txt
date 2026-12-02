@@ -1,0 +1,9 @@
+pyproject.toml
+src/cadai_core_spike/__init__.py
+src/cadai_core_spike/__main__.py
+src/cadai_core_spike/cli.py
+src/cadai_core_spike.egg-info/PKG-INFO
+src/cadai_core_spike.egg-info/SOURCES.txt
+src/cadai_core_spike.egg-info/dependency_links.txt
+src/cadai_core_spike.egg-info/requires.txt
+src/cadai_core_spike.egg-info/top_level.txt

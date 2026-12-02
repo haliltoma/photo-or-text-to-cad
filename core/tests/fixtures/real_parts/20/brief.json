@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "title": "Yerinde baskılı pim bağlantısı",
+  "summary": "40x30x10 blok (Ø8,6 merkez delik, iki Ø3,4 montaj deliği) ve içinde 0,3 mm radyal / 0,4 mm eksenel boşlukla duran Ø8 şaftlı, Ø14 kafa ve flanşlı ayrı pim gövdesi. İki gövde birbirine değmez.",
+  "route": "parametric",
+  "placement": {
+    "description": "Blok X -20..20, Y -15..15, Z 0..10; pim ekseni X=0,Y=0, Z -2.4..12.4"
+  },
+  "parameters": [
+    {
+      "name": "block_x",
+      "label": "Blok X",
+      "dim": {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "block_y",
+      "label": "Blok Y",
+      "dim": {
+        "value": 30.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "block_z",
+      "label": "Blok Z",
+      "dim": {
+        "value": 10.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "hole_d",
+      "label": "Merkez delik çapı",
+      "dim": {
+        "value": 8.6,
+        "tol": 0.1,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "mount_d",
+      "label": "Montaj deliği çapı",
+      "dim": {
+        "value": 3.4,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "mount_x",
+      "label": "Montaj deliği X",
+      "dim": {
+        "value": 15.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "shaft_d",
+      "label": "Şaft çapı",
+      "dim": {
+        "value": 8.0,
+        "tol": 0.1,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "head_d",
+      "label": "Kafa/flanş çapı",
+      "dim": {
+        "value": 14.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "pin_z0",
+      "label": "Pim alt Z",
+      "dim": {
+        "value": -2.4,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "pin_z1",
+      "label": "Pim üst Z",
+      "dim": {
+        "value": 12.4,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "cap_t",
+      "label": "Kafa/flanş kalınlığı",
+      "dim": {
+        "value": 2.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 30.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 14.8,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "derived",
+        "confirmed": false,
+        "critical": true,
+        "note": "-2.4..12.4"
+      }
+    ],
+    "bbox_min": [
+      -20.0,
+      -15.0,
+      -2.4
+    ],
+    "volume_mm3": 12396.15,
+    "volume_tol_rel": 0.02,
+    "solids": 2,
+    "holes": [
+      {
+        "id": "h1",
+        "diameter": {
+          "value": 8.6,
+          "tol": 0.1,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "h2",
+        "diameter": {
+          "value": 3.4,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          15.0,
+          0.0,
+          10.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      },
+      {
+        "id": "h3",
+        "diameter": {
+          "value": 3.4,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          -15.0,
+          0.0,
+          10.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null,
+        "mouth": null
+      }
+    ],
+    "slots": [],
+    "features_exhaustive": false,
+    "solid_points": [
+      [
+        10.0,
+        0.0,
+        5.0
+      ],
+      [
+        0.0,
+        10.0,
+        5.0
+      ],
+      [
+        0.0,
+        0.0,
+        5.0
+      ],
+      [
+        6.0,
+        0.0,
+        11.4
+      ],
+      [
+        6.0,
+        0.0,
+        -1.4
+      ]
+    ],
+    "void_points": [
+      [
+        15.0,
+        0.0,
+        5.0
+      ],
+      [
+        -15.0,
+        0.0,
+        5.0
+      ]
+    ],
+    "sections": [
+      {
+        "id": "z5",
+        "point": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 1174.02,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "x0",
+        "point": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "area_mm2": 356.4,
+        "tol_rel": 0.01
+      },
+      {
+        "id": "z11",
+        "point": [
+          0.0,
+          0.0,
+          11.4
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 153.94,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "zm1",
+        "point": [
+          0.0,
+          0.0,
+          -1.4
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 153.94,
+        "tol_rel": 0.03
+      }
+    ],
+    "walls": [],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Montajsız baskılı pimli menteşe örneği",
+    "load": null,
+    "fit": "clearance",
+    "mates_with": null,
+    "material_hint": null,
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [],
+  "open_questions": []
+}

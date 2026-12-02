@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "title": "Oluklu düğme",
+  "summary": "Ø30x18 silindir düğme; üst dış kenarı R3 yuvarlatılmış, çevrede 12 adet Ø3 boydan boya oluk, alttan 12 mm derin D milli delik ve üstte R20 küresel çukur.",
+  "route": "parametric",
+  "placement": {
+    "description": "Eksen Z, XY merkezi (0,0), Z 0..18, alt yüz Z=0"
+  },
+  "parameters": [
+    {
+      "name": "d_body",
+      "label": "Gövde çapı",
+      "dim": {
+        "value": 30.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "h_body",
+      "label": "Gövde yüksekliği",
+      "dim": {
+        "value": 18.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "fillet_r",
+      "label": "Üst kenar yuvarlama",
+      "dim": {
+        "value": 3.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "flute_d",
+      "label": "Oluk çapı",
+      "dim": {
+        "value": 3.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "flute_count",
+      "label": "Oluk adedi",
+      "dim": {
+        "value": 12.0,
+        "tol": 0.2,
+        "unit": "count",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "shaft_d",
+      "label": "Mil deliği çapı",
+      "dim": {
+        "value": 8.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "shaft_flat_x",
+      "label": "D düzlemi X konumu",
+      "dim": {
+        "value": 2.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "shaft_depth",
+      "label": "Mil deliği derinliği",
+      "dim": {
+        "value": 12.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "sphere_r",
+      "label": "Küresel çukur yarıçapı",
+      "dim": {
+        "value": 20.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "sphere_cz",
+      "label": "Küre merkezi Z",
+      "dim": {
+        "value": 36.5,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 29.85,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 29.85,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 18.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    ],
+    "bbox_min": [
+      -14.925,
+      -14.925,
+      0.0
+    ],
+    "volume_mm3": 11194.2,
+    "volume_tol_rel": 0.02,
+    "solids": 1,
+    "holes": [
+      {
+        "id": "h1",
+        "diameter": {
+          "value": 8.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_from": [],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_tol": 0.2,
+        "through": false,
+        "depth": {
+          "value": 12.0,
+          "tol": 0.2,
+          "unit": "mm",
+          "source": "user",
+          "confirmed": true,
+          "critical": true,
+          "note": null
+        },
+        "detail": null,
+        "mouth": null
+      }
+    ],
+    "slots": [],
+    "features_exhaustive": false,
+    "solid_points": [
+      [
+        0.0,
+        0.0,
+        14.5
+      ],
+      [
+        3.2,
+        0.0,
+        6.0
+      ],
+      [
+        0.0,
+        10.0,
+        9.0
+      ],
+      [
+        12.557,
+        3.365,
+        16.5
+      ]
+    ],
+    "void_points": [
+      [
+        -1.0,
+        0.0,
+        6.0
+      ],
+      [
+        0.0,
+        0.0,
+        17.5
+      ]
+    ],
+    "sections": [
+      {
+        "id": "z9",
+        "point": [
+          0.0,
+          0.0,
+          9.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "area_mm2": 621.6,
+        "tol_rel": 0.03
+      },
+      {
+        "id": "a15",
+        "point": [
+          0.0,
+          0.0,
+          9.0
+        ],
+        "normal": [
+          -0.2588,
+          0.9659,
+          0.0
+        ],
+        "area_mm2": 441.74,
+        "tol_rel": 0.03
+      }
+    ],
+    "walls": [],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Potansiyometre mili düğmesi",
+    "load": null,
+    "fit": "none",
+    "mates_with": null,
+    "material_hint": null,
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [],
+  "open_questions": []
+}

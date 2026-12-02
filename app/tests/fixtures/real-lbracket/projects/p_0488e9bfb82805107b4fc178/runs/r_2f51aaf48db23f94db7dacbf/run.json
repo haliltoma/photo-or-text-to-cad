@@ -1,0 +1,1667 @@
+{
+  "schema_version": 3,
+  "id": "r_2f51aaf48db23f94db7dacbf",
+  "project_id": "p_0488e9bfb82805107b4fc178",
+  "created_at": "2026-12-01T23:35:18.522274Z",
+  "status": "completed",
+  "route": "parametric",
+  "stations": [
+    {
+      "id": "intake",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:35:23.847777Z",
+          "finished_at": "2026-12-01T23:35:23.849624Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "inputs.present",
+                "label": "Girdi var",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "1 girdi var.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "inputs.readable",
+                "label": "Girdiler okunabilir",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "inputs.images",
+                "label": "Görsel girdiler",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Görsel girdi yok.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Girdiler kabul edildi (1)."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_d6a2d664ea9e79987d40d957"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:35:23.850048Z",
+          "finished_at": "2026-12-01T23:35:23.850607Z",
+          "status": "waiting_agent",
+          "gate": null,
+          "questions": [],
+          "work": [
+            {
+              "id": "design_brief",
+              "kind": "design_brief",
+              "instructions": "Submit the design brief as ONE JSON object (a DesignBrief), no prose, no code fence. Read the schema and a worked example first: project {action:'guide', topic:'brief'}. Top 3 rules: (1) every number has a source (user, standard, derived, inferred). (2) A critical value you guess from an image or from context must be source 'inferred'; the user is asked to confirm it. Never mark a guess as 'user'. (3) Keep void_points and solid_points at least 0.5 mm away from any surface. Inputs (artifact ids): a_c136d77d846bf8be26126d04. Submit: line {action:'submit', station:'analysis', work_id:'design_brief', content:<JSON>}, then line {action:'advance'}."
+            }
+          ],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-01T23:35:37.006294Z",
+          "finished_at": "2026-12-01T23:35:37.008254Z",
+          "status": "waiting_user",
+          "gate": null,
+          "questions": [
+            {
+              "id": "brief.confirm.parameters.hole_x",
+              "text": "Deliklerin yan kenardan uzaklığı 15 mm olarak tahmin edildi. Doğru mu? Doğruysa seçeneği seçin; değilse doğru değeri yazın (ör. 4,8 mm). Not: kullanıcı konum vermedi",
+              "options": [
+                "Evet, 15 mm"
+              ],
+              "unit": "mm"
+            },
+            {
+              "id": "brief.confirm.parameters.base_hole_y",
+              "text": "Taban deliklerinin kanat tarafındaki kenardan uzaklığı 25 mm olarak tahmin edildi. Doğru mu? Doğruysa seçeneği seçin; değilse doğru değeri yazın (ör. 4,8 mm).",
+              "options": [
+                "Evet, 25 mm"
+              ],
+              "unit": "mm"
+            },
+            {
+              "id": "brief.confirm.parameters.flange_hole_z",
+              "text": "Kanat deliklerinin tabandan yüksekliği 22 mm olarak tahmin edildi. Doğru mu? Doğruysa seçeneği seçin; değilse doğru değeri yazın (ör. 4,8 mm).",
+              "options": [
+                "Evet, 22 mm"
+              ],
+              "unit": "mm"
+            }
+          ],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-01T23:35:45.330132Z",
+          "finished_at": "2026-12-01T23:35:45.331324Z",
+          "status": "waiting_user",
+          "gate": null,
+          "questions": [
+            {
+              "id": "brief.approve.fc72108dcf54",
+              "text": "L braket 60x40x34, M4\n\n60x40 mm tabanlı, 34 mm yüksekliğinde, 4 mm et kalınlıklı L braket. Tabanda 2, dikey kanatta 2 adet M4 geçiş deliği (Ø4,5 mm).\n\nAna ölçüler\nX 60 mm, Y 40 mm, Z 34 mm\n- Deliklerin yan kenardan uzaklığı: 15 mm\n- Taban deliklerinin kanat tarafındaki kenardan uzaklığı: 28 mm\n- Kanat deliklerinin tabandan yüksekliği: 22 mm\n- Beklenen hacim: 16545,53 mm³\n\nDelikler\n- taban1: Ø4,5 mm, konum (15,00; 25,00; 4,00), boydan boya\n- taban2: Ø4,5 mm, konum (45,00; 25,00; 4,00), boydan boya\n- kanat1: Ø4,5 mm, konum (15,00; 0,00; 22,00), boydan boya\n- kanat2: Ø4,5 mm, konum (45,00; 0,00; 22,00), boydan boya\n\nVarsayımlar\n- Delikler M4 geçiş deliği (Ø4,5 mm)\n- İç köşede yuvarlatma yok\n\nAmaç\nRaf ya da panel sabitlemek için M4 vidalı köşe braketi\n\nBu özet doğru mu? Doğruysa \"Onayla\" seçeneğini seçin; değilse neyin değişmesi gerektiğini yazın.",
+              "options": [
+                "Onayla"
+              ],
+              "unit": null
+            }
+          ],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 4,
+          "started_at": "2026-12-01T23:36:01.757898Z",
+          "finished_at": "2026-12-01T23:36:01.769608Z",
+          "status": "waiting_user",
+          "gate": null,
+          "questions": [
+            {
+              "id": "brief.approve.3de22357ac4e",
+              "text": "L braket 60x40x34, M4\n\n60x40 mm tabanlı, 34 mm yüksekliğinde, 4 mm et kalınlıklı L braket. Tabanda 2, dikey kanatta 2 adet M4 geçiş deliği (Ø4,5 mm).\n\nAna ölçüler\nX 60 mm, Y 40 mm, Z 34 mm\n- Deliklerin yan kenardan uzaklığı: 15 mm\n- Taban deliklerinin kanat tarafındaki kenardan uzaklığı: 28 mm\n- Kanat deliklerinin tabandan yüksekliği: 22 mm\n- Beklenen hacim: 16545,53 mm³\n\nDelikler\n- taban1: Ø4,5 mm, konum (15,00; 28,00; 4,00), boydan boya\n- taban2: Ø4,5 mm, konum (45,00; 28,00; 4,00), boydan boya\n- kanat1: Ø4,5 mm, konum (15,00; 0,00; 22,00), boydan boya\n- kanat2: Ø4,5 mm, konum (45,00; 0,00; 22,00), boydan boya\n\nVarsayımlar\n- Delikler M4 geçiş deliği (Ø4,5 mm)\n- İç köşede yuvarlatma yok\n\nAmaç\nRaf ya da panel sabitlemek için M4 vidalı köşe braketi\n\nBu özet doğru mu? Doğruysa \"Onayla\" seçeneğini seçin; değilse neyin değişmesi gerektiğini yazın.",
+              "options": [
+                "Onayla"
+              ],
+              "unit": null
+            }
+          ],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 5,
+          "started_at": "2026-12-01T23:36:09.204746Z",
+          "finished_at": "2026-12-01T23:36:09.207670Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "brief.valid",
+                "label": "Özet geçerli",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "brief.consistent",
+                "label": "Özet tutarlı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Özet kendi içinde tutarlı.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "brief.ready",
+                "label": "Özet hazır",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Kritik değerlerin hepsi kaynaklı ve açık soru yok.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "brief.approved",
+                "label": "Kullanıcı onayı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Kullanıcı özeti onayladı.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Tasarım özeti hazır ve onaylandı."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_9bf427b471bf269429d03a86",
+            "a_b5f3d2b4f0e77a8775338d76"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:36:09.208465Z",
+          "finished_at": "2026-12-01T23:36:09.210508Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "route.supported",
+                "label": "Yol destekleniyor",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Parametrik yol seçildi.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "route.inputs_match",
+                "label": "Yol ve girdiler uyumlu",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": "Girdiler seçilen yolla uyumlu.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Yol seçildi: parametrik."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_a982a18dcb787ea582728597"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:36:09.211046Z",
+          "finished_at": "2026-12-01T23:36:09.211748Z",
+          "status": "waiting_agent",
+          "gate": null,
+          "questions": [],
+          "work": [
+            {
+              "id": "model_source",
+              "kind": "model_source",
+              "instructions": "Write the build123d model source for the design brief (artifact a_9bf427b471bf269429d03a86, read it with line {action:'view', run_id:'r_2f51aaf48db23f94db7dacbf', artifact_id:'a_9bf427b471bf269429d03a86'}). Read the contract first: project {action:'guide', topic:'model_source'}. Submit RAW Python (no markdown fences) with line submit, station=build, work_id=model_source. Top-level `PARAMS = {...}` must contain exactly these names, and the geometry must be built from PARAMS (values in mm): hole_x=15, base_hole_y=28, flange_hole_z=22\nPlacement: Base plate on Z=0, min corner at the origin: X 0..60, Y 0..40, Z 0..4. Vertical flange along the Y=0 edge: X 0..60, Y 0..4, Z 0..34.\nLeave the solid in `result`. Compute the numbers first."
+            }
+          ],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-01T23:36:20.245685Z",
+          "finished_at": "2026-12-01T23:36:23.175516Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "build.sandbox",
+                "label": "Güvenli çalıştırma ortamı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": "seatbelt",
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.ok",
+                "label": "Model kaynağı çalıştı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.solids",
+                "label": "Gövde sayısı",
+                "status": "passed",
+                "required": true,
+                "expected": 1,
+                "actual": 1,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.mesh",
+                "label": "STL ve GLB üretildi",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Üretim: 4 kontrolün tümü geçti."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_5b08d5ebc6594a69fdfadb6a",
+            "a_583f21eeff388aa1481e148f",
+            "a_d9b48da8b30c42336afe0cf8",
+            "a_7891e412287911d35b87885c",
+            "a_8752ac0d7ea7dcaba69d549a"
+          ],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 3,
+          "started_at": "2026-12-01T23:36:30.197875Z",
+          "finished_at": "2026-12-01T23:36:33.144869Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "build.sandbox",
+                "label": "Güvenli çalıştırma ortamı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": "seatbelt",
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.ok",
+                "label": "Model kaynağı çalıştı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.solids",
+                "label": "Gövde sayısı",
+                "status": "passed",
+                "required": true,
+                "expected": 1,
+                "actual": 1,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "build.mesh",
+                "label": "STL ve GLB üretildi",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Üretim: 4 kontrolün tümü geçti."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_bd93a890e215cffa048b8c09",
+            "a_e34431eef9bac9da580d8a7b",
+            "a_c63c85e4dd9f69791ce28d2e",
+            "a_228f60972f97349a00bd2b5d",
+            "a_e25e0e4a061aa04efe7d646a"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "numeric_verify",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:36:23.176157Z",
+          "finished_at": "2026-12-01T23:36:23.186900Z",
+          "status": "failed",
+          "gate": {
+            "checks": [
+              {
+                "id": "solids",
+                "label": "Gövde sayısı",
+                "status": "passed",
+                "required": true,
+                "expected": 1,
+                "actual": 1,
+                "tolerance": 0,
+                "unit": "adet",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "mesh.watertight",
+                "label": "Mesh su geçirmezliği",
+                "status": "passed",
+                "required": true,
+                "expected": 0,
+                "actual": 0,
+                "tolerance": 0,
+                "unit": "açık kenar",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.x",
+                "label": "Boyut X",
+                "status": "passed",
+                "required": true,
+                "expected": 60.0,
+                "actual": 60.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.y",
+                "label": "Boyut Y",
+                "status": "passed",
+                "required": true,
+                "expected": 40.0,
+                "actual": 40.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.z",
+                "label": "Boyut Z",
+                "status": "passed",
+                "required": true,
+                "expected": 34.0,
+                "actual": 34.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "bbox.min",
+                "label": "Konum (alt sınır)",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "volume",
+                "label": "Hacim",
+                "status": "passed",
+                "required": true,
+                "expected": 16545.53,
+                "actual": 16545.531,
+                "tolerance": 0.02,
+                "unit": "mm³",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.diameter",
+                "label": "Delik taban1 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.position",
+                "label": "Delik taban1 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  15.0,
+                  28.0,
+                  4.0
+                ],
+                "actual": [
+                  15.0,
+                  28.0,
+                  4.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.axis",
+                "label": "Delik taban1 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ],
+                "actual": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.diameter",
+                "label": "Delik taban2 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.position",
+                "label": "Delik taban2 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  45.0,
+                  28.0,
+                  4.0
+                ],
+                "actual": [
+                  45.0,
+                  28.0,
+                  4.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.axis",
+                "label": "Delik taban2 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ],
+                "actual": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.diameter",
+                "label": "Delik kanat1 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.position",
+                "label": "Delik kanat1 konumu",
+                "status": "failed",
+                "required": true,
+                "expected": [
+                  15.0,
+                  0.0,
+                  22.0
+                ],
+                "actual": [
+                  15.0,
+                  0.0,
+                  26.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": "Delik kanat1 beklenen konum (15,00; 0,00; 22,00), ölçülen (15,00; 0,00; 26,00): sapma 4,00 mm +Z yönünde, tolerans ±0,20 mm.",
+                "fix_hint": "Delik kanat1 merkezini Z yönünde −4,00 mm kaydırın; hedef konum (15,00; 0,00; 22,00).",
+                "fix_station": "build",
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.axis",
+                "label": "Delik kanat1 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.diameter",
+                "label": "Delik kanat2 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.position",
+                "label": "Delik kanat2 konumu",
+                "status": "failed",
+                "required": true,
+                "expected": [
+                  45.0,
+                  0.0,
+                  22.0
+                ],
+                "actual": [
+                  45.0,
+                  0.0,
+                  26.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": "Delik kanat2 beklenen konum (45,00; 0,00; 22,00), ölçülen (45,00; 0,00; 26,00): sapma 4,00 mm +Z yönünde, tolerans ±0,20 mm.",
+                "fix_hint": "Delik kanat2 merkezini Z yönünde −4,00 mm kaydırın; hedef konum (45,00; 0,00; 22,00).",
+                "fix_station": "build",
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.axis",
+                "label": "Delik kanat2 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "holes.extra",
+                "label": "Fazladan delik",
+                "status": "passed",
+                "required": true,
+                "expected": 0,
+                "actual": 0,
+                "tolerance": 0,
+                "unit": "adet",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "points.solid",
+                "label": "Katı noktalar",
+                "status": "passed",
+                "required": true,
+                "expected": 2,
+                "actual": 2,
+                "tolerance": null,
+                "unit": null,
+                "message": "2 noktanın tamamı beklenen yerde.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "points.void",
+                "label": "Boş noktalar",
+                "status": "passed",
+                "required": true,
+                "expected": 5,
+                "actual": 3,
+                "tolerance": null,
+                "unit": null,
+                "message": "3/5 nokta tamam; kalanlar ayrı kontrollerde.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "void.3",
+                "label": "Boş nokta 3",
+                "status": "failed",
+                "required": true,
+                "expected": "boş",
+                "actual": "katı",
+                "tolerance": 0.05,
+                "unit": "mm",
+                "message": "Nokta (15,00; 2,00; 22,00) boşlukta olmalıydı ama malzemenin içinde; en yakın yüzey 1,75 mm uzakta.",
+                "fix_hint": "Bu noktada boşluk olmalı: delik, cep ya da kabuk boşluğu eksik/küçük ya da yanlış yerde olabilir.",
+                "fix_station": "build",
+                "waivable": false
+              },
+              {
+                "id": "void.4",
+                "label": "Boş nokta 4",
+                "status": "failed",
+                "required": true,
+                "expected": "boş",
+                "actual": "katı",
+                "tolerance": 0.05,
+                "unit": "mm",
+                "message": "Nokta (45,00; 2,00; 22,00) boşlukta olmalıydı ama malzemenin içinde; en yakın yüzey 1,75 mm uzakta.",
+                "fix_hint": "Bu noktada boşluk olmalı: delik, cep ya da kabuk boşluğu eksik/küçük ya da yanlış yerde olabilir.",
+                "fix_station": "build",
+                "waivable": false
+              }
+            ],
+            "summary": "24 kontrolden 4'i kaldı: Delik kanat1 konumu, Delik kanat2 konumu, Boş nokta 3 ve 1 kontrol daha."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_122088080d952f864a2bafda"
+          ],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-01T23:36:33.145520Z",
+          "finished_at": "2026-12-01T23:36:33.155665Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "solids",
+                "label": "Gövde sayısı",
+                "status": "passed",
+                "required": true,
+                "expected": 1,
+                "actual": 1,
+                "tolerance": 0,
+                "unit": "adet",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "mesh.watertight",
+                "label": "Mesh su geçirmezliği",
+                "status": "passed",
+                "required": true,
+                "expected": 0,
+                "actual": 0,
+                "tolerance": 0,
+                "unit": "açık kenar",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.x",
+                "label": "Boyut X",
+                "status": "passed",
+                "required": true,
+                "expected": 60.0,
+                "actual": 60.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.y",
+                "label": "Boyut Y",
+                "status": "passed",
+                "required": true,
+                "expected": 40.0,
+                "actual": 40.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "size.z",
+                "label": "Boyut Z",
+                "status": "passed",
+                "required": true,
+                "expected": 34.0,
+                "actual": 34.0,
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "bbox.min",
+                "label": "Konum (alt sınır)",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "volume",
+                "label": "Hacim",
+                "status": "passed",
+                "required": true,
+                "expected": 16545.53,
+                "actual": 16545.531,
+                "tolerance": 0.02,
+                "unit": "mm³",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.diameter",
+                "label": "Delik taban1 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.position",
+                "label": "Delik taban1 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  15.0,
+                  28.0,
+                  4.0
+                ],
+                "actual": [
+                  15.0,
+                  28.0,
+                  4.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban1.axis",
+                "label": "Delik taban1 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ],
+                "actual": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.diameter",
+                "label": "Delik taban2 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.position",
+                "label": "Delik taban2 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  45.0,
+                  28.0,
+                  4.0
+                ],
+                "actual": [
+                  45.0,
+                  28.0,
+                  4.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.taban2.axis",
+                "label": "Delik taban2 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ],
+                "actual": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.diameter",
+                "label": "Delik kanat1 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.position",
+                "label": "Delik kanat1 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  15.0,
+                  0.0,
+                  22.0
+                ],
+                "actual": [
+                  15.0,
+                  0.0,
+                  22.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat1.axis",
+                "label": "Delik kanat1 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.diameter",
+                "label": "Delik kanat2 çapı",
+                "status": "passed",
+                "required": true,
+                "expected": 4.5,
+                "actual": 4.5,
+                "tolerance": 0.1,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.position",
+                "label": "Delik kanat2 konumu",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  45.0,
+                  0.0,
+                  22.0
+                ],
+                "actual": [
+                  45.0,
+                  0.0,
+                  22.0
+                ],
+                "tolerance": 0.2,
+                "unit": "mm",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "hole.kanat2.axis",
+                "label": "Delik kanat2 ekseni",
+                "status": "passed",
+                "required": true,
+                "expected": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "actual": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "tolerance": 2.0,
+                "unit": "°",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "holes.extra",
+                "label": "Fazladan delik",
+                "status": "passed",
+                "required": true,
+                "expected": 0,
+                "actual": 0,
+                "tolerance": 0,
+                "unit": "adet",
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "points.solid",
+                "label": "Katı noktalar",
+                "status": "passed",
+                "required": true,
+                "expected": 2,
+                "actual": 2,
+                "tolerance": null,
+                "unit": null,
+                "message": "2 noktanın tamamı beklenen yerde.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "points.void",
+                "label": "Boş noktalar",
+                "status": "passed",
+                "required": true,
+                "expected": 5,
+                "actual": 5,
+                "tolerance": null,
+                "unit": null,
+                "message": "5 noktanın tamamı beklenen yerde.",
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "22 kontrolün tümü geçti."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_7c19f36cdffeedd29529e8ef"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "visual_verify",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:36:33.156310Z",
+          "finished_at": "2026-12-01T23:36:42.332075Z",
+          "status": "waiting_agent",
+          "gate": null,
+          "questions": [],
+          "work": [
+            {
+              "id": "visual_verdict",
+              "kind": "visual_verdict",
+              "instructions": "Judge the model renders. render_id: rv_2034f746ec.\nLook with line {action:'view', run_id:'r_2f51aaf48db23f94db7dacbf', artifact_id}: overview a_32815c9f1b5f196f27cc234d; section a_2d90dde740e3000ac77fdf01.\nChecklist (one entry in items per id; unsure means ok:false):\n- shape: overall shape: L braket 60x40x34, M4\n- proportions: proportions X x Y x Z = 60 x 40 x 34 mm\n- placement: placement: Base plate on Z=0, min corner at the origin: X 0..60, Y 0..40, Z 0..4. Vertical flange along the Y…\n- hole_count: hole count: 4\n- holes_neg_z: 2 hole(s) drilled along -Z\n- holes_pos_y: 2 hole(s) drilled along +Y\n- cavity: inner cavity / pocket / wall thickness visible in the section sheet\nSubmit JSON as work_id visual_verdict: {\"render_id\",\"matches\":bool,\"items\":[{\"item\",\"ok\",\"note\"}],\"issues\":[{\"what\",\"where\",\"severity\":\"blocking|minor\"}]}. Guide first: project {action:'guide', topic:'visual_verdict'}."
+            }
+          ],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_32815c9f1b5f196f27cc234d",
+            "a_2d90dde740e3000ac77fdf01"
+          ],
+          "waivers": [],
+          "current": false
+        },
+        {
+          "attempt": 2,
+          "started_at": "2026-12-01T23:36:59.829428Z",
+          "finished_at": "2026-12-01T23:37:09.008441Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "visual.verdict.valid",
+                "label": "Görsel hüküm geçerli",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.shape",
+                "label": "Görsel denetim: Genel biçim: L braket 60x40x34, M4",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.proportions",
+                "label": "Görsel denetim: Oranlar: 60,00 x 40,00 x 34,00 mm",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.placement",
+                "label": "Görsel denetim: Yerleşim: Base plate on Z=0, min corner at the origin: X 0..60, Y 0..40, Z 0..4. Vertical flange along the Y=0 edge: X 0..60, Y 0..4, Z 0..34.",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.hole_count",
+                "label": "Görsel denetim: Delik sayısı: 4",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.holes_neg_z",
+                "label": "Görsel denetim: 2 delik -Z yönünde",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.holes_pos_y",
+                "label": "Görsel denetim: 2 delik +Y yönünde",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.items.cavity",
+                "label": "Görsel denetim: İç boşluk, cep ya da et kalınlığı (kesit görünümü)",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.issues",
+                "label": "Görselde engelleyici sorun",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "visual.matches",
+                "label": "Model isteğe benziyor",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Görsel doğrulama: 10 kontrolün tümü geçti."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_4373daa3073b407db861c708",
+            "a_a30534ce6df4410124aadcf9"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "mesh_prep",
+      "status": "skipped",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:37:09.009130Z",
+          "finished_at": "2026-12-01T23:37:09.009555Z",
+          "status": "skipped",
+          "gate": null,
+          "questions": [],
+          "work": [],
+          "skipped_reason": "Yalnızca mesh yolunda çalışır",
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "printability",
+      "status": "skipped",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:37:09.010172Z",
+          "finished_at": "2026-12-01T23:37:09.010595Z",
+          "status": "skipped",
+          "gate": null,
+          "questions": [],
+          "work": [],
+          "skipped_reason": "Faz 3'te eklenecek",
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "status": "skipped",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:37:09.011173Z",
+          "finished_at": "2026-12-01T23:37:09.011585Z",
+          "status": "skipped",
+          "gate": null,
+          "questions": [],
+          "work": [],
+          "skipped_reason": "Faz 3'te eklenecek",
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "status": "skipped",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:37:09.012151Z",
+          "finished_at": "2026-12-01T23:37:09.012562Z",
+          "status": "skipped",
+          "gate": null,
+          "questions": [],
+          "work": [],
+          "skipped_reason": "Faz 3'te eklenecek",
+          "error": null,
+          "artifact_ids": [],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-01T23:37:09.013124Z",
+          "finished_at": "2026-12-01T23:37:09.017826Z",
+          "status": "passed",
+          "gate": {
+            "checks": [
+              {
+                "id": "deliver.files",
+                "label": "Teslim dosyaları",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              },
+              {
+                "id": "deliver.traceable",
+                "label": "Teslim edilen STL doğrulananla aynı",
+                "status": "passed",
+                "required": true,
+                "expected": null,
+                "actual": null,
+                "tolerance": null,
+                "unit": null,
+                "message": null,
+                "fix_hint": null,
+                "fix_station": null,
+                "waivable": false
+              }
+            ],
+            "summary": "Teslim dosyaları hazır ve doğrulanan modelle aynı."
+          },
+          "questions": [],
+          "work": [],
+          "skipped_reason": null,
+          "error": null,
+          "artifact_ids": [
+            "a_d04befe1801617d663e0b9ea",
+            "a_60765b7bf9973ef46c351e46"
+          ],
+          "waivers": [],
+          "current": true
+        }
+      ]
+    }
+  ],
+  "revision": 51,
+  "last_event_seq": 99
+}

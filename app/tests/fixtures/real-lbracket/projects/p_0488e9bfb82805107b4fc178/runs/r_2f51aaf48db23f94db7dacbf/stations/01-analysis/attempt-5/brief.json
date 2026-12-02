@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "title": "L braket 60x40x34, M4",
+  "summary": "60x40 mm tabanlı, 34 mm yüksekliğinde, 4 mm et kalınlıklı L braket. Tabanda 2, dikey kanatta 2 adet M4 geçiş deliği (Ø4,5 mm).",
+  "route": "parametric",
+  "placement": {
+    "description": "Base plate on Z=0, min corner at the origin: X 0..60, Y 0..40, Z 0..4. Vertical flange along the Y=0 edge: X 0..60, Y 0..4, Z 0..34."
+  },
+  "parameters": [
+    {
+      "name": "hole_x",
+      "label": "Deliklerin yan kenardan uzaklığı",
+      "dim": {
+        "value": 15.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "base_hole_y",
+      "label": "Taban deliklerinin kanat tarafındaki kenardan uzaklığı",
+      "dim": {
+        "value": 28.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    },
+    {
+      "name": "flange_hole_z",
+      "label": "Kanat deliklerinin tabandan yüksekliği",
+      "dim": {
+        "value": 22.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    }
+  ],
+  "expectations": {
+    "size": [
+      {
+        "value": 60.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 40.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      },
+      {
+        "value": 34.0,
+        "tol": 0.2,
+        "unit": "mm",
+        "source": "user",
+        "confirmed": true,
+        "critical": true,
+        "note": null
+      }
+    ],
+    "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "volume_mm3": 16545.53,
+    "volume_tol_rel": 0.02,
+    "solids": 1,
+    "holes": [
+      {
+        "id": "taban1",
+        "diameter": {
+          "value": 4.5,
+          "tol": 0.1,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 orta geçiş, M4"
+        },
+        "position": [
+          15.0,
+          28.0,
+          4.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null
+      },
+      {
+        "id": "taban2",
+        "diameter": {
+          "value": 4.5,
+          "tol": 0.1,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 orta geçiş, M4"
+        },
+        "position": [
+          45.0,
+          28.0,
+          4.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null
+      },
+      {
+        "id": "kanat1",
+        "diameter": {
+          "value": 4.5,
+          "tol": 0.1,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 orta geçiş, M4"
+        },
+        "position": [
+          15.0,
+          0.0,
+          22.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null
+      },
+      {
+        "id": "kanat2",
+        "diameter": {
+          "value": 4.5,
+          "tol": 0.1,
+          "unit": "mm",
+          "source": "standard",
+          "confirmed": false,
+          "critical": true,
+          "note": "ISO 273 orta geçiş, M4"
+        },
+        "position": [
+          45.0,
+          0.0,
+          22.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position_tol": 0.2,
+        "through": true,
+        "depth": null,
+        "detail": null
+      }
+    ],
+    "solid_points": [
+      [
+        30.0,
+        20.0,
+        2.0
+      ],
+      [
+        30.0,
+        2.0,
+        17.0
+      ]
+    ],
+    "void_points": [
+      [
+        15.0,
+        28.0,
+        2.0
+      ],
+      [
+        45.0,
+        28.0,
+        2.0
+      ],
+      [
+        15.0,
+        2.0,
+        22.0
+      ],
+      [
+        45.0,
+        2.0,
+        22.0
+      ],
+      [
+        30.0,
+        20.0,
+        20.0
+      ]
+    ],
+    "sections": [],
+    "walls": [],
+    "min_wall_mm": null
+  },
+  "intent": {
+    "purpose": "Raf ya da panel sabitlemek için M4 vidalı köşe braketi",
+    "load": null,
+    "fit": "clearance",
+    "mates_with": null,
+    "material_hint": "PLA ya da PETG",
+    "appearance_matters": false,
+    "orientation_notes": null
+  },
+  "assumptions": [
+    "Delikler M4 geçiş deliği (Ø4,5 mm)",
+    "İç köşede yuvarlatma yok"
+  ],
+  "open_questions": []
+}

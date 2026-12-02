@@ -1,0 +1,25 @@
+{
+ "part": "27-square-round-adapter",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass",
+  "sections": "pass",
+  "ray_thickness": "pass",
+  "surface_points": "pass",
+  "center_of_mass": "pass",
+  "topology": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 13167,
+ "images_viewed": 2,
+ "duration_s": 77,
+ "notes": "Temiz geçiş, ilk gönderimde (çok kesitli ruled loft, iç boşluk, flanş, delikler). Hacim (Simpson ile hesaplandı) %2 toleransta tuttu; duvar kalınlığı walls[] (origin+direction) ile bildirildi. Kapılar yuvarlatılmış kare köşe yarıçaplarını doğrudan doğrulamıyor; köşe yuvarlaklığı yalnız benim ayırt edici void/solid noktalarım ve hacimle korunuyor. Üst ağız R13.5 -> neredeyse yuvarlak: görsel kontrol bunu zor ayırt eder (hata olsaydı yalnız noktalar yakalardı)."
+}

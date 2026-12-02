@@ -1,0 +1,218 @@
+{
+ "part": "05-pocket-block",
+ "units": "mm",
+ "volume": {
+  "value": 11136.283,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-20.0, -15.0, 0.0],
+  "max": [20.0, 15.0, 12.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [19.1, 9.0, 6.0],
+   "label": "hole 0 rim 0"
+  },
+  {
+   "p": [13.9, 9.0, 6.0],
+   "label": "hole 0 rim 1"
+  },
+  {
+   "p": [16.5, 11.6, 6.0],
+   "label": "hole 0 rim 2"
+  },
+  {
+   "p": [16.5, 6.4, 6.0],
+   "label": "hole 0 rim 3"
+  },
+  {
+   "p": [-13.9, 9.0, 6.0],
+   "label": "hole 1 rim 0"
+  },
+  {
+   "p": [-19.1, 9.0, 6.0],
+   "label": "hole 1 rim 1"
+  },
+  {
+   "p": [-16.5, 11.6, 6.0],
+   "label": "hole 1 rim 2"
+  },
+  {
+   "p": [-16.5, 6.4, 6.0],
+   "label": "hole 1 rim 3"
+  },
+  {
+   "p": [19.1, -9.0, 6.0],
+   "label": "hole 2 rim 0"
+  },
+  {
+   "p": [13.9, -9.0, 6.0],
+   "label": "hole 2 rim 1"
+  },
+  {
+   "p": [16.5, -6.4, 6.0],
+   "label": "hole 2 rim 2"
+  },
+  {
+   "p": [16.5, -11.6, 6.0],
+   "label": "hole 2 rim 3"
+  },
+  {
+   "p": [-13.9, -9.0, 6.0],
+   "label": "hole 3 rim 0"
+  },
+  {
+   "p": [-19.1, -9.0, 6.0],
+   "label": "hole 3 rim 1"
+  },
+  {
+   "p": [-16.5, -6.4, 6.0],
+   "label": "hole 3 rim 2"
+  },
+  {
+   "p": [-16.5, -11.6, 6.0],
+   "label": "hole 3 rim 3"
+  },
+  {
+   "p": [0.0, 0.0, 2.0],
+   "label": "under pocket"
+  },
+  {
+   "p": [-16.0, 0.0, 8.0],
+   "label": "side wall -x"
+  },
+  {
+   "p": [16.0, 0.0, 8.0],
+   "label": "side wall +x"
+  },
+  {
+   "p": [0.0, 11.0, 8.0],
+   "label": "side wall +y"
+  },
+  {
+   "p": [0.0, -11.0, 8.0],
+   "label": "side wall -y"
+  },
+  {
+   "p": [11.9, 6.9, 8.0],
+   "label": "pocket corner fill"
+  },
+  {
+   "p": [-11.9, -6.9, 8.0],
+   "label": "pocket corner fill 2"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [16.5, 9.0, 6.0],
+   "label": "hole 0 axis"
+  },
+  {
+   "p": [17.9, 9.0, 6.0],
+   "label": "hole 0 inner 0"
+  },
+  {
+   "p": [15.1, 9.0, 6.0],
+   "label": "hole 0 inner 1"
+  },
+  {
+   "p": [16.5, 10.4, 6.0],
+   "label": "hole 0 inner 2"
+  },
+  {
+   "p": [16.5, 7.6, 6.0],
+   "label": "hole 0 inner 3"
+  },
+  {
+   "p": [-16.5, 9.0, 6.0],
+   "label": "hole 1 axis"
+  },
+  {
+   "p": [-15.1, 9.0, 6.0],
+   "label": "hole 1 inner 0"
+  },
+  {
+   "p": [-17.9, 9.0, 6.0],
+   "label": "hole 1 inner 1"
+  },
+  {
+   "p": [-16.5, 10.4, 6.0],
+   "label": "hole 1 inner 2"
+  },
+  {
+   "p": [-16.5, 7.6, 6.0],
+   "label": "hole 1 inner 3"
+  },
+  {
+   "p": [16.5, -9.0, 6.0],
+   "label": "hole 2 axis"
+  },
+  {
+   "p": [17.9, -9.0, 6.0],
+   "label": "hole 2 inner 0"
+  },
+  {
+   "p": [15.1, -9.0, 6.0],
+   "label": "hole 2 inner 1"
+  },
+  {
+   "p": [16.5, -7.6, 6.0],
+   "label": "hole 2 inner 2"
+  },
+  {
+   "p": [16.5, -10.4, 6.0],
+   "label": "hole 2 inner 3"
+  },
+  {
+   "p": [-16.5, -9.0, 6.0],
+   "label": "hole 3 axis"
+  },
+  {
+   "p": [-15.1, -9.0, 6.0],
+   "label": "hole 3 inner 0"
+  },
+  {
+   "p": [-17.9, -9.0, 6.0],
+   "label": "hole 3 inner 1"
+  },
+  {
+   "p": [-16.5, -7.6, 6.0],
+   "label": "hole 3 inner 2"
+  },
+  {
+   "p": [-16.5, -10.4, 6.0],
+   "label": "hole 3 inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 8.0],
+   "label": "pocket centre"
+  },
+  {
+   "p": [6.0, 3.0, 10.0],
+   "label": "pocket"
+  },
+  {
+   "p": [-6.0, -3.0, 6.0],
+   "label": "pocket low"
+  },
+  {
+   "p": [10.8, 5.8, 8.0],
+   "label": "pocket near corner"
+  },
+  {
+   "p": [0.0, 0.0, 14.0],
+   "label": "above block"
+  }
+ ],
+ "meta": {
+  "level": "easy",
+  "brep_volume": 11136.283,
+  "stl_volume": 11136.356,
+  "stl_vs_brep_rel": 7e-06,
+  "analytic_volume": 11136.283,
+  "analytic_vs_brep_rel": -0.0
+ }
+}

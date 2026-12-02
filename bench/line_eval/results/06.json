@@ -1,0 +1,22 @@
+{
+ "part": "06-countersunk-plate",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {
+  "numeric_verify:hole.position x4": 1
+ },
+ "questions_asked": 2,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "silent_error": false,
+ "mcp_text_chars": 38098,
+ "images_viewed": 1,
+ "duration_s": 83,
+ "notes": "YANLIŞ ALARM (ölçüt tutarsızlığı): model tarife uygundu, numeric_verify 4 delik konumunu reddetti. Brifte delik girişi 'giriş yüzü Z=6' diye yazdım (kılavuz: position = ENTRY face centre); hat havşalı deliğin silindir bölümünün başlangıcını (Z=3.75) ölçüyor. Kılavuz havşalı delik için ne yazılacağını söylemiyor. Düzeltme ipucu YANLIŞ yönlendiriyor: 'fix_station: build, deliğin merkezini +2.25 mm kaydırın' (modeli bozardı); asıl neden brifteydi. Brief'i Z=3.75 ile yeniden gönderip rerun analysis yaptım (model değişmedi, yeniden gönderim gerekmedi; yeni onay sorusu soruldu, 2. onay). İlk rerun analysis aynı brifle onay sormadan aynı sonucu verdi. 'detail=full' 16.5k karakter döker (gereksiz büyük); '(+1 more blocking checks)' detail=full gerektiriyor. Hat havşa geometrisini (koni açısı/üst çap) sayısal olarak doğrulamıyor: yalnız hacim kapısı onu dolaylı yakalar; brief şemasında havşa alanı yok. Bu parça için model gönderimi 1, brief gönderimi 2."
+}

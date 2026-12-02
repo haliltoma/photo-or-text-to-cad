@@ -1,0 +1,587 @@
+{
+ "part": "22-insert-boss-plate",
+ "units": "mm",
+ "volume": {
+  "value": 8259.396,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 13.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [27.3, 15.0, 1.5],
+   "label": "corner 0 rim 0"
+  },
+  {
+   "p": [22.7, 15.0, 1.5],
+   "label": "corner 0 rim 1"
+  },
+  {
+   "p": [25.0, 17.3, 1.5],
+   "label": "corner 0 rim 2"
+  },
+  {
+   "p": [25.0, 12.7, 1.5],
+   "label": "corner 0 rim 3"
+  },
+  {
+   "p": [-22.7, 15.0, 1.5],
+   "label": "corner 1 rim 0"
+  },
+  {
+   "p": [-27.3, 15.0, 1.5],
+   "label": "corner 1 rim 1"
+  },
+  {
+   "p": [-25.0, 17.3, 1.5],
+   "label": "corner 1 rim 2"
+  },
+  {
+   "p": [-25.0, 12.7, 1.5],
+   "label": "corner 1 rim 3"
+  },
+  {
+   "p": [27.3, -15.0, 1.5],
+   "label": "corner 2 rim 0"
+  },
+  {
+   "p": [22.7, -15.0, 1.5],
+   "label": "corner 2 rim 1"
+  },
+  {
+   "p": [25.0, -12.7, 1.5],
+   "label": "corner 2 rim 2"
+  },
+  {
+   "p": [25.0, -17.3, 1.5],
+   "label": "corner 2 rim 3"
+  },
+  {
+   "p": [-22.7, -15.0, 1.5],
+   "label": "corner 3 rim 0"
+  },
+  {
+   "p": [-27.3, -15.0, 1.5],
+   "label": "corner 3 rim 1"
+  },
+  {
+   "p": [-25.0, -12.7, 1.5],
+   "label": "corner 3 rim 2"
+  },
+  {
+   "p": [-25.0, -17.3, 1.5],
+   "label": "corner 3 rim 3"
+  },
+  {
+   "p": [-12.3, 0.0, 10.0],
+   "label": "insert pocket rim 0"
+  },
+  {
+   "p": [-17.7, 0.0, 10.0],
+   "label": "insert pocket rim 1"
+  },
+  {
+   "p": [-15.0, 2.7, 10.0],
+   "label": "insert pocket rim 2"
+  },
+  {
+   "p": [-15.0, -2.7, 10.0],
+   "label": "insert pocket rim 3"
+  },
+  {
+   "p": [16.85, 0.0, 10.0],
+   "label": "screw pilot rim 0"
+  },
+  {
+   "p": [13.15, 0.0, 10.0],
+   "label": "screw pilot rim 1"
+  },
+  {
+   "p": [15.0, 1.85, 10.0],
+   "label": "screw pilot rim 2"
+  },
+  {
+   "p": [15.0, -1.85, 10.0],
+   "label": "screw pilot rim 3"
+  },
+  {
+   "p": [0.0, 0.0, 1.5],
+   "label": "plate centre"
+  },
+  {
+   "p": [-11.5, 0.0, 10.0],
+   "label": "boss A wall +x"
+  },
+  {
+   "p": [-18.5, 0.0, 10.0],
+   "label": "boss A wall -x"
+  },
+  {
+   "p": [-15.0, 3.5, 10.0],
+   "label": "boss A wall +y"
+  },
+  {
+   "p": [-15.0, 0.0, 4.0],
+   "label": "under pilot A"
+  },
+  {
+   "p": [12.0, 0.0, 10.0],
+   "label": "boss B wall -x"
+  },
+  {
+   "p": [15.0, 3.0, 12.0],
+   "label": "boss B wall +y"
+  },
+  {
+   "p": [15.0, 0.0, 4.0],
+   "label": "under pilot B"
+  },
+  {
+   "p": [28.0, 0.0, 1.5],
+   "label": "plate edge"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [25.0, 15.0, 1.5],
+   "label": "corner 0 axis"
+  },
+  {
+   "p": [26.1, 15.0, 1.5],
+   "label": "corner 0 inner 0"
+  },
+  {
+   "p": [23.9, 15.0, 1.5],
+   "label": "corner 0 inner 1"
+  },
+  {
+   "p": [25.0, 16.1, 1.5],
+   "label": "corner 0 inner 2"
+  },
+  {
+   "p": [25.0, 13.9, 1.5],
+   "label": "corner 0 inner 3"
+  },
+  {
+   "p": [-25.0, 15.0, 1.5],
+   "label": "corner 1 axis"
+  },
+  {
+   "p": [-23.9, 15.0, 1.5],
+   "label": "corner 1 inner 0"
+  },
+  {
+   "p": [-26.1, 15.0, 1.5],
+   "label": "corner 1 inner 1"
+  },
+  {
+   "p": [-25.0, 16.1, 1.5],
+   "label": "corner 1 inner 2"
+  },
+  {
+   "p": [-25.0, 13.9, 1.5],
+   "label": "corner 1 inner 3"
+  },
+  {
+   "p": [25.0, -15.0, 1.5],
+   "label": "corner 2 axis"
+  },
+  {
+   "p": [26.1, -15.0, 1.5],
+   "label": "corner 2 inner 0"
+  },
+  {
+   "p": [23.9, -15.0, 1.5],
+   "label": "corner 2 inner 1"
+  },
+  {
+   "p": [25.0, -13.9, 1.5],
+   "label": "corner 2 inner 2"
+  },
+  {
+   "p": [25.0, -16.1, 1.5],
+   "label": "corner 2 inner 3"
+  },
+  {
+   "p": [-25.0, -15.0, 1.5],
+   "label": "corner 3 axis"
+  },
+  {
+   "p": [-23.9, -15.0, 1.5],
+   "label": "corner 3 inner 0"
+  },
+  {
+   "p": [-26.1, -15.0, 1.5],
+   "label": "corner 3 inner 1"
+  },
+  {
+   "p": [-25.0, -13.9, 1.5],
+   "label": "corner 3 inner 2"
+  },
+  {
+   "p": [-25.0, -16.1, 1.5],
+   "label": "corner 3 inner 3"
+  },
+  {
+   "p": [-15.0, 0.0, 10.0],
+   "label": "insert pocket axis"
+  },
+  {
+   "p": [-13.5, 0.0, 10.0],
+   "label": "insert pocket inner 0"
+  },
+  {
+   "p": [-16.5, 0.0, 10.0],
+   "label": "insert pocket inner 1"
+  },
+  {
+   "p": [-15.0, 1.5, 10.0],
+   "label": "insert pocket inner 2"
+  },
+  {
+   "p": [-15.0, -1.5, 10.0],
+   "label": "insert pocket inner 3"
+  },
+  {
+   "p": [15.0, 0.0, 10.0],
+   "label": "screw pilot axis"
+  },
+  {
+   "p": [15.6, 0.0, 10.0],
+   "label": "screw pilot inner 0"
+  },
+  {
+   "p": [14.4, 0.0, 10.0],
+   "label": "screw pilot inner 1"
+  },
+  {
+   "p": [15.0, 0.6, 10.0],
+   "label": "screw pilot inner 2"
+  },
+  {
+   "p": [15.0, -0.6, 10.0],
+   "label": "screw pilot inner 3"
+  },
+  {
+   "p": [-15.0, 0.0, 6.0],
+   "label": "pilot A"
+  },
+  {
+   "p": [-15.0, 0.0, 12.0],
+   "label": "pocket top"
+  },
+  {
+   "p": [0.0, 0.0, 14.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, 8.0],
+   "label": "between bosses"
+  },
+  {
+   "p": [-9.5, 0.0, 6.0],
+   "label": "beside boss A"
+  },
+  {
+   "p": [9.5, 0.0, 6.0],
+   "label": "beside boss B"
+  },
+  {
+   "p": [-35.0, 0.0, 1.5],
+   "label": "beyond"
+  },
+  {
+   "p": [0.0, 0.0, -1.0],
+   "label": "below"
+  }
+ ],
+ "sections": [
+  {
+   "label": "boss A ring z=10.13",
+   "origin": [0.0, 0.0, 10.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-20.0, -5.0, -10.0, 5.0],
+   "area": 49.7628,
+   "tol_area": 0.6,
+   "perimeter": 41.469,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "boss B ring z=10.13",
+   "origin": [0.0, 0.0, 10.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [10.0, -5.0, 20.0, 5.0],
+   "area": 58.7085,
+   "tol_area": 0.6,
+   "perimeter": 36.1283,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "boss A fillet zone z=3.6",
+   "origin": [0.0, 0.0, 3.6],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-20.0, -5.5, -10.0, 5.5],
+   "area": 72.3823,
+   "tol_area": 1.0,
+   "perimeter": 30.1593,
+   "tol_perimeter": 0.5
+  },
+  {
+   "label": "boss A profile y=0.37",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-21.0, 2.0, -9.0, 14.0],
+   "area": 72.9199,
+   "tol_area": 0.7,
+   "perimeter": 46.2388,
+   "tol_perimeter": 0.5
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "pocket floor r=1.95",
+   "origin": [-13.05, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [7.0],
+   "tol": 0.06,
+   "first_hit": 23.0
+  },
+  {
+   "label": "pocket floor r=1.4",
+   "origin": [-13.6, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [7.0],
+   "tol": 0.06,
+   "first_hit": 23.0
+  },
+  {
+   "label": "pocket wall r=2.25",
+   "origin": [-12.75, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [12.75],
+   "tol": 0.06,
+   "first_hit": 17.25
+  },
+  {
+   "label": "pilot A axis",
+   "origin": [-15.0, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [5.0],
+   "tol": 0.06,
+   "first_hit": 25.0
+  },
+  {
+   "label": "pilot B r=1.1",
+   "origin": [16.1, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [5.0],
+   "tol": 0.06,
+   "first_hit": 25.0
+  },
+  {
+   "label": "pilot B r=1.4",
+   "origin": [16.4, 0.0, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [13.0],
+   "tol": 0.06,
+   "first_hit": 17.0
+  },
+  {
+   "label": "fillet scan r=5.1",
+   "origin": [-9.9, 0.4, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.2884],
+   "tol": 0.06,
+   "first_hit": 26.7116
+  },
+  {
+   "label": "fillet scan r=5.6",
+   "origin": [-20.6, 0.4, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0504],
+   "tol": 0.06,
+   "first_hit": 26.9496
+  },
+  {
+   "label": "boss top r=4",
+   "origin": [19.0, 0.4, 30.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [13.0],
+   "tol": 0.06,
+   "first_hit": 17.0
+  },
+  {
+   "label": "corner 0 clear 0",
+   "origin": [25.0, 13.45, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 clear 1",
+   "origin": [25.0, 16.55, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 clear 2",
+   "origin": [23.45, 15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 clear 3",
+   "origin": [26.55, 15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 solid 0",
+   "origin": [25.0, 13.15, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 solid 1",
+   "origin": [25.0, 16.85, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 solid 2",
+   "origin": [23.15, 15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 0 solid 3",
+   "origin": [26.85, 15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 clear 0",
+   "origin": [-25.0, -16.55, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 clear 1",
+   "origin": [-25.0, -13.45, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 clear 2",
+   "origin": [-26.55, -15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 clear 3",
+   "origin": [-23.45, -15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 solid 0",
+   "origin": [-25.0, -16.85, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 solid 1",
+   "origin": [-25.0, -13.15, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 solid 2",
+   "origin": [-26.85, -15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  },
+  {
+   "label": "corner 3 solid 3",
+   "origin": [-23.15, -15.0, 15.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [3.0],
+   "tol": 0.06
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [-10.7224, 2.4696, 3.4393],
+   "label": "boss A fillet mid",
+   "tol": 0.05
+  },
+  {
+   "p": [19.2776, 2.4696, 3.4393],
+   "label": "boss B fillet mid",
+   "tol": 0.05
+  },
+  {
+   "p": [-13.0081, 1.15, 12.8],
+   "label": "chamfer mid",
+   "tol": 0.05
+  },
+  {
+   "p": [-13.5, 0.3, 7.0],
+   "label": "pocket floor",
+   "tol": 0.05
+  },
+  {
+   "p": [-11.0, 0.0, 13.0],
+   "label": "boss A top",
+   "tol": 0.05
+  },
+  {
+   "p": [15.6, 0.3, 5.0],
+   "label": "pilot B floor",
+   "tol": 0.05
+  },
+  {
+   "p": [18.0, 0.0, 13.0],
+   "label": "boss B top",
+   "tol": 0.05
+  },
+  {
+   "p": [-12.9, 0.0, 10.0],
+   "label": "pocket wall",
+   "tol": 0.05
+  }
+ ],
+ "topology": {
+  "genus": 4
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 8259.396,
+  "analytic_volume": 8259.396,
+  "analytic_vs_brep_rel": -0.0,
+  "stl_volume": 8259.299,
+  "stl_vs_brep_rel": -1.2e-05
+ }
+}

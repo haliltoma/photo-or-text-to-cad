@@ -1,0 +1,461 @@
+{
+ "part": "21-living-hinge-plate",
+ "units": "mm",
+ "volume": {
+  "value": 8986.664,
+  "tol_rel": 0.02
+ },
+ "bbox": {
+  "min": [-30.0, -20.0, 0.0],
+  "max": [30.0, 20.0, 4.0],
+  "tol": 0.3
+ },
+ "components": 1,
+ "solid_points": [
+  {
+   "p": [22.6, 10.0, 2.0],
+   "label": "hole 0 rim 0"
+  },
+  {
+   "p": [17.4, 10.0, 2.0],
+   "label": "hole 0 rim 1"
+  },
+  {
+   "p": [20.0, 12.6, 2.0],
+   "label": "hole 0 rim 2"
+  },
+  {
+   "p": [20.0, 7.4, 2.0],
+   "label": "hole 0 rim 3"
+  },
+  {
+   "p": [-17.4, 10.0, 2.0],
+   "label": "hole 1 rim 0"
+  },
+  {
+   "p": [-22.6, 10.0, 2.0],
+   "label": "hole 1 rim 1"
+  },
+  {
+   "p": [-20.0, 12.6, 2.0],
+   "label": "hole 1 rim 2"
+  },
+  {
+   "p": [-20.0, 7.4, 2.0],
+   "label": "hole 1 rim 3"
+  },
+  {
+   "p": [22.6, -10.0, 2.0],
+   "label": "hole 2 rim 0"
+  },
+  {
+   "p": [17.4, -10.0, 2.0],
+   "label": "hole 2 rim 1"
+  },
+  {
+   "p": [20.0, -7.4, 2.0],
+   "label": "hole 2 rim 2"
+  },
+  {
+   "p": [20.0, -12.6, 2.0],
+   "label": "hole 2 rim 3"
+  },
+  {
+   "p": [-17.4, -10.0, 2.0],
+   "label": "hole 3 rim 0"
+  },
+  {
+   "p": [-22.6, -10.0, 2.0],
+   "label": "hole 3 rim 1"
+  },
+  {
+   "p": [-20.0, -7.4, 2.0],
+   "label": "hole 3 rim 2"
+  },
+  {
+   "p": [-20.0, -12.6, 2.0],
+   "label": "hole 3 rim 3"
+  },
+  {
+   "p": [15.0, 5.0, 2.0],
+   "label": "plate +x"
+  },
+  {
+   "p": [-15.0, -5.0, 2.0],
+   "label": "plate -x"
+  },
+  {
+   "p": [3.0, 0.0, 2.0],
+   "label": "beside groove +x"
+  },
+  {
+   "p": [-3.0, 8.0, 2.0],
+   "label": "beside groove -x"
+  },
+  {
+   "p": [27.0, 0.0, 2.0],
+   "label": "far +x"
+  },
+  {
+   "p": [-27.0, 0.0, 3.0],
+   "label": "far -x"
+  }
+ ],
+ "void_points": [
+  {
+   "p": [20.0, 10.0, 2.0],
+   "label": "hole 0 axis"
+  },
+  {
+   "p": [21.4, 10.0, 2.0],
+   "label": "hole 0 inner 0"
+  },
+  {
+   "p": [18.6, 10.0, 2.0],
+   "label": "hole 0 inner 1"
+  },
+  {
+   "p": [20.0, 11.4, 2.0],
+   "label": "hole 0 inner 2"
+  },
+  {
+   "p": [20.0, 8.6, 2.0],
+   "label": "hole 0 inner 3"
+  },
+  {
+   "p": [-20.0, 10.0, 2.0],
+   "label": "hole 1 axis"
+  },
+  {
+   "p": [-18.6, 10.0, 2.0],
+   "label": "hole 1 inner 0"
+  },
+  {
+   "p": [-21.4, 10.0, 2.0],
+   "label": "hole 1 inner 1"
+  },
+  {
+   "p": [-20.0, 11.4, 2.0],
+   "label": "hole 1 inner 2"
+  },
+  {
+   "p": [-20.0, 8.6, 2.0],
+   "label": "hole 1 inner 3"
+  },
+  {
+   "p": [20.0, -10.0, 2.0],
+   "label": "hole 2 axis"
+  },
+  {
+   "p": [21.4, -10.0, 2.0],
+   "label": "hole 2 inner 0"
+  },
+  {
+   "p": [18.6, -10.0, 2.0],
+   "label": "hole 2 inner 1"
+  },
+  {
+   "p": [20.0, -8.6, 2.0],
+   "label": "hole 2 inner 2"
+  },
+  {
+   "p": [20.0, -11.4, 2.0],
+   "label": "hole 2 inner 3"
+  },
+  {
+   "p": [-20.0, -10.0, 2.0],
+   "label": "hole 3 axis"
+  },
+  {
+   "p": [-18.6, -10.0, 2.0],
+   "label": "hole 3 inner 0"
+  },
+  {
+   "p": [-21.4, -10.0, 2.0],
+   "label": "hole 3 inner 1"
+  },
+  {
+   "p": [-20.0, -8.6, 2.0],
+   "label": "hole 3 inner 2"
+  },
+  {
+   "p": [-20.0, -11.4, 2.0],
+   "label": "hole 3 inner 3"
+  },
+  {
+   "p": [0.0, 0.0, 3.5],
+   "label": "groove +"
+  },
+  {
+   "p": [0.0, 10.0, 3.0],
+   "label": "groove mid"
+  },
+  {
+   "p": [0.0, -10.0, 3.5],
+   "label": "groove -"
+  },
+  {
+   "p": [1.0, 0.0, 3.0],
+   "label": "groove wall"
+  },
+  {
+   "p": [0.0, 0.0, 6.0],
+   "label": "above"
+  },
+  {
+   "p": [0.0, 0.0, -1.0],
+   "label": "below"
+  },
+  {
+   "p": [-29.8, -19.8, 2.0],
+   "label": "rounded corner outside"
+  },
+  {
+   "p": [35.0, 0.0, 2.0],
+   "label": "beyond"
+  }
+ ],
+ "sections": [
+  {
+   "label": "XZ y=0.37",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "area": 230.4657,
+   "tol_area": 0.15,
+   "perimeter": 133.7124,
+   "tol_perimeter": 0.2
+  },
+  {
+   "label": "groove window",
+   "origin": [0.0, 0.37, 0.0],
+   "normal": [0.0, -1.0, 0.0],
+   "u": [1.0, 0.0, 0.0],
+   "window": [-3.0, -0.5, 3.0, 4.5],
+   "area": 14.4657,
+   "tol_area": 0.12,
+   "perimeter": 17.7124,
+   "tol_perimeter": 0.1
+  },
+  {
+   "label": "plan z=3.13",
+   "origin": [0.0, 0.0, 3.13],
+   "normal": [0.0, 0.0, 1.0],
+   "u": [0.0, -1.0, 0.0],
+   "area": 2222.0089,
+   "tol_area": 1.0,
+   "perimeter": 319.115,
+   "tol_perimeter": 1.5
+  }
+ ],
+ "ray_thickness": [
+  {
+   "label": "web x=0",
+   "origin": [0.0, 3.3, 20.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [0.5],
+   "tol": 0.06,
+   "first_hit": 19.5
+  },
+  {
+   "label": "groove flank x=1",
+   "origin": [1.0, 3.3, 20.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [0.882],
+   "tol": 0.06,
+   "first_hit": 19.118
+  },
+  {
+   "label": "groove flank x=-1",
+   "origin": [-1.0, 3.3, 20.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [0.882],
+   "tol": 0.06,
+   "first_hit": 19.118
+  },
+  {
+   "label": "plain plate x=5",
+   "origin": [5.0, 3.3, 20.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06,
+   "first_hit": 16.0
+  },
+  {
+   "label": "slot width z=3",
+   "origin": [-40.0, 3.3, 3.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [28.5, 3.0, 28.5],
+   "tol": 0.06,
+   "first_hit": 10.0
+  },
+  {
+   "label": "groove width z=1",
+   "origin": [-40.0, 3.3, 1.0],
+   "dir": [1.0, 0.0, 0.0],
+   "profile": [28.882, 2.2361, 28.882],
+   "tol": 0.06,
+   "first_hit": 10.0
+  },
+  {
+   "label": "hole 0 clear 0",
+   "origin": [20.0, 8.15, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 clear 1",
+   "origin": [20.0, 11.85, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 clear 2",
+   "origin": [18.15, 10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 clear 3",
+   "origin": [21.85, 10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 solid 0",
+   "origin": [20.0, 7.85, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 solid 1",
+   "origin": [20.0, 12.15, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 solid 2",
+   "origin": [17.85, 10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 0 solid 3",
+   "origin": [22.15, 10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 clear 0",
+   "origin": [-20.0, -11.85, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 clear 1",
+   "origin": [-20.0, -8.15, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 clear 2",
+   "origin": [-21.85, -10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 clear 3",
+   "origin": [-18.15, -10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 solid 0",
+   "origin": [-20.0, -12.15, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 solid 1",
+   "origin": [-20.0, -7.85, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 solid 2",
+   "origin": [-22.15, -10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  },
+  {
+   "label": "hole 3 solid 3",
+   "origin": [-17.85, -10.0, 16.0],
+   "dir": [0.0, 0.0, -1.0],
+   "profile": [4.0],
+   "tol": 0.06
+  }
+ ],
+ "surface_points": [
+  {
+   "p": [0.0, 5.0, 0.5],
+   "label": "groove bottom",
+   "tol": 0.05
+  },
+  {
+   "p": [1.0607, 5.0, 0.9393],
+   "label": "groove flank +",
+   "tol": 0.05
+  },
+  {
+   "p": [-1.0607, 5.0, 0.9393],
+   "label": "groove flank -",
+   "tol": 0.05
+  },
+  {
+   "p": [1.5, 5.0, 3.0],
+   "label": "groove wall +",
+   "tol": 0.05
+  },
+  {
+   "p": [-1.5, 5.0, 3.0],
+   "label": "groove wall -",
+   "tol": 0.05
+  },
+  {
+   "p": [10.0, 5.0, 4.0],
+   "label": "top",
+   "tol": 0.05
+  },
+  {
+   "p": [-29.1213, -19.1213, 2.0],
+   "label": "corner arc mid",
+   "tol": 0.05
+  }
+ ],
+ "topology": {
+  "genus": 4
+ },
+ "meta": {
+  "level": "expert",
+  "brep_volume": 8986.664,
+  "analytic_volume": 8986.664,
+  "analytic_vs_brep_rel": -0.0,
+  "stl_volume": 8986.687,
+  "stl_vs_brep_rel": 3e-06
+ }
+}

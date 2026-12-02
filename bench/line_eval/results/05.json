@@ -1,0 +1,20 @@
+{
+ "part": "05-pocket-block",
+ "line_completed": true,
+ "model_submissions": 1,
+ "failed_gates": {},
+ "questions_asked": 1,
+ "bench_pass": true,
+ "bench_checks": {
+  "watertight": "pass",
+  "volume": "pass",
+  "bbox": "pass",
+  "solid_points": "pass",
+  "void_points": "pass"
+ },
+ "images_viewed": 2,
+ "duration_s": 102,
+ "notes": "Sorunsuz. Cep R2 kose yaricapi brief ozetinde delik/olcu olarak gorunuyor ama kapilar yalniz hacim/bbox/delik ile dogrular (kesit formati kullanmadim). Parametre listesi ozetinde Cep R gorunuyor.",
+ "mcp_text_chars": 13003,
+ "silent_error": false
+}
