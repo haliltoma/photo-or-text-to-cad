@@ -42,6 +42,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   artifactName: cadai-maker-${env.RELEASE_LABEL}-${os}-${arch}-setup.${ext}
 linux:
+  executableName: cadai-maker # default would be the npm name (cadai-maker-app)
   target:
     - AppImage
     - deb
