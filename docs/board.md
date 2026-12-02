@@ -107,11 +107,15 @@ Görevler `docs/roadmap.md` Faz 4'te. 4.4 (uzak işçi) kullanıcının NVIDIA s
 
 Diğer görevler `docs/roadmap.md` Faz 5'te.
 
+| # | Görev | Agent · model | Durum | Kanıt |
+|---|---|---|---|---|
+| 5.1 | Yayın dosyaları: çekirdek PyInstaller paketi, electron-builder (macOS arm64+x64, Windows x64, Linux x64), `release.yml`, duman testleri, ön sürüm | developer · Claude | 🔄 | macOS arm64 paketi bu makinede üretildi ve uçtan uca duman testinden geçti (gömülü çekirdek, gerçek hat, STL ölçüsü, kapanınca süreç kalmaz); `release.yml` 4 platformda koştu, sonuçlar yayın notlarında; `packaging/README.md`; çekirdekte bekleyen tek değişiklik: dondurulmuş sandbox okuma kökü (ana oturum/çekirdek agent'ı) |
+
 ## Açık konular
 
 | Konu | Sahibi | Not |
 |---|---|---|
 | NVIDIA sunucu bağlantısı | kullanıcı | Faz 4.4'te gerekecek |
 | Commit | ana oturum | Kullanıcı onayı bekliyor; onaylanırsa her faz kapanışında bir commit |
-| Windows ve Linux doğrulaması | — | Faz 5'e kadar hiçbir şey denenmedi |
+| Windows ve Linux doğrulaması | — | Yalnızca CI'da derlendi ve duman testinden geçti (5.1); gerçek makinede denenmedi; sandbox yalnızca macOS'ta |
 | Kıyaslama referansları build123d ile üretildi | — | build123d koluna küçük avantaj olasılığı |
