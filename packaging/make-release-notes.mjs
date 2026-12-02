@@ -22,7 +22,7 @@ const FILE_RE = {
   'macos-arm64': /-mac-arm64\./,
   'macos-x64': /-mac-x64\./,
   'windows-x64': /-win-x64/,
-  'linux-x64': /-linux-(x64|amd64)|_amd64/
+  'linux-x64': /-linux-(x64|x86_64|amd64)|_amd64/
 }
 
 const statuses = {}
