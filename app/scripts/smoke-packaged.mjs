@@ -11,11 +11,11 @@ import { _electron as electron } from '@playwright/test'
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const exe = process.argv[2]
+const exe = process.argv[2] ? resolve(process.argv[2]) : ''
 if (!exe) {
   console.error('usage: node scripts/smoke-packaged.mjs <app-executable> [--expect-sandbox auto|yes|no]')
   process.exit(2)
