@@ -13,7 +13,8 @@ export default tseslint.config(
       'test-results/**',
       'playwright-report/**',
       'src/shared/contracts.gen.ts',
-      'evidence/**'
+      'evidence/**',
+      'release/**'
     ]
   },
   js.configs.recommended,
@@ -25,6 +26,11 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/no-floating-promises': 'off'
     }
+  },
+  {
+    files: ['**/*.cjs'], // electron-builder hooks are CommonJS
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    rules: { '@typescript-eslint/no-require-imports': 'off' }
   },
   {
     files: ['src/renderer/**/*.tsx'],

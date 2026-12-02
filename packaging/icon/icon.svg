@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- cadai-maker: "tezgah paftasi" - an L bracket seen from the front on a dark bench-green plate,
+       with a dimension line in the ink colour. Colours come from app/design/tokens.css. -->
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="#1d2823"/>
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="none" stroke="#2f3d37" stroke-width="8"/>
+  <path d="M330 250 H470 V590 H700 V730 H330 Z" fill="#4fc3d6"/>
+  <circle cx="400" cy="330" r="30" fill="#1d2823"/>
+  <circle cx="400" cy="480" r="30" fill="#1d2823"/>
+  <circle cx="590" cy="660" r="30" fill="#1d2823"/>
+  <g stroke="#dce1de" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M330 800 H700"/>
+    <path d="M330 780 V820"/>
+    <path d="M700 780 V820"/>
+  </g>
+</svg>

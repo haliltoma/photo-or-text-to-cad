@@ -1,5 +1,6 @@
 allowBuilds:
   electron: true
+  electron-winstaller: false # Squirrel installer, not used (NSIS)
   esbuild: true
   node-pty: true
 minimumReleaseAgeExclude:
