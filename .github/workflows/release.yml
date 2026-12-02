@@ -8,6 +8,7 @@ name: Release
 on:
   push:
     tags: ['v*']
+    branches: [release-pipeline] # TEMPORARY: dry runs until the workflow exists on the default branch
   workflow_dispatch:
 
 permissions:
