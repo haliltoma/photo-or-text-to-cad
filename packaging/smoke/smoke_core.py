@@ -30,6 +30,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252; the core's messages are Turkish
+    _stream.reconfigure(encoding="utf-8", errors="replace")
+
 REPO = Path(__file__).resolve().parents[2]
 FIX = REPO / "app" / "tests" / "fixtures" / "real-lbracket" / "projects"
 RUN_SUB = next(FIX.glob("*/runs/*/submissions"))

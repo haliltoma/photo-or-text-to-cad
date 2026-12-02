@@ -2,7 +2,28 @@
 
 Metin, fotoğraf ya da dosyadan yola çıkıp **doğrulanmış, 3D yazıcıda basılabilir model** üreten masaüstü uygulaması. Bir yapay zekâ (MCP üzerinden) kalite kapılı bir "fabrika hattını" sürer; sen uygulamada izler, soruları yanıtlar ve karar verirsin.
 
-> **Durum: geliştirme aşamasında.** Yalnızca macOS (Apple Silicon) üzerinde geliştirildi ve denendi. Windows ve Linux henüz denenmedi. Hiçbir parça henüz gerçek bir yazıcıda basılarak doğrulanmadı.
+> **Durum: geliştirme aşamasında (ön sürüm).** Yalnızca macOS (Apple Silicon) üzerinde geliştirildi ve elle denendi. Windows ve Linux paketleri CI'da derlenip duman testinden geçiriliyor; gerçek bir makinede hiç denenmedi. Hiçbir parça henüz gerçek bir yazıcıda basılarak doğrulanmadı.
+
+## İndir
+
+Kurulabilir paketler [Releases sayfasında](https://github.com/haliltoma/photo-or-text-to-cad/releases) (ön sürüm; en yenisi üstte). Her yayında `SHA256SUMS.txt` vardır.
+
+| Platform | Dosya | Doğrulama düzeyi |
+|---|---|---|
+| macOS Apple Silicon | `.dmg` / `.zip` | Bu makinede paketli uygulama uçtan uca denendi (gömülü çekirdek, gerçek hat, model üretimi) + CI duman testi |
+| macOS Intel | `.dmg` / `.zip` | Yalnızca CI'da derlenir ve duman testinden geçer; elle denenmedi |
+| Windows 10/11 x64 | `-setup.exe` (NSIS) / taşınabilir `.zip` | Yalnızca CI; gerçek makinede denenmedi. Model üretimi sandbox yüzünden çalışmayabilir |
+| Linux x64 | `.AppImage` / `.deb` | Yalnızca CI; gerçek makinede denenmedi. Model üretimi sandbox yüzünden çalışmayabilir |
+
+Hangi platformun paketinin yayına girdiği ve duman testinin sonucu her yayının notlarında yazar; testi geçemeyen paket yayına konmaz.
+
+**Paketler imzasızdır** (Apple Developer ID ve Windows sertifikası yok; macOS'ta yalnızca ad-hoc imza var). İşletim sistemi bu yüzden uyarır:
+
+- **macOS:** uygulamaya sağ tıklayıp **Aç**'ı seçin ya da Sistem Ayarları > Gizlilik ve Güvenlik > "Yine de aç"; terminalden `xattr -dr com.apple.quarantine /Applications/cadai-maker.app`. İlk açılışta macOS çekirdeğin dosyalarını tarar, 10-30 sn sürebilir.
+- **Windows:** SmartScreen'de **Ek bilgi > Yine de çalıştır**.
+- **Linux:** AppImage için `chmod +x`; `.deb` için `sudo apt install ./dosya.deb`.
+
+Gereksinimler: yapay zekâ paneli için kurulu Claude Code; dilimleyici (OrcaSlicer) ilk açılışta indirilir (internet gerekir). Paketleme ve yayın çıkarma: `packaging/README.md`.
 
 ## Ne yapar
 
@@ -26,6 +47,7 @@ Hat 11 istasyondan oluşur; kapıdan geçemeyen iş orada durur, düzeltilir, de
 | `core/` | Python çekirdeği: hat motoru, istasyonlar, geometri arka ucu ve sandbox, doğrulama, basılabilirlik, dilimleyici yönetimi, yerel sunucu, MCP sunucusu |
 | `app/` | Electron + React masaüstü uygulaması |
 | `bench/` | 30 parçalık kıyaslama seti, bağımsız hakem ve hat değerlendirme sonuçları |
+| `packaging/` | Çekirdeği dondurma (PyInstaller), duman testleri, yayın notu ve simge üretimi |
 | `docs/` | Ürün gereksinimleri (`prd.md`), yol haritası, görev panosu, araştırma raporları |
 | `spikes/` | Erken kanıt denemeleri (üretim kodu değil) |
 
@@ -51,7 +73,7 @@ cd bench && uv run pytest -q         # kıyaslama seti ve hakem
 
 ## Bilinen sınırlar
 
-- **Windows ve Linux:** denenmedi. Güvenilmeyen model kodunu çalıştıran sandbox yalnızca macOS'ta güçlü kipte çalışır; diğer platformlarda çekirdek, güvenli olmadığı için model kodunu çalıştırmayı reddeder.
+- **Windows ve Linux:** gerçek makinede denenmedi (yalnızca CI duman testi). Güvenilmeyen model kodunu çalıştıran sandbox yalnızca macOS'ta güçlü kipte çalışır; diğer platformlarda çekirdek, güvenli olmadığı için model kodunu çalıştırmayı reddeder.
 - **Fotoğraf:** yapay zekâ fotoğrafı referans olarak görebilir; ölçüler kullanıcıdan gelir. Fotoğraftan doğrudan 3D model üretimi yok.
 - **Gerçek baskı:** köprü, sarkma ve çarpılma eşikleri kalibrasyon baskılarıyla doğrulanmadı.
 - **Yapay zekâ:** ölçümler Claude Sonnet ile yapıldı; başka modellerle başarı ölçülmedi.
