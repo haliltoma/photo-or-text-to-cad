@@ -97,9 +97,15 @@ Son güncelleme: 2026-12-02
 
 Görevler `docs/roadmap.md` Faz 4'te. 4.4 (uzak işçi) kullanıcının NVIDIA sunucusunun bağlantı bilgisini bekliyor.
 
-## Faz 5 — Üç platform ve cilalama
+## Faz 5 — Üç platform ve yayın
 
-Görevler `docs/roadmap.md` Faz 5'te.
+| # | Görev | Agent · model | Durum | Kanıt |
+|---|---|---|---|---|
+| 5.0 | Depo: kişisel yollar ve üçüncü taraf örnek dosyalar ayıklandı, README, ilk commit, GitHub'a gönderim | ana oturum | ✅ | https://github.com/haliltoma/photo-or-text-to-cad (public, `main`) |
+| 5.1 | Paketleme ve yayın hattı: gömülü çekirdek, macOS/Windows/Linux paketleri, `release.yml`, ön sürüm | devops · Sonnet | 🔄 | dal `release-pipeline` |
+| 5.2 | Çekirdeğin Linux/Windows uyumluluğu: Linux sandbox (bubblewrap), Windows sınırlı kip + açık kullanıcı seçimi, platform hataları, `ci.yml` | developer · Sonnet | 🔄 | dal `cross-platform` |
+
+Diğer görevler `docs/roadmap.md` Faz 5'te.
 
 ## Açık konular
 

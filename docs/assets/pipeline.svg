@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" role="img" aria-label="On bir istasyonlu fabrika hattı: iş sırayla ilerler, beşinci istasyonda durur, düzeltilir ve devam eder">
+<title>Fabrika hattı: 11 istasyon, her birinde kalite kapısı</title>
+<style>
+:root{--ink:#57606a;--muted:#8b949e;--ok:#2f9e44;--bad:#e03131;--idle:#f6f8fa;--line:#d0d7de;--accent:#1098ad}
+@media (prefers-color-scheme: dark){:root{--ink:#c9d1d9;--ok:#51cf66;--bad:#ff6b6b;--idle:#161b22;--line:#30363d;--accent:#3bc9db}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;text-anchor:middle}
+.num{font-size:12px;font-weight:700;fill:var(--ink)}.lab{font-size:11.5px;fill:var(--ink)}
+.rail{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.n circle{fill:var(--idle);stroke:var(--line);stroke-width:2}
+.n0 circle{animation:lit 16s linear infinite;animation-delay:0.0s}.n1 circle{animation:lit 16s linear infinite;animation-delay:1.0s}.n2 circle{animation:lit 16s linear infinite;animation-delay:2.0s}.n3 circle{animation:lit 16s linear infinite;animation-delay:3.0s}.n4 circle{animation:litH 16s linear infinite;animation-delay:4.0s}.n5 circle{animation:lit 16s linear infinite;animation-delay:7.0s}.n6 circle{animation:lit 16s linear infinite;animation-delay:8.0s}.n7 circle{animation:lit 16s linear infinite;animation-delay:9.0s}.n8 circle{animation:lit 16s linear infinite;animation-delay:10.0s}.n9 circle{animation:lit 16s linear infinite;animation-delay:11.0s}.n10 circle{animation:lit 16s linear infinite;animation-delay:12.0s}
+@keyframes lit{0%,3%{fill:var(--idle);stroke:var(--line)}6%,88%{fill:var(--ok);stroke:var(--ok)}94%,100%{fill:var(--idle);stroke:var(--line)}}
+@keyframes litH{0%,3%{fill:var(--idle);stroke:var(--line)}6%,15%{fill:var(--bad);stroke:var(--bad)}18%,82%{fill:var(--ok);stroke:var(--ok)}88%,100%{fill:var(--idle);stroke:var(--line)}}
+.token{fill:var(--accent);animation:run 16s linear infinite}
+@keyframes run{0%{transform:translateX(0)}25%{transform:translateX(312px)}37.5%{transform:translateX(312px)}75%{transform:translateX(780px)}92%{transform:translateX(780px);opacity:1}96%,100%{transform:translateX(780px);opacity:0}}
+.note{font-size:12px;fill:var(--bad);font-weight:600;opacity:0;animation:note 16s linear infinite}
+@keyframes note{0%,25%{opacity:0}27%,36%{opacity:1}38%,100%{opacity:0}}
+.fix{font-size:12px;fill:var(--ok);font-weight:600;opacity:0;animation:fix 16s linear infinite}
+@keyframes fix{0%,37%{opacity:0}39%,48%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.n circle,.token,.note,.fix{animation:none}.n circle{fill:var(--ok);stroke:var(--ok)}.token{opacity:0}}
+</style>
+<line class="rail" x1="50" y1="70" x2="830" y2="70"/>
+<g class="n n0"><circle cx="50" cy="70" r="15"/><text class="num" x="50" y="75">1</text><text class="lab" x="50" y="108">Kabul</text></g><g class="n n1"><circle cx="128" cy="70" r="15"/><text class="num" x="128" y="75">2</text><text class="lab" x="128" y="108">Analiz</text></g><g class="n n2"><circle cx="206" cy="70" r="15"/><text class="num" x="206" y="75">3</text><text class="lab" x="206" y="108">Yol</text></g><g class="n n3"><circle cx="284" cy="70" r="15"/><text class="num" x="284" y="75">4</text><text class="lab" x="284" y="108">Üretim</text></g><g class="n n4 halt"><circle cx="362" cy="70" r="15"/><text class="num" x="362" y="75">5</text><text class="lab" x="362" y="108">Sayısal</text></g><g class="n n5"><circle cx="440" cy="70" r="15"/><text class="num" x="440" y="75">6</text><text class="lab" x="440" y="108">Görsel</text></g><g class="n n6"><circle cx="518" cy="70" r="15"/><text class="num" x="518" y="75">7</text><text class="lab" x="518" y="108">Mesh</text></g><g class="n n7"><circle cx="596" cy="70" r="15"/><text class="num" x="596" y="75">8</text><text class="lab" x="596" y="108">Basılabilirlik</text></g><g class="n n8"><circle cx="674" cy="70" r="15"/><text class="num" x="674" y="75">9</text><text class="lab" x="674" y="108">Dilimleme</text></g><g class="n n9"><circle cx="752" cy="70" r="15"/><text class="num" x="752" y="75">10</text><text class="lab" x="752" y="108">Geri besleme</text></g><g class="n n10"><circle cx="830" cy="70" r="15"/><text class="num" x="830" y="75">11</text><text class="lab" x="830" y="108">Teslim</text></g>
+<circle class="token" cx="50" cy="42" r="6"/>
+<text class="note" x="362" y="22">kapı kaldı: delik 4,00 mm kaymış → hat durdu</text>
+<text class="fix" x="362" y="22">düzeltildi → yalnızca 4. istasyondan yeniden çalıştı</text>
+</svg>
