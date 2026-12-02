@@ -1,0 +1,117 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      slicer:
+        description: "Also run the real OrcaSlicer layer"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 * * 1" # weekly: slicer layer
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  UV_PYTHON: "3.12"
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
+        working-directory: core
+      - run: uv run ruff check .
+        working-directory: core
+
+  # Layer a: contracts, engine, store, daemon, MCP, station logic (no real OCP / OrcaSlicer).
+  fast:
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
+      - run: uv run pytest -q -m fast -rs --junitxml=junit-fast.xml -p no:cacheprovider
+      - name: Summary
+        if: always()
+        shell: bash
+        run: python3 ../.github/scripts/ci_summary.py junit-fast.xml "fast / ${{ matrix.os }}"
+
+  # Layer b: build123d + sandbox + verification + printability.
+  geometry:
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - name: bubblewrap (Linux sandbox)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - run: uv sync --locked
+      - name: Sandbox availability
+        shell: bash
+        run: uv run python -m cadai_core.backends.sandbox
+      - run: uv run pytest -q -m geometry -rs --junitxml=junit-geometry.xml -p no:cacheprovider
+      - name: Summary
+        if: always()
+        shell: bash
+        run: python3 ../.github/scripts/ci_summary.py junit-geometry.xml "geometry / ${{ matrix.os }}"
+
+  # Layer c: real OrcaSlicer (downloads ~100-400 MB; cached). Weekly or by hand.
+  slicer:
+    needs: lint
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.slicer)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CADAI_SLICER_TEST_HOME: ${{ github.workspace }}/.slicer-test-home
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .slicer-test-home
+          key: slicer-${{ runner.os }}-${{ hashFiles('core/src/cadai_core/slicer/releases.py') }}
+      - name: FUSE and display (Linux AppImage)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfuse2 xvfb bubblewrap
+      - run: uv sync --locked
+      - run: uv run pytest -q -m slicer -rs --junitxml=junit-slicer.xml -p no:cacheprovider
+      - name: Summary
+        if: always()
+        shell: bash
+        run: python3 ../.github/scripts/ci_summary.py junit-slicer.xml "slicer / ${{ matrix.os }}"

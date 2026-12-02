@@ -32,3 +32,57 @@ def clock() -> FakeClock:
 @pytest.fixture
 def store(tmp_path: Path, clock: FakeClock) -> ProjectStore:
     return ProjectStore(tmp_path / "data", clock=clock)
+
+
+# --------------------------------------------------------------------------- CI layers
+#
+# Every test belongs to exactly one layer (selected with ``-m``):
+#   fast      contracts, engine, store, daemon, MCP, station logic (no real OCP/OrcaSlicer)
+#   geometry  build123d/OCP + sandbox + verification + printability
+#   slicer    needs a real OrcaSlicer download (weekly / manual in CI)
+# ``fast`` is "everything else", so a new test can never fall out of CI.
+
+_GEOMETRY_DIRS = ("backends", "verify", "printability")
+_GEOMETRY_FILES = {
+    "stations/test_build.py",
+    "stations/test_deliver.py",
+    "stations/test_f2_visual.py",
+    "stations/test_f3_visual.py",
+    "stations/test_print_real_analyzer.py",
+    "stations/test_real_line.py",
+    "stations/test_visual.py",
+    "stations/test_visual_cavity.py",
+    "stations/test_visual_f4.py",
+    "stations/test_visual_views.py",
+    "stations/test_print_feedback.py",
+    "stations/test_print_stations.py",
+    "mcp/test_real_flow.py",
+    "mcp/test_real_parts.py",
+    "mcp/test_real_parts_f4.py",
+    "mcp/test_render.py",
+    "mcp/test_print_flow.py",
+    "daemon/test_real_line.py",
+    "daemon/test_preview.py",
+}
+_SLICER_FIXTURES = {"real_manager", "library"}
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    config.addinivalue_line("markers", "fast: CI layer: no real OCP / OrcaSlicer")
+    config.addinivalue_line("markers", "geometry: CI layer: build123d + sandbox + verification")
+    config.addinivalue_line("markers", "slicer: CI layer: downloads and runs a real OrcaSlicer")
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    root = Path(__file__).parent
+    for item in items:
+        rel = Path(str(item.path)).relative_to(root).as_posix()
+        top = rel.split("/")[0]
+        if top == "slicer" and (
+            item.get_closest_marker("slow") or _SLICER_FIXTURES & set(item.fixturenames)
+        ):
+            item.add_marker(pytest.mark.slicer)
+        elif top in _GEOMETRY_DIRS or rel in _GEOMETRY_FILES:
+            item.add_marker(pytest.mark.geometry)
+        else:
+            item.add_marker(pytest.mark.fast)
