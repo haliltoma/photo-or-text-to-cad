@@ -38,7 +38,7 @@ async def test_the_ai_sees_the_photo_the_model_and_the_text_the_user_added(
     Image.new("RGB", (3000, 2000), (180, 90, 30)).save(photo)
     stl = src / "part.stl"
     trimesh.creation.box((40, 30, 20)).export(stl)
-    async with connect() as mcp:
+    async with connect(f"--daemon-arg=--allowed-input-dir={tmp_path}") as mcp:
         created = await say(mcp, "project", action="create", name="inputs")
         run = await say(mcp, "project", action="new_run", project_id=created.data["id"])
         rid = run.data["run_id"]
@@ -95,7 +95,7 @@ async def test_a_heic_or_a_spoofed_picture_is_refused_with_what_to_do(
     heic.write_bytes(b"\x00\x00\x00\x18ftypheic\x00\x00\x00\x00heicmif1" + b"\x00" * 64)
     fake = tmp_path / "fake.png"
     fake.write_bytes(b"%PDF-1.4 not a picture")
-    async with connect() as mcp:
+    async with connect(f"--daemon-arg=--allowed-input-dir={tmp_path}") as mcp:
         created = await say(mcp, "project", action="create", name="bad inputs")
         rid = (await say(mcp, "project", action="new_run", project_id=created.data["id"])).data[
             "run_id"
@@ -113,3 +113,30 @@ async def test_a_heic_or_a_spoofed_picture_is_refused_with_what_to_do(
         assert seen.is_error and "HEIC" in seen.text and "JPEG or PNG" in seen.text
         # the server is alive afterwards
         assert not (await mcp.call("project", action="list")).is_error
+
+
+async def test_the_ai_may_only_name_files_in_document_folders_or_allowed_ones(
+    connect: Connect, tmp_path: Path
+) -> None:
+    """The review's probe through the real stack: a path the user never offered is refused with
+    the way forward (drag the file into the app); an allowed folder works."""
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    secret = outside / "config.json"
+    secret.write_text('{"auths": {}}')
+    mine = tmp_path / "mine"
+    mine.mkdir()
+    ok = mine / "part.stl"
+    trimesh.creation.box((10, 10, 10)).export(ok)
+    async with connect(f"--daemon-arg=--allowed-input-dir={mine}") as mcp:
+        created = await say(mcp, "project", action="create", name="policy")
+        rid = (await say(mcp, "project", action="new_run", project_id=created.data["id"])).data[
+            "run_id"
+        ]
+        refused = await mcp.call(
+            "line", action="add_input", run_id=rid, input={"kind": "file", "path": str(secret)}
+        )
+        assert refused.is_error and "drag the file into the app" in refused.text
+        await say(mcp, "line", action="add_input", run_id=rid, input={"kind": "file", "path": str(ok)})
+        listing = await say(mcp, "line", action="artifacts", run_id=rid)
+        assert [a["kind"] for a in listing.data["artifacts"]] == ["input_file"]

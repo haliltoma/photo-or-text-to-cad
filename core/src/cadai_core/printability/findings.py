@@ -13,8 +13,8 @@ import numpy as np
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
+import cadai_core.printability.raster as rs
 from cadai_core.backends.api import PrinterLimits
-from cadai_core.printability import raster as rs
 from cadai_core.printability._geom import (
     Pose,
     box_region,

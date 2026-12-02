@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import cadai_core.stations._text_y as T
 from cadai_core.backends.api import BuildResult, Feature, GeometryBackend, Measurements
 from cadai_core.brief import DesignBrief
 from cadai_core.contracts import (
@@ -32,7 +33,6 @@ from cadai_core.contracts import (
 from cadai_core.line.api import Station, StationContext
 from cadai_core.verify.messages import poss
 
-from . import _text_y as T
 from ._brief_io import UpstreamError, brief_artifact, brief_params, load_brief, read_json
 
 WORK_ID = "model_source"

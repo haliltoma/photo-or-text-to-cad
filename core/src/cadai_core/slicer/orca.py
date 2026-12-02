@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+import cadai_core.slicer.bedtype as bedtype  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
 from cadai_core.backends.api import (
     PrinterLimits,
     ProfileKind,
@@ -30,7 +31,6 @@ from cadai_core.backends.api import (
     SliceResult,
 )
 
-from . import bedtype
 from ._util import kill_tree
 from .gcode import GcodeError, build_report, parse_gcode
 from .layout import SlicerInstall

@@ -16,7 +16,7 @@ from cadai_core.contracts import (
     StationStatus,
 )
 from cadai_core.stations.analysis import approve_id
-from tests.stations._x_fixtures import Rig, edit, plate, png_bytes
+from tests.stations._x_fixtures import Rig, derived, edit, plate, png_bytes
 
 S = StationId
 
@@ -98,7 +98,7 @@ def test_a_route_without_the_inputs_it_needs_is_a_second_blocking_check(rig: Rig
 def test_parametric_with_only_a_model_file_is_only_a_warning(store, clock) -> None:
     rig = Rig(store, clock)
     rig.file("part.stl", b"solid x\nendsolid x\n")
-    reach_route(rig, plate())
+    reach_route(rig, derived(plate()))
     check = rig.checks(S.ROUTE)["route.inputs_match"]
     assert check.status is CheckStatus.FAILED and not check.required
     assert rig.status(S.ROUTE) is StationStatus.PASSED

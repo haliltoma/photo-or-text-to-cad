@@ -41,6 +41,8 @@ def limits(**kw) -> PrinterLimits:
 
 
 def calibration(filament: str = "Generic PLA", **kw) -> Calibration:
+    """Values passed here are the ones the test wants applied: they count as measured."""
+    kw.setdefault("measured", bool(kw))
     return Calibration(machine=MACHINE, filament=ref(ProfileKind.FILAMENT, filament), **kw)
 
 

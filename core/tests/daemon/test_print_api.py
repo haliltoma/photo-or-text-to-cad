@@ -298,7 +298,7 @@ def test_the_app_may_confirm_but_the_mcp_client_may_not(real: Rig) -> None:
     mcp = {"X-Cadai-Client": "mcp"}
     resp = real.client.put("/v1/print/setup", json={**SETUP, "confirmed": True}, headers=mcp)
     assert resp.status_code == 403 and resp.json()["error"]["code"] == "forbidden"
-    assert "only the user can confirm" in resp.json()["error"]["message"]
+    assert "confirming a print setup" in resp.json()["error"]["message"]
     assert real.client.get("/v1/print/setup").json() == {"setup": None}  # nothing was written
     ok = real.client.put("/v1/print/setup", json={**SETUP, "confirmed": True})
     assert ok.status_code == 200 and ok.json()["setup"]["confirmed"] is True
@@ -360,6 +360,23 @@ def test_calibration_defaults_to_unmeasured_and_stores_what_the_user_measured(re
         params={"machine": PRUSA, "filament": "Prusa/Generic ABS @Prusa MK4S"},
     ).json()
     assert other["stored"] is False  # calibration belongs to one machine + filament pair
+
+
+def test_unmeasured_values_are_ignored_and_the_ranges_are_tight(real: Rig) -> None:
+    q = {"machine": PRUSA, "filament": PLA}
+    put = real.client.put(
+        "/v1/print/calibration",
+        json={**CAL, "max_overhang_deg": 60, "max_bridge_mm": 50, "min_clearance_mm": 0.1},
+    )
+    assert put.status_code == 200
+    got = real.client.get("/v1/print/calibration", params=q).json()["calibration"]
+    assert got["measured"] is False
+    assert (got["max_overhang_deg"], got["max_bridge_mm"], got["min_clearance_mm"]) == (
+        45.0, 10.0, 0.3,
+    )  # fmt: skip
+    for bad in ({"max_overhang_deg": 85}, {"max_bridge_mm": 200}, {"min_clearance_mm": 2.0}):
+        resp = real.client.put("/v1/print/calibration", json={**CAL, **bad, "measured": True})
+        assert resp.status_code == 400, bad
 
 
 def test_the_mcp_client_cannot_record_measured_values(real: Rig) -> None:

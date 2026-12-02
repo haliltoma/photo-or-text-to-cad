@@ -15,9 +15,8 @@ from typing import Any
 import numpy as np
 import trimesh
 
+import cadai_core.verify._mesh as _mesh  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
 from cadai_core.backends.api import Feature, Measurements
-
-from . import _mesh
 
 SAFE_CLEARANCE_MM = 0.5
 SECTION_TOL_REL = 0.005

@@ -10,7 +10,7 @@ import os
 import re
 import shutil
 import uuid
-from collections.abc import AsyncIterator, Callable, Collection, Iterator, Mapping
+from collections.abc import AsyncIterator, Callable, Collection, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -30,8 +30,9 @@ from cadai_core.contracts import (
     Run,
     StationId,
 )
-from cadai_core.daemon import __version__
-from cadai_core.daemon.activity import CLIENT_HEADER, DEFAULT_CLIENT_TTL, Activity
+from cadai_core.daemon._version import __version__
+from cadai_core.daemon.activity import DEFAULT_CLIENT_TTL, Activity
+from cadai_core.daemon.allowed_folders import AllowedFolders
 from cadai_core.daemon.decisions import DEFAULT_MODE, MODES, decisions_in, is_decision
 from cadai_core.daemon.errors import (
     ApiError,
@@ -43,14 +44,24 @@ from cadai_core.daemon.errors import (
 from cadai_core.daemon.hub import EventHub, Subscription
 from cadai_core.daemon.input_policy import (
     DEFAULT_INPUT_MAX_BYTES,
+    TEXT_SUFFIXES,
     InputRejected,
     check_input_path,
     copy_input_file,
+    default_input_roots,
+    secret_in_text,
 )
 from cadai_core.daemon.preview import Previewer, PreviewError
 from cadai_core.daemon.ready import Readiness
 from cadai_core.daemon.security import SecurityMiddleware
 from cadai_core.daemon.summary import build_summary, intake_open, valid_actions, waivable_hint
+from cadai_core.daemon.user_decisions import (
+    DEFAULT_KEY_MODE,
+    KEY_MODES,
+    is_user_session,
+    new_decision_key,
+    require_user,
+)
 from cadai_core.daemon.worker import LineWorker
 from cadai_core.line.api import LineEngine
 from cadai_core.line.engine import (
@@ -144,6 +155,12 @@ class SettingsBody(_Body):
     human_decisions: Literal["app_only", "relay"]
 
 
+class FoldersBody(_Body):
+    folders: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=4096)]], Field(max_length=100)
+    ]
+
+
 class AnswersBody(_Body):
     answers: Annotated[dict[str, str], Field(min_length=1)]
 
@@ -228,6 +245,7 @@ class Daemon:
         input_max_bytes: int,
         client_ttl: float,
         previewer: Previewer | None = None,
+        allowed_folders: AllowedFolders | None = None,
     ) -> None:
         self.store, self.engine, self.version = store, engine, version
         self.activity = Activity(client_ttl)
@@ -238,6 +256,23 @@ class Daemon:
         self.worker = LineWorker(max_workers)
         self.human_decisions = DEFAULT_MODE
         self.previewer = previewer or Previewer()
+        self.decision_key = new_decision_key()
+        self.decision_key_mode = DEFAULT_KEY_MODE
+        self.allowed_folders = allowed_folders or AllowedFolders(store.root)
+
+    def require_user(
+        self, request: Request, key: str, *, triggered: bool = True, detail: str = ""
+    ) -> None:
+        """The one rule for every user-decision endpoint (``daemon/user_decisions.py``)."""
+        require_user(
+            request,
+            key,
+            human_decisions=self.human_decisions,
+            decision_key=self.decision_key,
+            key_mode=self.decision_key_mode,
+            triggered=triggered,
+            detail=detail,
+        )
 
     def close(self) -> None:
         self.hub.close()
@@ -364,6 +399,9 @@ def create_app(
     check_updates: bool = False,
     human_decisions: str = DEFAULT_MODE,
     previewer: Previewer | None = None,
+    decision_key_mode: str = DEFAULT_KEY_MODE,
+    decision_key: str | None = None,
+    allowed_input_dirs: Sequence[Path] = (),
 ) -> Starlette:
     """Build the daemon app. ``port`` is the port clients use; it fixes the Host allow-list.
 
@@ -382,11 +420,17 @@ def create_app(
         input_max_bytes=input_max_bytes,
         client_ttl=client_ttl,
         previewer=previewer,
+        allowed_folders=AllowedFolders(store.root, allowed_input_dirs),
     )
     data_dir = store.root
     if human_decisions not in MODES:
         raise ValueError(f"human_decisions must be one of {MODES}")
     d.human_decisions = human_decisions
+    if decision_key_mode not in KEY_MODES:
+        raise ValueError(f"decision_key_mode must be one of {KEY_MODES}")
+    d.decision_key_mode = decision_key_mode
+    if decision_key is not None:
+        d.decision_key = decision_key
 
     # ---- read endpoints
 
@@ -474,20 +518,7 @@ def create_app(
         rid = request.path_params["rid"]
         body = await _parse(request, AnswersBody, '{"answers": {"wall_thickness": "2.4"}}')
         mine = decisions_in(body.answers)
-        if (
-            mine
-            and d.human_decisions == "app_only"
-            and request.headers.get(CLIENT_HEADER, "").strip().lower() == "mcp"
-        ):
-            raise ApiError(
-                403,
-                "forbidden",
-                f"this decision is the user's: they answer it in the app ({', '.join(mine)})",
-                "show the question to the user, tell them in one sentence that their decision is "
-                "pending in the app, then STOP: the app tells you when it is your turn again. "
-                "(A terminal-only setup can start the daemon with "
-                "--human-decisions relay.)",
-            )
+        d.require_user(request, "answers", triggered=bool(mine), detail=f" ({', '.join(mine)})")
 
         def check(run: Run) -> None:
             if run.status.value != "waiting_user" or run.halted_at is None:
@@ -528,6 +559,7 @@ def create_app(
     async def waive(request: Request) -> Response:
         """R11. Synchronous and quick: it records a decision and does not run the line."""
         rid = request.path_params["rid"]
+        d.require_user(request, "waive")
         body = await _parse(request, WaiveBody, _WAIVE_EXAMPLE)
         if len(body.reason.strip()) < 3:
             raise invalid_request(
@@ -561,19 +593,34 @@ def create_app(
     # ---- settings
 
     async def get_settings(request: Request) -> Response:
-        return JSONResponse({"human_decisions": d.human_decisions})
+        # decision_key: whether decisions need the key ("required") or only check it if sent
+        return JSONResponse(
+            {"human_decisions": d.human_decisions, "decision_key": d.decision_key_mode}
+        )
 
     async def put_settings(request: Request) -> Response:
+        d.require_user(request, "settings")
         body = await _parse(request, SettingsBody, '{"human_decisions": "app_only"}')
-        if request.headers.get(CLIENT_HEADER, "").strip().lower() == "mcp":
-            raise ApiError(
-                403,
-                "forbidden",
-                "settings are the user's: the app changes them",
-                "ask the user to change the setting in the app",
-            )
         d.human_decisions = body.human_decisions
         return JSONResponse({"human_decisions": d.human_decisions})
+
+    def _folders_body() -> dict[str, Any]:
+        return {
+            "folders": [str(p) for p in d.allowed_folders.user_folders()],
+            "defaults": [str(p) for p in default_input_roots()],
+        }
+
+    async def get_allowed_folders(request: Request) -> Response:
+        return JSONResponse(await d.io(_folders_body))
+
+    async def put_allowed_folders(request: Request) -> Response:
+        d.require_user(request, "allowed_folders")
+        body = await _parse(request, FoldersBody, '{"folders": ["/Users/me/Projects/parts"]}')
+        try:
+            await d.io(d.allowed_folders.set, body.folders)
+        except InputRejected as exc:
+            raise invalid_request(exc.message, exc.hint) from None
+        return JSONResponse(await d.io(_folders_body))
 
     # ---- inputs
 
@@ -614,11 +661,25 @@ def create_app(
         )
         return art.id
 
-    def _validate_source(body: PathInput) -> Path:
+    def _validate_source(body: PathInput, from_ai: bool) -> Path:
         try:
-            return check_input_path(
-                body.path, body.kind, data_dir=data_dir, max_bytes=d.input_max_bytes
+            source = check_input_path(
+                body.path,
+                body.kind,
+                data_dir=data_dir,
+                max_bytes=d.input_max_bytes,
+                from_ai=from_ai,
+                extra_roots=d.allowed_folders.roots(),
             )
+            if from_ai and source.suffix.lower() in TEXT_SUFFIXES:
+                with source.open("rb") as fh:
+                    found = secret_in_text(fh.read(65536))
+                if found is not None:
+                    raise InputRejected(
+                        f"invalid path: the file looks like it holds a secret ({found})",
+                        "field 'path'. Describe the part in words (kind 'text') instead.",
+                    )
+            return source
         except InputRejected as exc:
             raise invalid_request(exc.message, exc.hint) from None
 
@@ -646,7 +707,9 @@ def create_app(
             if isinstance(body, TextInput):
                 input_id = await d.io(_store_text, rid, body.text)
             else:
-                source = await d.io(_validate_source, body)
+                # the user's own pick (the app) needs no folder; the AI (MCP) is held to them
+                own = is_user_session(request, d.decision_key_mode, d.decision_key)
+                source = await d.io(_validate_source, body, not own)
                 kind = ArtifactKind.INPUT_IMAGE if body.kind == "image" else ArtifactKind.INPUT_FILE
                 input_id = await d.io(_copy_input, rid, source, kind, source.name)
         finally:
@@ -849,6 +912,8 @@ def create_app(
         Route("/v1/clients", list_clients),
         Route("/v1/settings", get_settings),
         Route("/v1/settings", put_settings, methods=["PUT"]),
+        Route("/v1/settings/allowed-folders", get_allowed_folders),
+        Route("/v1/settings/allowed-folders", put_allowed_folders, methods=["PUT"]),
         Route("/v1/projects", list_projects),
         Route("/v1/projects", create_project, methods=["POST"]),
         Route("/v1/projects/{pid}", get_project),

@@ -277,6 +277,8 @@ def test_unlisted_full_hole_is_a_warning_unless_exhaustive(out):
     extra = next(c for c in g_soft.checks if c.id == "holes.extra")
     assert extra.status is CheckStatus.FAILED and extra.required is False
     assert "özet mi eksik" in extra.message and "Ø4,00" in extra.message
+    assert f"Modelde özetin saymadığı {extra.actual} özellik var" in extra.message
+    assert isinstance(extra.actual, int) and extra.actual >= 1  # the count the report quotes
     assert not any(c.id == "holes.extra" for c in g_soft.blocking)
     g_hard = verify_numeric(
         brief.model_copy(update={"expectations": ex}), part.measurements, part.features, part.stl

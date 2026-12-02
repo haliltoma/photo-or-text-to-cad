@@ -18,7 +18,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from cadai_core.backends.api import PrinterLimits, ProfileRef
 
@@ -51,20 +51,48 @@ class PrintSetup(_Model):
     note: str | None = None
 
 
+#: The conservative limits used until the user has MEASURED their own (and for any value an
+#: unmeasured calibration carries: those are ignored).
+CALIBRATION_DEFAULTS: dict[str, float] = {
+    "max_overhang_deg": 45.0,
+    "max_bridge_mm": 10.0,
+    "min_clearance_mm": 0.3,
+    "hole_shrink_mm": 0.0,
+}
+#: Sensible bounds for a measured value: a "calibration" of 85 degrees or a 200 mm bridge
+#: would silence the checks that exist to catch exactly those prints.
+OVERHANG_RANGE = (30.0, 60.0)
+BRIDGE_RANGE = (5.0, 50.0)
+CLEARANCE_RANGE = (0.1, 1.0)
+SHRINK_RANGE = (-0.5, 0.5)
+
+
 class Calibration(_Model):
     """User-measured limits of one printer + material; overrides the generic defaults.
 
     Bridging, overhang and clearance have no universal thresholds (research 05): these
-    values come from calibration prints and are stored per (machine, filament).
+    values come from calibration prints and are stored per (machine, filament). Only values
+    marked ``measured`` count; an unmeasured calibration always carries the conservative
+    defaults, whatever it was given, so a loose number never hides a finding.
     """
 
     machine: ProfileRef
     filament: ProfileRef
-    max_overhang_deg: float = Field(default=45.0, ge=20, le=85, description="From vertical")
-    max_bridge_mm: float = Field(default=10.0, ge=1, le=200)
-    min_clearance_mm: float = Field(default=0.3, ge=0.05, le=2.0)
-    hole_shrink_mm: float = Field(default=0.0, ge=-1.0, le=1.0)
+    max_overhang_deg: float = Field(
+        default=45.0, ge=OVERHANG_RANGE[0], le=OVERHANG_RANGE[1], description="From vertical"
+    )
+    max_bridge_mm: float = Field(default=10.0, ge=BRIDGE_RANGE[0], le=BRIDGE_RANGE[1])
+    min_clearance_mm: float = Field(default=0.3, ge=CLEARANCE_RANGE[0], le=CLEARANCE_RANGE[1])
+    hole_shrink_mm: float = Field(default=0.0, ge=SHRINK_RANGE[0], le=SHRINK_RANGE[1])
     measured: bool = Field(default=False, description="False = generic defaults, not measured")
+
+    @model_validator(mode="after")
+    def _unmeasured_means_defaults(self) -> Calibration:
+        if not self.measured:
+            for name, default in CALIBRATION_DEFAULTS.items():
+                if getattr(self, name) != default:
+                    object.__setattr__(self, name, default)
+        return self
 
 
 # --------------------------------------------------------------------------- findings

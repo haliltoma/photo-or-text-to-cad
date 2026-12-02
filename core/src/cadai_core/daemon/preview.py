@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from cadai_core.contracts import Artifact, ArtifactKind
-from cadai_core.daemon.input_policy import _image_matches
+from cadai_core.daemon.input_policy import _image_matches, secret_in_text
 
 MAX_TEXT_CHARS = 6000
 TEXT_READ_BYTES = 4 * MAX_TEXT_CHARS
@@ -102,6 +102,12 @@ class Previewer:
         if b"\0" in raw[:4096]:
             raise PreviewError(
                 "this file is not text", "ask the user for a text file, or a picture or mesh"
+            )
+        found = secret_in_text(raw[:TEXT_READ_BYTES])
+        if found is not None:
+            raise PreviewError(
+                f"this file looks like it holds a secret ({found}), so it is not shown",
+                "ask the user to describe the part in words, or to add a model file or picture",
             )
         text = raw[:TEXT_READ_BYTES].decode("utf-8", errors="replace")
         cut = len(raw) > TEXT_READ_BYTES or len(text) > MAX_TEXT_CHARS

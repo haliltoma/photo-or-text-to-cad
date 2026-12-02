@@ -105,6 +105,8 @@ ANALYSIS_LABEL = {
     "route_inputs": "Yol ve girdiler",
     "question_ids": "Soru kimlikleri",
     "user_values": "Kullanıcının onayladığı değerler",
+    "features_missing": "Özetin söz ettiği özellikler denetleniyor",
+    "verifiable": "İç şekil denetlenebiliyor",
 }
 
 ANALYSIS_MSG = {
@@ -147,6 +149,21 @@ ANALYSIS_MSG = {
         "istiyorsa özeti düzeltme isteğiyle ona yeniden sorulmasını sağlayın."
     ),
     "user_value_item": "{label}: kullanıcı {answered} dedi, gönderimde {submitted}",
+    "features_missing": "Özet, denetime girmeyen özelliklerden söz ediyor: {where}.",
+    "features_missing_item": "özet {what} söz ediyor ama {missing} tanımlanmamış («{quote}»)",
+    "features_hint": (
+        "Özetin söz ettiği her özellik için yapılandırılmış beklenti ekleyin (delik: holes[] ve "
+        "içinde void_points; yuva: slots[]; boşluk ve duvar: void_points, sections, walls). "
+        "Özellik gerçekte yoksa özet cümlesinden çıkarın. Konu 'brief_features' kılavuzunda."
+    ),
+    "verifiable": (
+        "Özet yalnızca dış ölçüleri denetletiyor: hacim, nokta, delik, yuva, kesit ya da duvar "
+        "beklentisi yok; içi yanlış bir model 'doğrulandı' sayılırdı."
+    ),
+    "verifiable_hint": (
+        "En az volume_mm3 ekleyin (dolu bir blok için de hesaplanır); parçada iç şekil varsa "
+        "ayrıca solid_points, void_points, holes, slots ya da sections yazın."
+    ),
     "consistent_ok": "Özet kendi içinde tutarlı.",
     "consistent_fail": "Tasarım özeti tutarsız: {n} engelleyici sorun.",
     "ready_ok": "Kritik değerlerin hepsi kaynaklı ve açık soru yok.",
@@ -193,8 +210,13 @@ def mouth_label(owner_id: str, what: str) -> str:
     return f"{owner_id} ağzı {word}"
 
 
-def confirm_text(label: str, d: Dim, *, misunderstood: str | None) -> str:
-    text = f"{label} {dim_text(d)} olarak tahmin edildi. Doğru mu?"  # a count has no unit
+def confirm_text(
+    label: str, d: Dim, *, misunderstood: str | None, not_in_text: bool = False
+) -> str:
+    if not_in_text:  # marked "user", but the number is nowhere in what the user wrote
+        text = f"Bu değer sizin yazdığınız metinde bulunamadı: {label} {dim_text(d)}. Doğru mu?"
+    else:
+        text = f"{label} {dim_text(d)} olarak tahmin edildi. Doğru mu?"  # a count has no unit
     hint = {"deg": "ör. 45°", "count": "ör. 4"}.get(d.unit, "ör. 4,8 mm")
     text += f" Doğruysa seçeneği seçin; değilse doğru değeri yazın ({hint})."
     if d.note:
@@ -415,6 +437,39 @@ def _wall_lines(brief: DesignBrief) -> list[str]:
     return out
 
 
+def coverage_lines(brief: DesignBrief) -> list[str]:
+    """What the finished model will be measured against, and what it will NOT be.
+
+    The approval card is the user's only look at the contract between the summary and the
+    numeric gate: a feature the summary names but no expectation lists is not measured, and
+    the card says so instead of letting the sentence imply it."""
+    ex = brief.expectations
+    walls = len(ex.walls) + len(ex.sections) + (1 if ex.min_wall_mm is not None else 0)
+    interior = bool(ex.holes or ex.slots or ex.solid_points or ex.void_points or walls)
+    volume = "var" if ex.volume_mm3 is not None else "YOK"
+    parts = [
+        "dış ölçüler (3)",
+        f"hacim ({volume})",
+        f"delikler ({len(ex.holes)})",
+        f"uzun delikler/yuvalar ({len(ex.slots)})",
+        f"nokta kontrolleri ({len(ex.solid_points)} dolu / {len(ex.void_points)} boş)",
+        f"duvar/kesit ({walls})",
+    ]
+    lines = ["Bu model şunlara karşı ölçülecek: " + ", ".join(parts) + "."]
+    lines.append("Listelenmeyen özellikler ÖLÇÜLMEYECEK.")
+    if not interior:
+        only = "dış ölçüler" if ex.volume_mm3 is None else "dış ölçüler ve hacim"
+        lines.insert(0, f"UYARI: Yalnızca {only} denetlenecek; iç şekil doğrulanmayacak.")
+    if ex.features_exhaustive:
+        lines.append("Tam liste: evet (listede olmayan tam delik hata sayılır).")
+    else:
+        lines.append(
+            "Tam liste: hayır (listede olmayan delikler yalnızca uyarı olur; modelde kaç "
+            "tane çıktığı raporda yazılır)."
+        )
+    return lines
+
+
 FULL_LIST_POINTER = (
     "Tam liste: uygulamada «Girdi ve özet» panelinde; MCP'de `line view` ile brief.md."
 )
@@ -447,6 +502,7 @@ def brief_text(brief: DesignBrief, *, markdown: bool, limit: int | None = None) 
     if n_points:
         checks += [] if checks else ["", f"{h2}Denetlenecekler"]
         checks += [f"- Nokta kontrolü: {n_points} nokta (dolu ve boş)"]
+    coverage = ["", f"{h2}Ölçüm kapsamı"] + [bullet + x for x in coverage_lines(brief)]
     tail = ["", f"{h2}Amaç", brief.intent.purpose]
     slot_head = "Yuvalar" if any(x.shape == "rect" for x in ex.slots) else "Uzun delikler"
 
@@ -481,7 +537,7 @@ def brief_text(brief: DesignBrief, *, markdown: bool, limit: int | None = None) 
                 assume = ["", f"{h2}Varsayımlar"] + [f"- {a}" for a in brief.assumptions]
             else:
                 assume = ["", f"- {len(brief.assumptions)} varsayım daha özet dosyasında"]
-        lines = main + features + checks + assume
+        lines = main + features + checks + coverage + assume
         end = ["", note] if note else []
         return "\n".join(head + lines + tail + end).rstrip() + "\n"
 
@@ -777,6 +833,7 @@ __all__ = [
     "clip",
     "confirm_option",
     "confirm_text",
+    "coverage_lines",
     "dim_text",
     "hole_depth_label",
     "hole_diameter_label",

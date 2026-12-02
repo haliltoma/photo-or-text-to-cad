@@ -33,6 +33,8 @@ import numpy as np
 import trimesh
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
 
+import cadai_core.stations._text_y as T
+import cadai_core.stations._views as V
 from cadai_core.backends.api import (
     CustomView,
     Feature,
@@ -59,11 +61,9 @@ from cadai_core.verify._mesh import load_clean, ray_hits
 from cadai_core.verify.messages import num
 from cadai_core.verify.numeric import match_bores
 
-from . import _text_y as T
-from . import _views as V
 from ._brief_io import load_brief
 from ._visual_extra import ITEM_ID as OTHER_FEATURES_ID
-from ._visual_extra import other_features_texts
+from ._visual_extra import other_features_texts, unlisted_features
 from .build import load_built
 
 log = logging.getLogger(__name__)
@@ -497,6 +497,7 @@ def build_checklist(
     plan: V.Plan | None = None,
     features: tuple[Feature, ...] = (),
     texts: tuple[str, ...] = (),
+    unlisted: int = 0,
 ) -> tuple[ChecklistItem, ...]:
     """What the AI must confirm in the renders, derived from the brief (and, for cavities, the
     measured ``mesh``). Ids are stable. With a view ``plan`` each feature item says where to
@@ -557,7 +558,7 @@ def build_checklist(
                 ("cavity",),
             )
         )
-    extra = other_features_texts(brief, features, texts)
+    extra = other_features_texts(brief, features, texts, unlisted)
     if extra is not None:
         items.append(ChecklistItem(OTHER_FEATURES_ID, extra[0], extra[1]))
     if with_photo:
@@ -747,6 +748,28 @@ class VisualVerifyStation(Station):
             except (OSError, ValueError):
                 continue
         return tuple(out[:5])
+
+    @staticmethod
+    def _measured_items(
+        ctx: StationContext, checklist: tuple[ChecklistItem, ...]
+    ) -> frozenset[str]:
+        """Items whose every target feature has a PASSED numeric check (hole, slot, section,
+        point or wall): only then may "unseen twice" turn an item optional."""
+        latest = ctx.run.station(StationId.NUMERIC_VERIFY).latest
+        done = [
+            c.id
+            for c in (latest.gate.checks if latest is not None and latest.gate else ())
+            if c.status is CheckStatus.PASSED
+        ]
+
+        def covered(key: str) -> bool:
+            if key == "cavity":
+                return any(c.startswith(("points.", "section.", "wall.", "min_wall")) for c in done)
+            return any(c.startswith((f"hole.{key}.", f"slot.{key}.")) for c in done)
+
+        return frozenset(
+            it.id for it in checklist if it.targets and all(covered(k) for k in it.targets)
+        )
 
     def _can_probe(self) -> bool:
         flag = getattr(self._backend, "supports_render_sheet", None)
@@ -1022,7 +1045,11 @@ class VisualVerifyStation(Station):
         checklist: tuple[ChecklistItem, ...],
         waivable: bool,
         unseen_final: frozenset[str] = frozenset(),
+        measured: frozenset[str] | None = None,
     ) -> list[Check]:
+        """``measured``: the checklist items whose feature the numeric gate really measured
+        (None: all of them). An item the AI could not see twice stays a mandatory check unless
+        the numbers cover it: otherwise nothing at all would have looked at that feature."""
         B, S = StationId.BUILD, StationId.VISUAL_VERIFY
         failed, nc = CheckStatus.FAILED, CheckStatus.NOT_CHECKED
         checks = [_check("visual.verdict.valid", T.LABEL_VERDICT_VALID, CheckStatus.PASSED)]
@@ -1032,7 +1059,8 @@ class VisualVerifyStation(Station):
             given = [i for i in verdict.items if i.item == item.id]
             bad = [i for i in given if i.ok is False]
             unseen = [i for i in given if i.ok == UNSEEN]
-            optional = (not item.required) or item.id in unseen_final
+            seen_by_numbers = measured is None or item.id in measured
+            optional = (not item.required) or (item.id in unseen_final and seen_by_numbers)
             if optional:
                 # no view can show it, or the AI could not see it twice: not a mandatory check
                 if bad and not unseen_final.intersection({item.id}):
@@ -1064,7 +1092,11 @@ class VisualVerifyStation(Station):
                         cid,
                         label,
                         nc,
-                        message=T.item_not_checked(item.tr),
+                        message=(
+                            T.item_unseen_blocking(item.tr)
+                            if item.id in unseen_final
+                            else T.item_not_checked(item.tr)
+                        ),
                         hint=T.ITEM_NOT_CHECKED_HINT,
                         fix=S,
                         waivable=waivable,
@@ -1201,6 +1233,7 @@ class VisualVerifyStation(Station):
             plan=plan,
             features=built.features,
             texts=self._user_texts(ctx),
+            unlisted=unlisted_features(ctx.run),
         )
         anchor = cavity_anchor(brief, mesh)
         if plan.legacy and anchor is not None:
@@ -1312,7 +1345,8 @@ class VisualVerifyStation(Station):
             )
             if outcome is not None:
                 return outcome
-        checks = self._evaluate(verdict, checklist, waivable, unseen_final) + extra
+        measured = self._measured_items(ctx, checklist)
+        checks = self._evaluate(verdict, checklist, waivable, unseen_final, measured) + extra
         return StationOutcome(gate=self._gate(checks), artifacts=(*renders, report))
 
     def _followup(

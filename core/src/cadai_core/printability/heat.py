@@ -15,9 +15,9 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+import cadai_core.printability.findings as fd
+import cadai_core.printability.orient as O
 from cadai_core.backends.api import PrinterLimits
-from cadai_core.printability import findings as fd
-from cadai_core.printability import orient as O
 from cadai_core.printability._geom import (
     Model,
     file_face_index,

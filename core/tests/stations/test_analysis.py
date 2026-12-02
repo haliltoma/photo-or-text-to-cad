@@ -34,7 +34,7 @@ from cadai_core.stations.analysis import (
     is_approval,
     parse_reply,
 )
-from tests.stations._x_fixtures import FakeCtx, Rig, dim, edit, many_estimates, plate
+from tests.stations._x_fixtures import FakeCtx, Rig, derived, dim, edit, many_estimates, plate
 
 S = StationId
 CONFIRM_H1 = "brief.confirm.holes.h1.diameter"
@@ -215,10 +215,17 @@ def test_non_finite_numbers_are_caught(waiting: Rig) -> None:
     assert "brief.consistent.finite" in waiting.checks()
 
 
-def test_a_solid_block_may_have_exactly_the_box_volume(waiting: Rig) -> None:
-    block = edit(plate(holes=0), **{"expectations.volume_mm3": 4000.0})
-    waiting.submit_and_advance(block)
-    assert waiting.status() is StationStatus.WAITING_USER
+def test_a_solid_block_may_have_exactly_the_box_volume(store, clock) -> None:
+    rig = Rig(store, clock)
+    rig.text("40x20x5 mm dolu blok")
+    rig.advance()
+    block = edit(
+        plate(holes=0),
+        summary="40x20x5 mm dolu blok.",
+        **{"expectations.volume_mm3": 4000.0},
+    )
+    rig.submit_and_advance(block)
+    assert rig.status() is StationStatus.WAITING_USER
 
 
 def test_without_bbox_min_positions_are_not_checked_but_it_is_only_a_note(waiting: Rig) -> None:
@@ -254,7 +261,7 @@ def test_parametric_route_with_only_a_model_file_is_a_warning(store, clock) -> N
     rig = Rig(store, clock)
     rig.file("part.stl", b"solid x\nendsolid x\n")
     rig.advance()
-    rig.submit_and_advance(plate())
+    rig.submit_and_advance(derived(plate()))
     finish(rig)
     check = rig.checks()["brief.consistent.route_inputs"]
     assert not check.required and check.status is CheckStatus.FAILED
@@ -577,7 +584,7 @@ def test_without_approval_the_line_passes_once_the_brief_is_ready(store, clock) 
 def test_a_submission_made_while_the_user_is_asked_is_what_counts(waiting: Rig) -> None:
     waiting.submit_and_advance(plate())
     old = approve_question(waiting)
-    waiting.submit(edit(plate(), **{"expectations.size.0": dim(50)}))
+    waiting.submit(edit(plate(), **{"expectations.size.0": dim(50, "derived")}))
     waiting.engine.retry(waiting.rid)
     new = approve_question(waiting)
     assert new.id != old.id and "X 50 mm" in new.text
@@ -679,6 +686,7 @@ def test_the_guide_mentions_what_the_instructions_promise() -> None:
 
 def test_an_approval_of_an_older_brief_never_counts_for_a_changed_one(tmp_path) -> None:
     ctx = FakeCtx(tmp_path)
+    ctx.put_text_input("40x20x5 mm plaka, Ø4,5 mm delikler")
     old = DesignBrief.model_validate(plate())
     ctx.answers[approve_id(old)] = "Onayla"
     ctx.put_submission("design_brief", json.dumps(edit(plate(), title="Başka başlık")))
@@ -847,6 +855,7 @@ def test_property_misunderstood_answers_change_nothing(brief, data) -> None:
 @given(briefs(), st.floats(min_value=1.1, max_value=3, allow_nan=False))
 def test_property_question_ids_depend_on_the_structure_not_on_the_values(brief, factor) -> None:
     def asked(b: dict) -> list[str]:
+        b = derived(b)  # a value's being asked about depends on the user's words, not on this
         with tempfile.TemporaryDirectory() as tmp:
             ctx = FakeCtx(Path(tmp))
             ctx.put_submission("design_brief", json.dumps(b))

@@ -46,8 +46,9 @@ token, port, allowed_origins)` is the factory the tests use).
 uv run python -m cadai_core.daemon --demo-stations --data-dir /tmp/cadai   # try it
 ```
 
-- stdout: one JSON line `{"port","token","pid","version"}`; the same object goes to
-  `<data_dir>/daemon.json` (0600, atomic, removed on clean exit; a stale one is replaced).
+- stdout: one JSON line `{"port","token","pid","version","decision_key"}`; the same object
+  WITHOUT `decision_key` goes to `<data_dir>/daemon.json` (0600, atomic, removed on clean exit;
+  a stale one is replaced). See "The user's decisions" below for the key.
 - Flags: `--data-dir` (or `CADAI_DATA_DIR`), `--port` (0 = free), `--parent-watch` (exit on
   stdin EOF), `--dev-origin http://localhost:PORT` (repeatable), `--demo-stations`,
   `--demo-delay S`, `--demo-fail-at STATION` / `--demo-ask-at STATION` (or the env vars
@@ -86,6 +87,39 @@ Claude Desktop (`claude_desktop_config.json`):
 ```
 
 Add `--daemon-arg=--demo-stations` to the args to try it against the scripted fake stations.
+
+### The user's decisions: what the rule is, and what it is NOT
+
+Approving the summary, accepting a failed check (`waive`), confirming the print setup,
+calibration, the run options, the settings and the folders the AI may read are the USER's
+decisions. One table lists them (`daemon/user_decisions.py`, `USER_ONLY`), one function guards
+them (`Daemon.require_user`), and a test walks every mutating route of the app so a new one
+cannot be forgotten. A request that carries `X-Cadai-Client: mcp` (the MCP server always sends
+it) is refused with `403`.
+
+**This is not a security boundary.** Any local process that has the token can call the daemon
+without that header and behave like "the app". The token sits in the gate file (`0600`), which
+any process of the same user can read. The rule exists so that the AI, driving the line through
+MCP tools, cannot decide for the user by accident or by over-eagerness. It does not protect
+against a malicious program running as the same user.
+
+A small hardening goes one step further: the **decision key**. The daemon makes a second
+secret at start and prints it ONLY in the stdout handshake, to the process that started it. It is
+never written to the gate file, and the MCP server (which starts daemons with stdout discarded
+and reads the gate file) never learns it. With `--decision-key required` (or
+`CADAI_DECISION_KEY=required`) the decision endpoints also need it in the
+`X-Cadai-Decision-Key` header; the default `optional` only checks it when sent, so nothing
+breaks until the app sends it. The same key marks the app's own requests: with it, a file path
+the user picked (drag and drop) skips the AI's folder allow-list. A same-user process that
+reads the app's memory still gets the key: the key keeps a process that merely reads the gate
+file (the MCP layer, a script) out of the decisions, nothing more.
+
+If the daemon was started by MCP (no key issued) and the app only attaches, the app has no
+key. With `required` the answer is `403 decision_key_required` ("karar verilemez: uygulamayı
+önce başlatın ya da daemon'u yeniden başlatın"). The least friction: when the app attaches to a
+daemon that issued no key it asks `GET /v1/settings` (`decision_key`), and if it is `required`
+or the app wants keyed mode it stops the idle daemon (SIGTERM to the pid of the gate file; runs
+are on disk) and starts its own with `--decision-key required`.
 
 ### Sharing the daemon with the desktop app
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 
+import cadai_core.stations._text as T
 from cadai_core.contracts import (
     ArtifactKind,
     Check,
@@ -19,7 +20,6 @@ from cadai_core.contracts import (
     StationOutcome,
 )
 from cadai_core.line.api import Station, StationContext
-from cadai_core.stations import _text as T
 from cadai_core.stations.analysis import load_brief
 from cadai_core.stations.intake import category_counts, category_of, route_input_problem
 

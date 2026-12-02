@@ -351,4 +351,7 @@ async def test_in_app_only_mode_the_ai_cannot_answer_the_users_decisions(
         # information questions would have been fine for the AI; settings are the app's too
         info = await mcp.call("project", action="list")
         assert not info.is_error
-        assert daemon_get(mcp, "/v1/settings") == {"human_decisions": "app_only"}
+        assert daemon_get(mcp, "/v1/settings") == {
+            "human_decisions": "app_only",
+            "decision_key": "optional",
+        }

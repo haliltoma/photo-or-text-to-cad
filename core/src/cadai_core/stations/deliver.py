@@ -21,6 +21,8 @@ import shutil
 import unicodedata
 from pathlib import Path, PurePosixPath
 
+import cadai_core.stations._text_p as TP
+import cadai_core.stations._text_y as T
 from cadai_core.brief import DesignBrief
 from cadai_core.contracts import (
     ADVANCING,
@@ -37,8 +39,6 @@ from cadai_core.contracts import (
 from cadai_core.line.api import Station, StationContext
 from cadai_core.verify.messages import num
 
-from . import _text_p as TP
-from . import _text_y as T
 from ._brief_io import load_brief
 from ._print_io import (
     DECISION_CHECK,
@@ -49,6 +49,7 @@ from ._print_io import (
     load_printability,
     load_slice,
 )
+from ._visual_extra import unlisted_features
 from .build import BuiltModel, load_built
 
 DELIVERABLES_DIR = "deliverables"
@@ -201,6 +202,8 @@ class DeliverStation(Station):
                 "expected": brief.expectations.volume_mm3,
             },
             "stations": stations,
+            "features_exhaustive": brief.expectations.features_exhaustive,
+            "unlisted_features": unlisted_features(ctx.run),
             "print": print_state["report"],
             "ok": gate.passed,
         }
@@ -445,6 +448,15 @@ class DeliverStation(Station):
         expected = brief.expectations.volume_mm3
         volume = f"- Hacim: {num(m.volume_mm3)} mm³"
         lines.append(volume + (f" (özetteki beklenen: {num(expected)} mm³)" if expected else ""))
+        lines.append(
+            "- Tam liste: "
+            + ("evet" if data["features_exhaustive"] else "hayır (özet tüm özellikleri saymıyor)")
+        )
+        if data["unlisted_features"]:
+            lines.append(
+                f"- Modelde özetin saymadığı {data['unlisted_features']} özellik var "
+                "(listelenmemiş delik)."
+            )
         lines += _print_markdown(data["print"])
         lines += ["", "## İstasyonlar", ""]
         for s in data["stations"]:

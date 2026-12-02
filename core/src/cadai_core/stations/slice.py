@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import cadai_core.stations._text_p as P
 from cadai_core.backends.api import SlicerBackend, SliceReport, SliceRequest
 from cadai_core.contracts import (
     ArtifactKind,
@@ -28,7 +29,6 @@ from cadai_core.line.api import Station, StationContext
 from cadai_core.printing import PrintabilityReport
 from cadai_core.verify.messages import num
 
-from . import _text_p as P
 from ._print_io import (
     ROLE_SLICE,
     ROLE_SLICE_MD,

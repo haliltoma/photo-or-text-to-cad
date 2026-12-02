@@ -70,7 +70,10 @@ def test_the_rule_is_pinned_to_the_ids_the_stations_really_use() -> None:
 
 def test_the_default_is_app_only(make_rig: Callable[..., Rig]) -> None:
     rig = make_rig()
-    assert rig.client.get("/v1/settings").json() == {"human_decisions": "app_only"}
+    assert rig.client.get("/v1/settings").json() == {
+        "human_decisions": "app_only",
+        "decision_key": "optional",
+    }
 
 
 def test_mcp_cannot_answer_a_decision_but_the_app_can(make_rig: Callable[..., Rig]) -> None:
@@ -119,7 +122,10 @@ def test_the_summary_marks_decisions_and_the_mode(make_rig: Callable[..., Rig]) 
 
 def test_relay_mode_lets_the_ai_pass_the_answer_on(make_rig: Callable[..., Rig]) -> None:
     rig, rid = ask_rig(make_rig, "print_setup_abc", human_decisions="relay")
-    assert rig.client.get("/v1/settings").json() == {"human_decisions": "relay"}
+    assert rig.client.get("/v1/settings").json() == {
+        "human_decisions": "relay",
+        "decision_key": "optional",
+    }
     resp = rig.client.post(
         f"/v1/runs/{rid}/answers", json={"answers": {"print_setup_abc": "Onayla"}}, headers=MCP
     )

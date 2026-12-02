@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+import cadai_core.printability.findings as fd
+import cadai_core.printability.orient as O
 from cadai_core.backends.api import PrinterLimits
 from cadai_core.brief import PrintIntent
-from cadai_core.printability import findings as fd
-from cadai_core.printability import orient as O
 from cadai_core.printability._geom import MeshProblem, load_model, rotation_from_rpy
 from cadai_core.printability.suggest import build_plan, finalize_findings
 from cadai_core.printability.thresholds import MAX_CANDIDATES

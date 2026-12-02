@@ -16,7 +16,7 @@ K = FindingKind
     [
         (60, 45, True),  # steeper than the limit: the whole sloped face overhangs
         (45, 40, True),
-        (30, 25, True),
+        (40, 31, True),
         (45, 45, False),  # exactly at the limit: self-supporting
         (30, 45, False),
     ],
@@ -129,3 +129,40 @@ def test_uncalibrated_threshold_suggests_calibration_and_measured_does_not(run):
         calibration=P.calibration(max_overhang_deg=45, measured=True),
     )
     assert [s for s in measured.suggestions if s.kind.value == "calibrate"] == []
+
+
+def test_a_loose_unmeasured_calibration_cannot_silence_a_finding(run):
+    """measured=false means the conservative defaults, whatever values it carries."""
+    from cadai_core.printing import Calibration
+
+    part = P.ramp(55)  # steeper than the 45 degree default, within a (bogus) 60 degree "limit"
+    loose = Calibration(
+        machine=P.MACHINE, filament=P.ref(P.ProfileKind.FILAMENT, "Generic PLA"),
+        max_overhang_deg=60, max_bridge_mm=50, min_clearance_mm=0.1, hole_shrink_mm=0.5,
+    )  # fmt: skip
+    assert loose.measured is False and loose.max_overhang_deg == 45.0
+    assert (loose.max_bridge_mm, loose.min_clearance_mm, loose.hole_shrink_mm) == (10.0, 0.3, 0.0)
+    assert P.kinds(run(part, orientation=P.modelled(), calibration=loose), K.OVERHANG)
+    measured = P.calibration(max_overhang_deg=60)  # the same number, measured by the user
+    assert P.kinds(run(part, orientation=P.modelled(), calibration=measured), K.OVERHANG) == []
+
+
+def test_measured_values_are_held_to_sensible_bounds():
+    import pytest
+    from pydantic import ValidationError
+
+    from cadai_core.printing import Calibration
+
+    base = {
+        "machine": P.MACHINE,
+        "filament": P.ref(P.ProfileKind.FILAMENT, "Generic PLA"),
+        "measured": True,
+    }
+    for bad in (
+        {"max_overhang_deg": 85}, {"max_overhang_deg": 20}, {"max_bridge_mm": 200},
+        {"max_bridge_mm": 1}, {"min_clearance_mm": 0.01}, {"min_clearance_mm": 2.0},
+        {"hole_shrink_mm": 1.0},
+    ):  # fmt: skip
+        with pytest.raises(ValidationError):
+            Calibration(**base, **bad)
+    assert Calibration(**base, max_overhang_deg=60, max_bridge_mm=50).measured is True

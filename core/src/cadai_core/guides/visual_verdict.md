@@ -25,7 +25,7 @@ The line renders the built model. You judge the pictures against a checklist der
 - `matches`: does this look like what the user asked for?
 
 ## Unseen
-If the named view does not show the feature, answer `"ok": "unseen"` (never guess). It is NOT a failure: the line draws follow-up sheets (down each axis, a close cut) and asks again (`work_id` `visual_followup`, only those items, the `render_id` it names). Unseen twice: not checked, never a failure. General items (shape, proportions, placement) cannot be unseen; mm are checked numerically.
+If the named view does not show the feature, answer `"ok": "unseen"` (never guess). It is NOT a failure: the line draws follow-up sheets (down each axis, a close cut) and asks again (`work_id` `visual_followup`, only those items, the `render_id` it names). Unseen twice: not a failure; the item drops only if the numeric gate measured that feature, else the user decides. General items cannot be unseen; mm are checked numerically.
 
 ## Honesty rule
 If unsure, answer `ok: false` and say why. A false alarm costs a retry, a false pass ships a wrong part.

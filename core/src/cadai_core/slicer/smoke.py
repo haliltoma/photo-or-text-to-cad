@@ -192,7 +192,7 @@ def _smoke_checks(gcode: Path) -> list[SettingMismatch]:
             )
     # The bed temperature the file commands must be a usual one for the filament's type: a plate
     # the profile defines nothing for falls back to a generic default (PETG once got 45 C).
-    from . import materials
+    import cadai_core.slicer.materials as materials  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
 
     ftype = str(cfg.get("filament_type", "")).strip().strip('"').split(";")[0].split(",")[0]
     cls = materials.material_class(ftype)

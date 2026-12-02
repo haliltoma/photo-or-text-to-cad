@@ -13,7 +13,7 @@ from typing import Any
 import mcp_types as types
 from mcp.server.lowlevel import Server
 
-from cadai_core.daemon import __version__
+from cadai_core.daemon._version import __version__
 from cadai_core.mcp import tools
 from cadai_core.mcp.daemon_link import DaemonLink
 from cadai_core.mcp.errors import ToolError

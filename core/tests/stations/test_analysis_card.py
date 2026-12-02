@@ -29,7 +29,7 @@ def d(v, unit="mm", **kw) -> Dim:
 
 
 def make(**ex) -> DesignBrief:
-    base = {"size": (d(60), d(40), d(6)), "bbox_min": (0, 0, 0)}
+    base = {"size": (d(60), d(40), d(6)), "bbox_min": (0, 0, 0), "volume_mm3": 14000.0}
     base.update(ex)
     return DesignBrief(
         title="Plaka",

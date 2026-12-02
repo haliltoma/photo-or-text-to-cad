@@ -27,9 +27,9 @@ from scipy import ndimage
 from scipy.spatial import ConvexHull
 from shapely.geometry import MultiPoint, Point
 
+import cadai_core.printability.raster as rs
 from cadai_core.backends.api import PrinterLimits
 from cadai_core.brief import PrintIntent
-from cadai_core.printability import raster as rs
 from cadai_core.printability._geom import (
     Model,
     Pose,

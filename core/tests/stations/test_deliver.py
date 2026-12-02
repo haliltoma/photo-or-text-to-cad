@@ -242,7 +242,7 @@ def _stl(mesh: trimesh.Trimesh) -> bytes:
     return mesh.export(file_type="stl")
 
 
-def test_strict_mesh_problem_accepts_a_closed_box_and_names_every_defect() -> None:
+def test_strict_mesh_problem_accepts_a_closed_box_and_names_every_defect(monkeypatch) -> None:
     from cadai_core.stations.deliver import strict_mesh_problem
 
     box = trimesh.creation.box(extents=(2, 3, 4))
@@ -259,7 +259,13 @@ def test_strict_mesh_problem_accepts_a_closed_box_and_names_every_defect() -> No
     assert "sıfır alanlı" in (strict_mesh_problem(_stl(soup), 1) or "")
     inside_out = trimesh.Trimesh(box.vertices, box.faces[:, ::-1], process=False)
     assert "hacim" in (strict_mesh_problem(_stl(inside_out), 1) or "")
-    assert "okunamadı" in (strict_mesh_problem(b"nope", 1) or "") or strict_mesh_problem(b"nope", 1)
+    assert strict_mesh_problem(b"nope", 1) == "dosyada üçgen yok."  # not a mesh at all
+
+    def refuse(*_a, **_k):
+        raise ValueError("bad header")
+
+    monkeypatch.setattr(trimesh, "load", refuse)  # a loader that gives up is a failed delivery
+    assert strict_mesh_problem(_stl(box), 1) == "dosya okunamadı (ValueError)."
 
 
 def test_delivery_re_checks_the_copied_stl_file(rig: Rig) -> None:

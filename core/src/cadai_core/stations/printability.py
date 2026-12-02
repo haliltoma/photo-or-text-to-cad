@@ -23,6 +23,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import cadai_core.stations._text_p as P
 from cadai_core.backends.api import PrinterLimits, SlicerBackend
 from cadai_core.brief import DesignBrief
 from cadai_core.contracts import (
@@ -49,7 +50,6 @@ from cadai_core.printing import (
 )
 from cadai_core.slicer.bedtype import candidates as bed_candidates
 
-from . import _text_p as P
 from ._brief_io import load_brief
 from ._print_io import (
     ROLE_HEATMAP,

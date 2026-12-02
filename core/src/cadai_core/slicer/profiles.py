@@ -22,9 +22,9 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
+import cadai_core.slicer.condition as condition  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
 from cadai_core.backends.api import PrinterLimits, ProfileKind, ProfileRef, ResolvedProfile
 
-from . import condition
 from ._util import atomic_write_json, fold, normalize_value, read_json
 
 USER_VENDOR = "user"

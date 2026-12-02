@@ -21,6 +21,7 @@ from dataclasses import dataclass
 
 from cadai_core.backends.api import Feature
 from cadai_core.brief import DesignBrief
+from cadai_core.contracts import CheckStatus, Run, StationId
 
 ITEM_ID = "other_features"
 #: B-rep families are reported from this many surfaces up (a single dimple is a detail, not a
@@ -125,13 +126,27 @@ def brep_families(
     return out
 
 
+def unlisted_features(run: Run) -> int:
+    """How many holes the model has that the brief never listed, as the numeric gate counted
+    them. With ``features_exhaustive`` false this is only a warning there; it is reported by
+    its number (the delivery report) and asked about in the visual checklist."""
+    latest = run.station(StationId.NUMERIC_VERIFY).latest
+    for c in latest.gate.checks if latest is not None and latest.gate else ():
+        if c.id == "holes.extra" and c.status is CheckStatus.FAILED and isinstance(c.actual, int):
+            return c.actual
+    return 0
+
+
 def other_features_texts(
-    brief: DesignBrief, features: Sequence[Feature], texts: Sequence[str]
+    brief: DesignBrief,
+    features: Sequence[Feature],
+    texts: Sequence[str],
+    unlisted: int = 0,
 ) -> tuple[str, str] | None:
     """``(english for the AI, Turkish for the user)`` of the general item, or None."""
     fams, quote = text_families(brief, texts)
     shapes = brep_families(brief, features)
-    if not fams and not shapes:
+    if not fams and not shapes and not unlisted:
         return None
     en = "other features of the description that the structured list does not cover: do they show in the model as described?"
     tr = "Tarifteki diğer özellikler görünüyor mu?"
@@ -140,6 +155,13 @@ def other_features_texts(
         names_tr = ", ".join(f.tr for f in fams)
         en += f" Families named: {names_en}. Brief sentence: «{quote}». Note what you see; ok:false if it differs."
         tr += f" (özet cümlesi: {quote}; ilgili özellikler: {names_tr})"
+    if unlisted:
+        en += (
+            f" The numeric gate counted {unlisted} hole(s) in the model that the brief does not "
+            "list (features_exhaustive is false): are they where the description wants them? "
+            "ok:false if they should not be there."
+        )
+        tr += f" Modelde özetin saymadığı {unlisted} özellik var; tarifte olmalı mı?"
     for _key, _n, t, e in shapes:
         en += f" The model has {e} surfaces no brief item accounts for: does that match the description?"
         tr += f" Modelde {t} var; tarifle uyuşuyor mu?"

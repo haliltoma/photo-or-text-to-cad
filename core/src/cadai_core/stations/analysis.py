@@ -33,6 +33,7 @@ from typing import Any, Literal
 
 from pydantic import ValidationError
 
+import cadai_core.stations._text as T
 from cadai_core.brief import BRIEF_SCHEMA_VERSION, DesignBrief, Dim, Hole, Source, mouth_dims
 from cadai_core.contracts import (
     Artifact,
@@ -47,7 +48,8 @@ from cadai_core.contracts import (
     WorkRequest,
 )
 from cadai_core.line.api import Station, StationContext
-from cadai_core.stations import _text as T
+from cadai_core.stations._feature_words import missing_features
+from cadai_core.stations._user_claims import numbers_in, said
 from cadai_core.stations.intake import category_of, route_input_problem
 from cadai_core.verify.messages import num, vec
 
@@ -390,6 +392,59 @@ def apply_answers(brief: DesignBrief, answers: Mapping[str, str]) -> Applied:
     return out
 
 
+# --------------------------------------------------------------------------- user claims
+
+#: How much of one text input is read for the user's numbers (a recipe is a few thousand).
+TEXT_READ_CHARS = 40_000
+
+
+def input_texts(ctx: StationContext) -> list[str]:
+    """What the user wrote: the text inputs and plain-text files (best effort, bounded)."""
+    out: list[str] = []
+    for art in ctx.inputs():
+        if category_of(art) not in ("text", "document"):
+            continue
+        if art.kind is not ArtifactKind.INPUT_TEXT and not art.path.lower().endswith(
+            (".txt", ".md")
+        ):
+            continue
+        try:
+            out.append(ctx.artifact_path(art).read_text("utf-8")[:TEXT_READ_CHARS])
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def _claim_key(d: Dim) -> tuple[str, float]:
+    return d.unit, round(abs(d.value), 6)
+
+
+def demote_unverified_claims(
+    brief: DesignBrief, user_texts: Sequence[str], answers: Mapping[str, str]
+) -> tuple[DesignBrief, frozenset[str]]:
+    """Treat a critical ``source: "user"`` value whose number the user never wrote as an
+    estimate: it is asked like one. Returns the brief and the paths that were demoted.
+
+    The user's words are their text inputs and every reply they gave. One question per VALUE:
+    look-alike uses of the same number (a hole diameter and the parameter it comes from) are
+    covered by the one question, and a value the user already answered is never asked again.
+    """
+    numbers = numbers_in([*user_texts, *answers.values()])
+    refs = _refs(brief)
+    done = {_claim_key(r.dim) for r in refs if answers.get(confirm_id(r.path), "").strip()}
+    out, marked = brief, []
+    for r in refs:
+        d = r.dim
+        if d.source is not Source.USER or not d.critical or said(d.value, numbers):
+            continue
+        if _claim_key(d) in done:
+            continue
+        done.add(_claim_key(d))
+        out = r.put(out, d.model_copy(update={"source": Source.INFERRED, "confirmed": False}))
+        marked.append(r.path)
+    return out, frozenset(marked)
+
+
 # --------------------------------------------------------------------------- consistency
 
 
@@ -532,6 +587,7 @@ def check_consistency(
     *,
     input_categories: Sequence[str] = (),
     violations: Sequence[tuple[str, str, str]] = (),
+    texts: Sequence[str] = (),
 ) -> list[Check]:
     """Checks that fail or warn; an empty list means the brief is consistent."""
     out: list[Check] = []
@@ -647,9 +703,31 @@ def check_consistency(
                 )
             )
 
+    out += _verifiability_checks(brief, texts)
     problem = route_input_problem(brief.route, input_categories)
     if problem is not None:
         out.append(_bad("route_inputs", problem.message, hint, required=False))
+    return out
+
+
+def _verifiability_checks(brief: DesignBrief, texts: Sequence[str]) -> list[Check]:
+    """The summary must not promise what the structured expectations never measure."""
+    ex = brief.expectations
+    out: list[Check] = []
+    missing = missing_features(brief, texts)
+    if missing:
+        where = "; ".join(
+            M["features_missing_item"].format(
+                what=m.kind.tr_plural, missing=m.kind.tr_missing, quote=T.clip(m.quote, 100)
+            )
+            for m in missing
+        )
+        out.append(
+            _bad("features_missing", M["features_missing"].format(where=where), M["features_hint"])
+        )
+    inside = (ex.holes, ex.slots, ex.solid_points, ex.void_points, ex.sections, ex.walls)
+    if brief.route.value == "parametric" and ex.volume_mm3 is None and not any(inside):
+        out.append(_bad("verifiable", M["verifiable"], M["verifiable_hint"]))
     return out
 
 
@@ -726,7 +804,11 @@ class AnalysisStation(Station):
         return StationOutcome(gate=GateResult(checks=checks, summary=summary))
 
     def _questions(
-        self, brief: DesignBrief, applied: Applied, answers: Mapping[str, str]
+        self,
+        brief: DesignBrief,
+        applied: Applied,
+        answers: Mapping[str, str],
+        unverified: frozenset[str] = frozenset(),
     ) -> list[Question]:
         qs: list[Question] = [q for q in brief.open_questions if not answers.get(q.id, "").strip()]
         needing = set(brief.unconfirmed())
@@ -738,7 +820,10 @@ class AnalysisStation(Station):
                 Question(
                     id=confirm_id(ref.path),
                     text=T.confirm_text(
-                        ref.label, d, misunderstood=applied.misunderstood.get(ref.path)
+                        ref.label,
+                        d,
+                        misunderstood=applied.misunderstood.get(ref.path),
+                        not_in_text=ref.path in unverified,
                     ),
                     options=(T.confirm_option(d),),
                     unit=d.unit,
@@ -834,12 +919,16 @@ class AnalysisStation(Station):
             return self._schema_gate(errors)
 
         answers = {k: v for k, v in ctx.answers.items() if v.strip()}
+        texts = input_texts(ctx)
+        submitted, unverified = demote_unverified_claims(submitted, texts, answers)
         applied = apply_answers(submitted, answers)
         brief = applied.brief
         changes = self._unapplied_changes(ctx, applied)
 
         categories = [category_of(a) for a in ctx.inputs()]
-        found = check_consistency(brief, input_categories=categories, violations=applied.violations)
+        found = check_consistency(
+            brief, input_categories=categories, violations=applied.violations, texts=texts
+        )
         blocking = [c for c in found if c.required]
         if blocking:
             checks = (
@@ -849,7 +938,7 @@ class AnalysisStation(Station):
             summary = M["consistent_fail"].format(n=len(blocking))
             return StationOutcome(gate=GateResult(checks=checks, summary=summary))
 
-        questions = self._questions(brief, applied, answers)
+        questions = self._questions(brief, applied, answers, unverified)
         if questions:
             return StationOutcome(questions=tuple(questions))
 

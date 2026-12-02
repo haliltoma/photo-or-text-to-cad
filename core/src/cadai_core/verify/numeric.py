@@ -20,12 +20,11 @@ from pathlib import Path
 
 import numpy as np
 
+import cadai_core.verify._mesh as _mesh  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
+import cadai_core.verify.messages as M
 from cadai_core.backends.api import Feature, Measurements
 from cadai_core.brief import DesignBrief, Hole
 from cadai_core.contracts import Check, CheckStatus, GateResult, StationId
-
-from . import _mesh
-from . import messages as M
 
 AXIS_TOL_DEG = 2.0
 #: A point closer than this to the surface cannot be classified reliably on a tessellated mesh.

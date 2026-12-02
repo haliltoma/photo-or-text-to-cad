@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -18,10 +19,8 @@ LIMIT = 3000
 @pytest.mark.parametrize("topic", GUIDE_TOPICS)
 def test_every_existing_guide_fits_the_limit(topic: str) -> None:
     text = read_guide(topic)
-    if text is None:
-        pytest.skip(f"{topic} guide is written by another part of the build")
-    print(f"\n{topic}: {len(text)} characters")
-    assert 500 < len(text) <= LIMIT
+    assert text is not None, f"the {topic} guide is missing"
+    assert 500 < len(text) <= LIMIT, f"{topic}: {len(text)} characters"
 
 
 @pytest.mark.parametrize("topic", MINE)
@@ -152,3 +151,86 @@ def test_the_new_brief_features_guide_is_a_topic() -> None:
     assert "brief_features" in GUIDE_TOPICS
     text = read_guide("brief_features")
     assert text is not None and len(text) <= LIMIT
+
+
+# ----------------------------------------------------------- guide claims tied to behaviour
+
+
+def _first_json(topic: str) -> dict:
+    text = read_guide(topic) or ""
+    return json.loads(re.search(r"```json\n(.*?)```", text, re.DOTALL).group(1))  # type: ignore[union-attr]
+
+
+def test_the_brief_guide_example_passes_the_gates_the_guide_describes() -> None:
+    """The example is the guide's promise of a brief the line accepts: valid, consistent, and
+    every `user` number is in what that user would have written (here: its own summary)."""
+    from cadai_core.brief import DesignBrief
+    from cadai_core.stations._user_claims import numbers_in
+    from cadai_core.stations.analysis import check_consistency, demote_unverified_claims
+
+    raw = _first_json("brief")
+    brief = DesignBrief.model_validate(raw)
+    assert not [c for c in check_consistency(brief) if c.required]
+    user_text = f"{brief.summary} 40x20x5"  # the user also wrote the box size
+    _out, marked = demote_unverified_claims(brief, [user_text], {})
+    assert not marked
+    assert brief.expectations.features_exhaustive is True
+    assert numbers_in([brief.summary])  # the summary is checkable text
+
+
+def test_the_brief_guide_rule_about_outer_sizes_only_is_enforced() -> None:
+    """The guide says a brief of outer sizes alone is stopped; so it is."""
+    from cadai_core.brief import DesignBrief
+    from cadai_core.stations.analysis import check_consistency
+
+    raw = _first_json("brief")
+    raw["summary"] = "40x20x5 mm dolu blok."
+    ex = raw["expectations"]
+    ex.update(holes=[], solid_points=[], void_points=[])
+    ex.pop("volume_mm3")
+    bad = {c.id for c in check_consistency(DesignBrief.model_validate(raw)) if c.required}
+    assert bad == {"brief.consistent.verifiable"}
+    ex["volume_mm3"] = 4000.0  # "a solid block too": its volume is enough
+    assert not [c for c in check_consistency(DesignBrief.model_validate(raw)) if c.required]
+    text = read_guide("brief") or ""
+    assert "volume_mm3 (a solid block too)" in text and "gate stops" in text
+
+
+def test_the_brief_features_guide_example_is_a_brief_the_gate_accepts() -> None:
+    from cadai_core.brief import DesignBrief
+    from cadai_core.stations.analysis import check_consistency
+
+    text = read_guide("brief_features") or ""
+    blocks = re.findall(r"\{\"schema_version\".*\}", text)
+    assert blocks
+    brief = DesignBrief.model_validate_json(blocks[-1])
+    assert not [c for c in check_consistency(brief) if c.required]
+    assert brief.expectations.features_exhaustive and brief.expectations.slots
+
+
+def test_the_visual_verdict_guide_item_ids_are_the_ids_the_checklist_uses() -> None:
+    """The guide's example answers `shape` and `hole_count`; the real checklist asks them."""
+    from cadai_core.brief import DesignBrief
+    from cadai_core.stations.visual import build_checklist
+
+    brief = DesignBrief.model_validate(_first_json("brief"))
+    ids = {i.id for i in build_checklist(brief)}
+    verdict = _first_json("visual_verdict")
+    assert {i["item"] for i in verdict["items"]} <= ids
+
+
+def test_the_visual_verdict_guide_unseen_rule_matches_the_station() -> None:
+    """"Unseen twice ... drops only if the numeric gate measured that feature": checked on the
+    station's own evaluation, with and without a numeric measurement."""
+    from cadai_core.stations.visual import ChecklistItem, Verdict, VisualVerifyStation
+
+    text = read_guide("visual_verdict") or ""
+    assert "only if the numeric gate measured" in text
+    item = ChecklistItem("hole_count", "hole count: 2", "Delik sayısı: 2", ("h1", "h2"))
+    verdict = Verdict(render_id="rv_0123456789", matches=True, items=(), issues=())
+    ev = VisualVerifyStation._evaluate
+    for measured, required in ((frozenset({"hole_count"}), False), (frozenset(), True)):
+        checks = ev(verdict, (item,), True, frozenset({"hole_count"}), measured)
+        got = next(c for c in checks if c.id == "visual.items.hole_count")
+        assert got.required is required
+        assert got.status.value in ("not_checked", "failed")

@@ -134,12 +134,25 @@ the JSON below; files never travel inline.
 `rerun`; it never advances, so follow it with `advance` or `rerun`.
 
 **Input files from the AI.** `add_input` with a `path` is how the AI points at a user's file,
-so the daemon restricts it for every client: the extension must be on the allow-list (images:
-png, jpg, jpeg, webp, heic, gif, bmp, tif, tiff; files: stl, step, stp, 3mf, obj, ply, glb,
-dxf, svg, pdf, txt, md, json, csv), the file must be a regular file of at most 200 MiB, images
-must match their type by content, and paths under credential or configuration directories
-(`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.config`, `~/.claude`, `~/Library/Keychains`, any path
-component starting with `.env`, the daemon's own `data_dir`) are refused with a hint.
+so the daemon restricts it. The extension must be on the allow-list (images: png, jpg, jpeg,
+webp, heic, gif, bmp, tif, tiff; files: stl, step, stp, 3mf, obj, ply, glb, dxf, svg, pdf, txt,
+md, json, csv), the file must be a regular file of at most 200 MiB, images must match their type
+by content. Two callers, two rules:
+
+- the AI (`X-Cadai-Client: mcp`): only inside the user's document folders (`Desktop`,
+  `Documents`, `Downloads`, `Pictures`; on Windows also under `OneDrive*`, on Linux the XDG
+  folders) and the folders the user allowed (`/v1/settings/allowed-folders`, flag
+  `--allowed-input-dir` for tests); anything else is `400` with the hint "ask the user to drag the
+  file into the app window". The real path after symbolic links must be inside as well. A text
+  file (`json`, `txt`, `md`, `csv`) with an open secret (private key block, `"token"`,
+  `"api_key"`, `password`... fields, known token shapes) is refused.
+- the user's own picks (the app, no MCP header; with `--decision-key required`: the request with
+  the key): no folder rule, since the user chose the file.
+
+For BOTH: any hidden component (a name starting with `.`) below the home directory, `Library/`
+and `AppData/`, any path component starting with `.env`, and the daemon's own `data_dir` are
+refused (also by real path). The preview of a text input is withheld (`422`) when it holds an
+open secret.
 
 `wait` blocks until the run leaves `running` (or the timeout passes) and returns the summary,
 so the AI does not poll. Tool errors return `isError: true` with the error's `message` and
@@ -226,7 +239,7 @@ environment every `/v1/print/*` route answers `503 unavailable`.
 | `GET /v1/print/profiles?kind=machine\|filament\|process&q=&vendor=&machine=&process=&limit=` | Search (`limit` 1..100, default 20). With `machine=vendor/name` only filament/process profiles that fit it are listed; each item has `compat`: `yes`, `unknown` (the slicer decides) or null (no machine given). `409 slicer_not_ready` when no slicer is active. |
 | `GET /v1/print/profiles/resolve?machine=&filament=&process=` | Summary values per profile; `limits` (`PrinterLimits`) when machine and process are given; `compat` when all three are. |
 | `GET /v1/print/setup` / `PUT /v1/print/setup` | The app-wide default `PrintSetup`: `{"setup": {...}\|null}`. `PUT` body: `{machine:{vendor,name}, filament, process, bed_type, confirmed=false, note?}`. Profiles are validated when a slicer is ready. `confirmed=true` from a client that sends `X-Cadai-Client: mcp` is `403`. A damaged file is `422 corrupt`. |
-| `GET /v1/print/calibration?machine=&filament=` / `PUT /v1/print/calibration` | `{calibration, stored}`; unmeasured defaults when nothing is stored. `PUT` body: `{machine, filament, max_overhang_deg, max_bridge_mm, min_clearance_mm, hole_shrink_mm, measured}`; `measured=true` from the MCP client is `403`. |
+| `GET /v1/print/calibration?machine=&filament=` / `PUT /v1/print/calibration` | `{calibration, stored}`; unmeasured defaults when nothing is stored. `PUT` body: `{machine, filament, max_overhang_deg, max_bridge_mm, min_clearance_mm, hole_shrink_mm, measured}`; The MCP client may not write calibration (`403`); values of an unmeasured calibration are ignored (defaults 45 deg, 10 mm, 0.3 mm, 0) and the bounds are 30-60 deg, 5-50 mm, 0.1-1.0 mm, +-0.5 mm. |
 | `GET\|PUT /v1/runs/{rid}/options` | `{"print": bool}` (default true). `print=false`: stations 8 to 10 are skipped with `skipped_reason: "Kullanıcı yalnızca model istedi"`. Stored as a submission (`printability/options`), so it is valid while the run is idle, halted or waiting; change it, then `rerun` printability. |
 
 Files: `<data>/print/setup.json`, `<data>/print/calibration/<key>.json`. The slicer lives in
@@ -303,6 +316,23 @@ The orientation sent to the slicer is `Rz·Ry·Rx` about the model origin, then 
 
 ### Decisions only the user answers
 
+Rule and limits (`core/README.md`, "The user's decisions"): the table is `daemon/user_decisions.py`;
+the rule stops an AI client from deciding, it is NOT protection against a malicious local
+process (the token sits in the gate file, readable by the same user).
+
+- Every decision endpoint answers the MCP client with `403 forbidden`: `POST .../answers` with a
+  decision id (`app_only` only), `POST .../waive` (`app_only` only), `PUT /v1/settings`,
+  `PUT /v1/settings/allowed-folders`, `PUT /v1/print/setup` with `confirmed=true` (a proposal
+  stays the AI's), `PUT /v1/print/calibration`, `PUT /v1/runs/{rid}/options`,
+  `POST /v1/print/slicer/update`.
+- `GET/PUT /v1/settings/allowed-folders` `{"folders": [abs paths]}` -> `{"folders", "defaults"}`
+  (at most 20; each an existing directory, not `/`, not the home, not hidden, not `Library`).
+  `GET /v1/settings` also returns `"decision_key": "optional" | "required"`.
+- Decision key: flag `--decision-key required|optional` (default `optional`). The key is in the
+  stdout handshake only (`{"port","token","pid","version","decision_key"}`), never in
+  `daemon.json`. Header `X-Cadai-Decision-Key`. A wrong key is `403 forbidden` in both modes;
+  `required` without a key is `403 decision_key_required`.
+
 - `GET /v1/settings` / `PUT /v1/settings` `{"human_decisions": "app_only" | "relay"}` (default
   `app_only`; flag `--human-decisions`). `PUT` from the MCP client (`X-Cadai-Client: mcp`) is `403`.
 - DECISION question ids (rule in `daemon/decisions.py`, by prefix because `Question` has no
@@ -350,3 +380,26 @@ The orientation sent to the slicer is `Rz·Ry·Rx` about the model origin, then 
   waiting for the user's decision in the app; stop and wait for the app's message." (kept per MCP
   session; a new revision shows the card in full again). The 403 of `POST /answers` says the same.
   Information questions and `relay` mode are unchanged.
+
+
+## The brief gate (R2-C)
+
+ANALYSIS no longer lets a summary promise what nothing measures:
+
+- `brief.consistent.features_missing` (required, not waivable, `fix_station=analysis`): the summary,
+  title or the user's text names holes, slots/pockets/channels, threads or a hollow/shell
+  (word list as data in `stations/_feature_words.py`, Turkish and English, negations such as
+  "delik yok" and "deliksiz" cancelled) while no expectation could measure it.
+- `brief.consistent.verifiable` (same flags): a parametric brief with outer dimensions only (no
+  `volume_mm3`, hole, slot, point, section or wall) is stopped; a solid block needs its volume.
+- A critical value marked `source: "user"` whose number is not in the user's own text (or
+  replies) is asked like an estimate ("Bu değer sizin yazdığınız metinde bulunamadı: ..."), once
+  per value. A photo-only run therefore asks for the sizes the AI wrote as `user`.
+- The approval card ends with "Ölçüm kapsamı": what the model is measured against, "Listelenmeyen
+  özellikler ÖLÇÜLMEYECEK", "Tam liste: evet|hayır", and a warning when only outer dimensions are
+  checked. With `features_exhaustive` false the extra full holes stay a warning, the report
+  (`delivery.md/json` `unlisted_features`) gives their number and the visual `other_features`
+  item is mandatory for them.
+- VISUAL_VERIFY: an item "unseen" twice drops to optional only when the numeric gate really
+  measured that feature (a passed `hole.<id>.*`, `slot.<id>.*`, point, section or wall check);
+  otherwise it stays a required check and the decision goes to the user.

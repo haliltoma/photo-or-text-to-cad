@@ -86,6 +86,13 @@ def edit(brief: dict[str, Any], **changes: Any) -> dict[str, Any]:
     return out
 
 
+def derived(brief: dict[str, Any]) -> dict[str, Any]:
+    """The same brief with every ``user`` value marked ``derived`` (nothing to ask the user)."""
+    import json
+
+    return json.loads(json.dumps(brief).replace('"source": "user"', '"source": "derived"'))
+
+
 def many_estimates(n: int) -> dict[str, Any]:
     """A plate whose ``n`` critical values are unconfirmed estimates (parameters)."""
     brief = plate()
@@ -142,7 +149,7 @@ class Rig:
         )
         return art.id
 
-    def text(self, text: str = "Duvara asılan 40x20x5 mm plaka, iki delikli") -> str:
+    def text(self, text: str = "Duvara asılan 40x20x5 mm plaka, iki adet Ø4,5 mm delikli") -> str:
         return self._add("input.txt", text.encode(), ArtifactKind.INPUT_TEXT)
 
     def image(self, name: str = "photo.png", data: bytes | None = None) -> str:
@@ -236,6 +243,13 @@ class FakeCtx:
         path = self.root / f"sub-{work_id}-{self._count}.json"
         path.write_text(content)
         self._subs[work_id] = self._artifact(path, ArtifactKind.SUBMISSION)
+
+    def put_text_input(self, text: str) -> None:
+        """A text input the user wrote (what ``source: "user"`` values are checked against)."""
+        self._count += 1
+        path = self.root / f"input-{self._count}.txt"
+        path.write_text(text, encoding="utf-8")
+        self._inputs = (*self._inputs, self._artifact(path, ArtifactKind.INPUT_TEXT))
 
     def _artifact(self, path: Path, kind: ArtifactKind) -> Any:
         import hashlib

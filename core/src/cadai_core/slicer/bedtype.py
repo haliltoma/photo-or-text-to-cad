@@ -167,7 +167,7 @@ def _fmt(v: float) -> str:
 
 
 def temperatures(library: ProfileLibrary, filament: Any, plate: str | None) -> Temperatures:
-    from . import materials
+    import cadai_core.slicer.materials as materials  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
 
     values = library.resolve(filament).values
     nozzle = _num(values.get("nozzle_temperature"))

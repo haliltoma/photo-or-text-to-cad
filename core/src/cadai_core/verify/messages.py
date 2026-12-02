@@ -215,7 +215,10 @@ MSG = {
     "why_no_ring": "özellik listesi boş (mesh yolu) ve bu konumda daire kesiti bulunamadı",
     "why_open_mesh": "mesh kapalı olmadığı için ölçülemedi",
     "why_no_axis_ring": "ikinci kesit düzleminde daire bulunamadı, eksen ölçülemedi",
-    "extra_bad": ("Özette {n_exp} delik var ama modelde {n_extra} fazladan delik bulundu: {list}."),
+    "extra_bad": (
+        "Modelde özetin saymadığı {n_extra} özellik var: özette {n_exp} delik listeli ama "
+        "modelde {n_extra} fazladan delik bulundu: {list}."
+    ),
     "extra_item": "Ø{dia} konum {pos}, eksen {axis}",
     "extra_main_cavity": (
         "Bulunan delik parçanın ana iç boşluğu (boru deliği, halka içi) olabilir: "

@@ -29,6 +29,7 @@ class Daemon:
     info: dict[str, Any]
     data_dir: Path
     stderr_path: Path
+    decision_key: str | None = None
     _clients: list[httpx.Client] = field(default_factory=list)
 
     @property
@@ -99,7 +100,8 @@ def spawn(tmp_path: Path) -> Iterator[Callable[..., Daemon]]:
         assert proc.stdout is not None
         line = _first_line(proc.stdout, proc)
         info = json.loads(line) if expect_json and line else {}
-        d = Daemon(proc, info, data_dir, path)
+        key = info.pop("decision_key", None)  # only the process that started the daemon gets it
+        d = Daemon(proc, info, data_dir, path, decision_key=key)
         started.append(d)
         return d
 
@@ -240,6 +242,7 @@ def test_simultaneous_starts_leave_exactly_one_daemon(
         survivor = next(p for p, c in zip(procs, codes, strict=True) if c is None)
         assert survivor.stdout is not None
         info = json.loads(survivor.stdout.readline())
+        info.pop("decision_key")  # the handshake carries it; the gate file never does
         assert json.loads((data / "daemon.json").read_text()) == info
         for p in procs:
             if p is not survivor:
@@ -560,3 +563,17 @@ def test_dropping_a_stream_in_the_middle_of_a_long_replay_is_quiet(
     d.proc.send_signal(signal.SIGTERM)
     assert d.wait_exit() == 0
     assert d.stderr() == ""
+
+
+def test_the_decision_key_is_in_the_stdout_handshake_and_never_in_the_gate_file(
+    spawn: Callable[..., Daemon],
+) -> None:
+    d = spawn("--demo-stations", "--decision-key=required")
+    assert d.decision_key and len(d.decision_key) >= 32
+    assert d.decision_key not in d.gate.read_text()
+    assert "decision_key" not in json.loads(d.gate.read_text())
+    # a second starter (the MCP server, an app that attaches) is told the gate's info only
+    other = spawn("--demo-stations", data_dir=d.data_dir)
+    assert other.proc.wait(30) == 3 and other.decision_key is None
+    assert d.decision_key not in d.stderr()
+    assert d.client.get("/v1/settings").json()["decision_key"] == "required"

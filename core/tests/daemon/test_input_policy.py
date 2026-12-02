@@ -268,3 +268,220 @@ def test_a_file_that_grows_after_the_check_is_still_capped_while_copying(tmp_pat
     with pytest.raises(InputRejected):  # a link swapped in after the check is not followed
         copy_input_file(link, target, 1000)
     assert copy_input_file(source, target, 300) == 300
+
+
+# =========================================================================== allow-list (R2-C)
+
+AI = {"X-Cadai-Client": "mcp"}
+
+
+def add_as(rig: Rig, rid: str, kind: str, path: Path | str, headers: dict[str, str] | None = None):
+    return rig.client.post(
+        f"/v1/runs/{rid}/inputs", json={"kind": kind, "path": str(path)}, headers=headers or {}
+    )
+
+
+def make_file(path: Path, content: bytes = b"solid x\nendsolid x\n") -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
+    return path
+
+
+#: Every path the independent review used (plus its relatives): none may be accepted, from
+#: the AI or from the user's own app.
+CREDENTIAL_PATHS = [
+    ".docker/config.json", ".codex/auth.json", ".gemini/oauth_creds.json",
+    ".azure/accessTokens.json", ".kube/config.json", ".ssh/id.json", ".config/x.json",
+    ".aws/credentials.json", ".npmrc.txt", ".local/share/keyring.json",
+    ".cache/x/token.json", "Library/Application Support/Claude/claude_desktop_config.json",
+    "Library/Keychains/login.txt", "AppData/Roaming/Code/settings.json",
+    "Documents/.hidden/part.txt", "Desktop/.secret.json", "Documents/project/.git/config.txt",
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("rel", CREDENTIAL_PATHS)
+@pytest.mark.parametrize("headers", [AI, {}], ids=["ai", "user"])
+def test_credential_and_hidden_paths_are_refused_for_everyone(
+    make_rig: Callable[..., Rig], home: Path, rel: str, headers: dict[str, str]
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    f = make_file(home / rel, b"{}")
+    resp = add_as(rig, rid, "file", f, headers)
+    assert resp.status_code == 400, (rel, resp.text)
+    assert rig.client.get(f"/v1/runs/{rid}/artifacts").json() == {"artifacts": []}
+
+
+@pytest.mark.parametrize(
+    "rel",
+    ["Desktop/a.stl", "Documents/parts/b.step", "Downloads/c.png", "Pictures/2024/d.jpg",
+     "Documents/a/b/c/d/e.txt"],
+)  # fmt: skip
+def test_the_ai_may_name_files_in_the_users_document_folders(
+    make_rig: Callable[..., Rig], home: Path, rel: str
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    kind = "image" if rel.endswith((".png", ".jpg")) else "file"
+    content = PNG if rel.endswith(".png") else JPEG if rel.endswith(".jpg") else b"content"
+    f = make_file(home / rel, content)
+    assert add_as(rig, rid, kind, f, AI).status_code == 201
+
+
+def test_the_ai_is_pointed_to_drag_and_drop_for_any_other_place(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    for f in (
+        make_file(tmp_path / "elsewhere" / "a.stl"),
+        make_file(home / "Projects" / "b.stl"),  # inside the home, but not a document folder
+        make_file(home / "notes.txt"),
+    ):
+        resp = add_as(rig, rid, "file", f, AI)
+        refused(resp, "document folders", "drag the file into the app")
+
+
+def test_a_folder_the_user_allowed_opens_for_the_ai(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    inside = make_file(tmp_path / "cad" / "sub" / "a.stl")
+    assert add_as(rig, rid, "file", inside, AI).status_code == 400
+    put = rig.client.put("/v1/settings/allowed-folders", json={"folders": [str(tmp_path / "cad")]})
+    assert put.status_code == 200
+    assert add_as(rig, rid, "file", inside, AI).status_code == 201
+    assert add_as(rig, rid, "file", make_file(tmp_path / "cadx" / "b.stl"), AI).status_code == 400
+
+
+def test_a_command_line_folder_is_allowed_like_a_user_folder(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    seed = tmp_path / "seed"
+    rig = make_rig(allowed_input_dirs=[seed.resolve()])
+    rid = rig.new_run()
+    assert add_as(rig, rid, "file", make_file(seed / "a.stl"), AI).status_code == 201
+
+
+def test_a_link_from_an_allowed_folder_cannot_lead_out_of_it(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    secret = make_file(home / ".docker" / "config.json", b'{"auths": {}}')
+    link = home / "Documents" / "innocent.json"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(secret)
+    for headers in (AI, {}):
+        assert add_as(rig, rid, "file", link, headers).status_code == 400
+    elsewhere = make_file(tmp_path / "elsewhere" / "plain.stl")
+    out = home / "Documents" / "out.stl"
+    out.symlink_to(elsewhere)
+    refused(add_as(rig, rid, "file", out, AI), "document folders")  # leads out of the allow-list
+    assert add_as(rig, rid, "file", out, {}).status_code == 201  # the user's own pick is theirs
+    folder_link = home / "Desktop" / "docs"
+    folder_link.parent.mkdir(parents=True, exist_ok=True)
+    folder_link.symlink_to(home / ".ssh", target_is_directory=True)
+    make_file(home / ".ssh" / "n.txt", b"x")
+    assert add_as(rig, rid, "file", folder_link / "n.txt", AI).status_code == 400
+    assert add_as(rig, rid, "file", folder_link / "n.txt", {}).status_code == 400
+
+
+def test_the_users_own_pick_needs_no_folder_but_never_a_hidden_one(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    assert add_as(rig, rid, "file", make_file(tmp_path / "anywhere" / "a.stl")).status_code == 201
+    assert add_as(rig, rid, "file", make_file(home / "Projects" / "b.stl")).status_code == 201
+
+
+def test_with_the_key_required_only_the_app_with_the_key_is_the_user(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    key = "K" * 43
+    rig = make_rig(decision_key_mode="required", decision_key=key)
+    rid = rig.new_run()
+    f = make_file(tmp_path / "anywhere" / "a.stl")
+    assert add_as(rig, rid, "file", f).status_code == 400  # no key: treated like the AI
+    assert add_as(rig, rid, "file", f, {"X-Cadai-Decision-Key": key}).status_code == 201
+    wrong = add_as(rig, rid, "file", f, {"X-Cadai-Decision-Key": "no"})
+    assert wrong.status_code == 400
+
+
+def test_a_text_file_that_holds_a_secret_is_refused_from_the_ai_and_not_previewed(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    secret = make_file(home / "Documents" / "keys.json", b'{"access_token": "abc123"}')
+    refused(add_as(rig, rid, "file", secret, AI), "secret")
+    # the user's own choice is added, but what the AI may SEE of it is not the secret
+    aid = add_as(rig, rid, "file", secret).json()["input_id"]
+    preview = rig.client.get(f"/v1/runs/{rid}/artifacts/{aid}/preview")
+    assert preview.status_code == 422 and "secret" in preview.json()["error"]["message"]
+    assert "abc123" not in preview.text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [b"-----BEGIN OPENSSH PRIVATE KEY-----\nabc", b'{"auths": {"x": {}}}', b"password = hunter2",
+     b'{"api_key": "x"}', b'{"refresh_token": "x"}', b"AKIAABCDEFGHIJKLMNOP"],
+)  # fmt: skip
+@pytest.mark.parametrize("name", ["a.json", "a.txt", "a.md", "a.csv"])
+def test_every_text_type_with_an_open_secret_is_not_previewed(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path, name: str, text: bytes
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    aid = add_as(rig, rid, "file", make_file(tmp_path / name, text)).json()["input_id"]
+    assert rig.client.get(f"/v1/runs/{rid}/artifacts/{aid}/preview").status_code == 422
+
+
+def test_an_ordinary_text_file_is_still_previewed(
+    make_rig: Callable[..., Rig], home: Path, tmp_path: Path
+) -> None:
+    rig = make_rig()
+    rid = rig.new_run()
+    body = b'{"holes": [{"id": "h1", "d": 4.5}], "material": "PLA"}'
+    aid = add_as(rig, rid, "file", make_file(home / "Documents" / "part.json", body), AI).json()[
+        "input_id"
+    ]
+    resp = rig.client.get(f"/v1/runs/{rid}/artifacts/{aid}/preview")
+    assert resp.status_code == 200 and "holes" in resp.json()["text"]
+
+
+def test_default_roots_follow_the_platform(tmp_path: Path) -> None:
+    from cadai_core.daemon.input_policy import default_input_roots
+
+    home = tmp_path / "h"
+    (home / "OneDrive - Acme").mkdir(parents=True)
+    (home / ".config").mkdir()
+    (home / ".config" / "user-dirs.dirs").write_text(
+        'XDG_DOCUMENTS_DIR="$HOME/Belgeler"\nXDG_DOWNLOAD_DIR="$HOME/Indirilenler"\n'
+        'XDG_MUSIC_DIR="$HOME/Muzik"\n'
+    )
+    mac = default_input_roots(home, "darwin")
+    assert mac == [home / n for n in ("Desktop", "Documents", "Downloads", "Pictures")]
+    win = default_input_roots(home, "win32")
+    assert home / "OneDrive - Acme" / "Documents" in win and home / "Desktop" in win
+    linux = default_input_roots(home, "linux")
+    assert home / "Belgeler" in linux and home / "Indirilenler" in linux
+    assert home / "Muzik" not in linux
+    assert not any(".config" in p.parts for p in mac + win)
+
+
+def test_the_policy_function_itself_rejects_the_review_probe_paths(tmp_path: Path) -> None:
+    """The review's probe_c2, as a test: every path refused, from both kinds of caller."""
+    from cadai_core.daemon.input_policy import InputRejected, check_input_path
+
+    home, data = tmp_path / "home", tmp_path / "data"
+    data.mkdir()
+    for rel in CREDENTIAL_PATHS:
+        f = make_file(home / rel, b"{}")
+        for from_ai in (True, False):
+            with pytest.raises(InputRejected):
+                check_input_path(str(f), "file", data_dir=data, home=home, from_ai=from_ai)
+    ok = make_file(home / "Documents" / "fine.stl")
+    assert check_input_path(str(ok), "file", data_dir=data, home=home) == ok.resolve()

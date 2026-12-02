@@ -4,9 +4,9 @@ They answer three questions for the app and the MCP server: is the slicer ready 
 which printer, material and process profiles exist (and fit together), and what is the print
 setup / calibration. Nothing here prints or slices; the stations do.
 
-Trust rule: the AI may PROPOSE a setup (``confirmed=false``). Only the app writes
-``confirmed=true`` (and ``measured=true`` for a calibration): a request that identifies itself
-as the MCP client (``X-Cadai-Client: mcp``) is refused when it asks for either.
+Trust rule: the AI may PROPOSE a setup (``confirmed=false``). Everything that records the
+user's decision (a confirmed setup, calibration, run options, the slicer install) goes through
+``Daemon.require_user`` (``daemon/user_decisions.py``): the MCP client is refused with 403.
 """
 
 from __future__ import annotations
@@ -26,9 +26,15 @@ from starlette.routing import Route
 
 from cadai_core.backends.api import ProfileKind, ProfileRef
 from cadai_core.contracts import StationId
-from cadai_core.daemon.activity import CLIENT_HEADER
 from cadai_core.daemon.errors import ApiError, invalid_request
-from cadai_core.printing import Calibration, PrintSetup
+from cadai_core.printing import (
+    BRIDGE_RANGE,
+    CLEARANCE_RANGE,
+    OVERHANG_RANGE,
+    SHRINK_RANGE,
+    Calibration,
+    PrintSetup,
+)
 
 log = logging.getLogger("cadai_core.daemon")
 
@@ -82,10 +88,11 @@ class SetupBody(_Body):
 class CalibrationBody(_Body):
     machine: ProfileIn
     filament: ProfileIn
-    max_overhang_deg: Annotated[float, Field(ge=20, le=85)] = 45.0
-    max_bridge_mm: Annotated[float, Field(ge=1, le=200)] = 10.0
-    min_clearance_mm: Annotated[float, Field(ge=0.05, le=2.0)] = 0.3
-    hole_shrink_mm: Annotated[float, Field(ge=-1.0, le=1.0)] = 0.0
+    # unmeasured values are ignored (the defaults apply); bounds are printing.py's
+    max_overhang_deg: Annotated[float, Field(ge=OVERHANG_RANGE[0], le=OVERHANG_RANGE[1])] = 45.0
+    max_bridge_mm: Annotated[float, Field(ge=BRIDGE_RANGE[0], le=BRIDGE_RANGE[1])] = 10.0
+    min_clearance_mm: Annotated[float, Field(ge=CLEARANCE_RANGE[0], le=CLEARANCE_RANGE[1])] = 0.3
+    hole_shrink_mm: Annotated[float, Field(ge=SHRINK_RANGE[0], le=SHRINK_RANGE[1])] = 0.0
     measured: StrictBool = False
 
 
@@ -112,10 +119,6 @@ def split_ref(kind: ProfileKind, text: str, field: str) -> tuple[str, str]:
             f"Example: {field}=Prusa/Prusa MK4S 0.4 nozzle",
         )
     return vendor.strip(), name.strip()
-
-
-def _calls_as_mcp(request: Request) -> bool:
-    return request.headers.get(CLIENT_HEADER, "").strip().lower() == "mcp"
 
 
 def bed_info(backend: Any, setup: PrintSetup) -> dict[str, Any]:
@@ -317,6 +320,7 @@ def build_routes(
             refresh_update_info()
 
     async def slicer_update(request: Request) -> Response:
+        d.require_user(request, "slicer_update")
         need_env()
         if not job.start():
             raise ApiError(
@@ -494,16 +498,9 @@ def build_routes(
         return out
 
     async def put_setup(request: Request) -> Response:
-        store = need_env().store
         body = await parse(request, SetupBody, _SETUP_EXAMPLE)
-        if body.confirmed and _calls_as_mcp(request):
-            raise ApiError(
-                403,
-                "forbidden",
-                "only the user can confirm a print setup",
-                "the MCP client may only propose one (confirmed=false); the user confirms it in "
-                "the app or answers the confirmation card",
-            )
+        d.require_user(request, "print_setup", triggered=body.confirmed)
+        store = need_env().store
         bed = body.bed_type
         if bed is None:  # nobody named a plate: the profile's own evidence decides, or the user
             bed = await d.io(
@@ -563,13 +560,7 @@ def build_routes(
         body = await parse(
             request, CalibrationBody, '{"machine": {...}, "filament": {...}, "measured": true}'
         )
-        if body.measured and _calls_as_mcp(request):
-            raise ApiError(
-                403,
-                "forbidden",
-                "only the user can record measured calibration values",
-                "calibration comes from the user's own calibration prints (the app)",
-            )
+        d.require_user(request, "calibration")
         cal = Calibration(
             machine=_ref(ProfileKind.MACHINE, body.machine),
             filament=_ref(ProfileKind.FILAMENT, body.filament),
@@ -586,6 +577,7 @@ def build_routes(
 
     async def put_options(request: Request) -> Response:
         rid = request.path_params["rid"]
+        d.require_user(request, "options")
         body = await parse(request, OptionsBody, '{"print": false}')
         run = await d.io(d.engine.get, rid)  # 404 first
         content = json.dumps({"print": body.print})

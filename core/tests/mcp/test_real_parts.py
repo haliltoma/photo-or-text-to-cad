@@ -252,7 +252,7 @@ async def test_the_blind_and_the_through_spelling_of_a_stepped_bore_both_pass(
 
 
 async def test_unseen_twice_is_reported_as_not_checked_and_never_fails(connect: Connect) -> None:
-    """Guide: "Unseen twice: not checked, never a failure"."""
+    """Guide: "Unseen twice: not a failure; the item drops only if the numeric gate measured that feature". Part 14's holes are measured, so they drop to "not checked"."""
 
     def verdict(work_id, instructions, ctx):
         unseen = feature_items(instructions) if work_id == "visual_verdict" else frozenset()
@@ -323,7 +323,7 @@ GUIDE_CLAIMS: dict[str, dict[str, str]] = {
         "`axis h2`": "test_unseen_gets_extra_views_and_an_honest_answer_completes",
         "`cut h2`": "test_unseen_gets_extra_views_and_an_honest_answer_completes",
         "`work_id` `visual_followup`": "test_unseen_gets_extra_views_and_an_honest_answer_completes",
-        "Unseen twice: not checked, never a failure": "test_unseen_twice_is_reported_as_not_checked_and_never_fails",
+        "Unseen twice: not a failure; the item drops only if the numeric gate measured that feature": "test_unseen_twice_is_reported_as_not_checked_and_never_fails",
         "`rerun station=visual_verify` asks again": "test_rerun_after_unseen_draws_new_views_and_asks_again",
         "`line retry`": "test_a_spoiled_verdict_does_not_lock_the_run",
         "After two failed visual checks the line asks the USER": "test_two_failed_visual_checks_hand_the_decision_to_the_user",

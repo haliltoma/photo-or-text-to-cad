@@ -25,6 +25,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+import cadai_core.stations._text_p as P
 from cadai_core.contracts import (
     STATION_ORDER,
     Check,
@@ -44,7 +45,6 @@ from cadai_core.printing import (
     SuggestionKind,
 )
 
-from . import _text_p as P
 from ._print_io import (
     DECISION_CHECK,
     MAX_FEEDBACK_ROUNDS,

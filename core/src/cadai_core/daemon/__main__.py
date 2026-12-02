@@ -22,7 +22,8 @@ from typing import Any
 import uvicorn
 
 from cadai_core.contracts import STATION_ORDER, StationId
-from cadai_core.daemon import __version__, gate
+from cadai_core.daemon import gate
+from cadai_core.daemon._version import __version__
 from cadai_core.daemon.activity import DEFAULT_CLIENT_TTL, IdleGuard
 from cadai_core.daemon.app import DEFAULT_ORIGINS, create_app
 from cadai_core.daemon.demo import build_demo_line
@@ -157,6 +158,25 @@ def build_parser() -> argparse.ArgumentParser:
         "answer on (terminal-only use)",
     )
     p.add_argument(
+        "--decision-key",
+        choices=("optional", "required"),
+        default=env("CADAI_DECISION_KEY") or "optional",
+        help="the user's decisions (summary approval, accepting a failed check, print setup, "
+        "settings...) also need the decision key, which only the stdout handshake of the "
+        "process that STARTED this daemon carries (never the gate file, never the MCP "
+        "server): 'required' = no key, no decision; 'optional' (default) = the key is "
+        "checked only when sent",
+    )
+    p.add_argument(
+        "--allowed-input-dir",
+        action="append",
+        default=[],
+        type=Path,
+        metavar="DIR",
+        help="advanced (tests, headless setups): a folder the AI may read inputs from, "
+        "besides the user's document folders and the folders allowed in the app",
+    )
+    p.add_argument(
         "--no-update-check",
         action="store_true",
         help="do not look for a newer slicer in the background at start",
@@ -245,6 +265,7 @@ async def _serve(
     args: argparse.Namespace, data_dir: Path, sock: socket.socket, preload: Sequence[str]
 ) -> int:
     token = secrets.token_urlsafe(32)
+    decision_key = secrets.token_urlsafe(32)  # handed over in the stdout handshake only
     port = sock.getsockname()[1]
     env = _print_env(args, data_dir)
     stations = _stations(args, env)
@@ -263,6 +284,9 @@ async def _serve(
         print_env=env,
         check_updates=not args.no_update_check and not args.demo_stations,
         human_decisions=args.human_decisions,
+        decision_key_mode=args.decision_key,
+        decision_key=decision_key,
+        allowed_input_dirs=[p.expanduser().resolve() for p in args.allowed_input_dir],
     )
     server = _Server(
         uvicorn.Config(app, log_level="warning", access_log=False, timeout_graceful_shutdown=2)
@@ -287,8 +311,8 @@ async def _serve(
         return EXIT_ERROR
     try:
         info = {"port": port, "token": token, "pid": pid, "version": __version__}
-        gate.write_gate(data_dir, info)
-        _emit(info)
+        gate.write_gate(data_dir, info)  # the token, but not the decision key
+        _emit({**info, "decision_key": decision_key})
         guard: IdleGuard | None = None
         idle_task: asyncio.Task[None] | None = None
         if args.idle_exit is not None:

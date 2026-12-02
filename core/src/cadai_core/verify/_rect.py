@@ -12,11 +12,11 @@ from collections.abc import Sequence
 
 import numpy as np
 
+import cadai_core.verify._mesh as _mesh  # noqa: PLR0402  (the module, not the package __init__: no import cycle)
+import cadai_core.verify.messages as M
 from cadai_core.backends.api import Feature
 from cadai_core.brief import Slot
 
-from . import _mesh
-from . import messages as M
 from .numeric import (
     AXIS_TOL_DEG,
     EPS,
