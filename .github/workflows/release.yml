@@ -1,0 +1,225 @@
+name: Release
+
+# Installable packages for macOS (arm64, x64), Windows (x64) and Linux (x64).
+#   - tag push v*          : build, smoke-test, publish ONE GitHub Release (prerelease) with the packages that passed
+#   - workflow_dispatch    : build + smoke-test only; the packages stay workflow artifacts (nothing is published)
+# No secrets are used: packages are unsigned (macOS ad-hoc only). `contents: write` exists only in the publish job.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FORCE_COLOR: '0'
+
+jobs:
+  build:
+    name: build (${{ matrix.leg }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false # one platform failing must not hide the others' results
+      matrix:
+        include:
+          - leg: macos-arm64
+            os: macos-15 # arm64 (macos-14 would do as well; the research note lists macos-15)
+            builder: --mac dmg zip --arm64
+            app_exe: release/mac-arm64/cadai-maker.app/Contents/MacOS/cadai-maker
+            expect_sandbox: 'yes'
+          - leg: macos-x64
+            os: macos-15-intel # x64 (macos-13 is retired)
+            builder: --mac dmg zip --x64
+            app_exe: release/mac/cadai-maker.app/Contents/MacOS/cadai-maker
+            expect_sandbox: 'yes'
+          - leg: windows-x64
+            os: windows-latest
+            builder: --win nsis zip --x64
+            app_exe: release/win-unpacked/cadai-maker.exe
+            expect_sandbox: 'auto'
+          - leg: linux-x64
+            os: ubuntu-22.04
+            builder: --linux AppImage deb --x64
+            app_exe: release/linux-unpacked/cadai-maker
+            expect_sandbox: 'auto'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Release label and version check
+        id: label
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            label="${GITHUB_REF_NAME#v}"
+            node packaging/check-versions.mjs "${GITHUB_REF_NAME}"
+          else
+            node packaging/check-versions.mjs
+            label="$(node -p "require('./app/package.json').version")-ci.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "label=${label}" >> "$GITHUB_OUTPUT"
+
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: core/uv.lock
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11
+          package_json_file: app/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Cache Electron downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/electron
+            ~/.cache/electron-builder
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('app/pnpm-lock.yaml') }}
+          restore-keys: electron-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Freeze the core (PyInstaller)
+        run: bash packaging/core/build.sh
+
+      - name: Core smoke test (embedded binary, real line, MCP)
+        id: core_smoke
+        run: |
+          if [ -x packaging/core/.venv/Scripts/python.exe ]; then PY=packaging/core/.venv/Scripts/python.exe; else PY=packaging/core/.venv/bin/python; fi
+          if [ -f packaging/core/dist/cadai-core/cadai-core.exe ]; then EXE=packaging/core/dist/cadai-core/cadai-core.exe; else EXE=packaging/core/dist/cadai-core/cadai-core; fi
+          "$PY" -I packaging/smoke/smoke_core.py "$EXE" --expect-sandbox "${{ matrix.expect_sandbox }}" 2>&1 | tee core-smoke.log
+          test "${PIPESTATUS[0]}" = 0
+
+      - name: Install app dependencies
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+
+      - name: Package the app
+        id: package
+        working-directory: app
+        env:
+          RELEASE_LABEL: ${{ steps.label.outputs.label }}
+        run: pnpm package ${{ matrix.builder }}
+
+      - name: Packaged app smoke test
+        id: app_smoke
+        working-directory: app
+        env:
+          SMOKE_ELECTRON_ARGS: ${{ runner.os == 'Linux' && '--no-sandbox' || '' }}
+        run: |
+          if [ -x ../packaging/core/.venv/Scripts/python.exe ]; then export SMOKE_PYTHON="$PWD/../packaging/core/.venv/Scripts/python.exe"; else export SMOKE_PYTHON="$PWD/../packaging/core/.venv/bin/python"; fi
+          if [ "${RUNNER_OS}" = "Linux" ]; then RUN="xvfb-run -a"; else RUN=""; fi
+          $RUN node scripts/smoke-packaged.mjs "${{ matrix.app_exe }}" --expect-sandbox "${{ matrix.expect_sandbox }}" 2>&1 | tee ../app-smoke.log
+          test "${PIPESTATUS[0]}" = 0
+
+      - name: Checksums and sizes
+        id: collect
+        if: success()
+        working-directory: app/release
+        run: |
+          mkdir -p ../../dist-release
+          for f in *.dmg *.zip *-setup.exe *.AppImage *.deb; do
+            [ -f "$f" ] && cp "$f" ../../dist-release/
+          done
+          cd ../../dist-release
+          if command -v sha256sum >/dev/null; then sha256sum * > "SHA256SUMS-${{ matrix.leg }}.txt"; else shasum -a 256 * > "SHA256SUMS-${{ matrix.leg }}.txt"; fi
+          cat "SHA256SUMS-${{ matrix.leg }}.txt"
+          ls -l
+
+      - name: Write platform status
+        if: always()
+        run: |
+          mkdir -p status
+          size="$(du -sm packaging/core/dist/cadai-core 2>/dev/null | cut -f1 || true)"
+          cat > "status/${{ matrix.leg }}.json" <<JSON
+          {"leg":"${{ matrix.leg }}","os":"${{ matrix.os }}","core_smoke":"${{ steps.core_smoke.outcome }}","package":"${{ steps.package.outcome }}","app_smoke":"${{ steps.app_smoke.outcome }}","core_mb":"${size}","run_url":"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}
+          JSON
+          cat "status/${{ matrix.leg }}.json"
+
+      - name: Upload status
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: status-${{ matrix.leg }}
+          path: |
+            status/${{ matrix.leg }}.json
+            core-smoke.log
+            app-smoke.log
+          if-no-files-found: ignore
+
+      # Only a package whose smoke tests passed becomes a release candidate.
+      - name: Upload packages
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ matrix.leg }}
+          path: dist-release/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  publish:
+    name: publish GitHub Release
+    needs: build
+    # Runs even when some platforms failed (they are listed in the notes, their packages are not attached).
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: assets
+          merge-multiple: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: status-*
+          path: status
+          merge-multiple: true
+
+      - name: Compose notes and checksums
+        run: |
+          shopt -s nullglob
+          ls -l assets status
+          cat assets/SHA256SUMS-*.txt > assets/SHA256SUMS.txt || true
+          rm -f assets/SHA256SUMS-*.txt
+          node packaging/make-release-notes.mjs "${GITHUB_REF_NAME}" status assets > notes.md
+          cat notes.md
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(assets/*)
+          if [ "${#files[@]}" -eq 0 ]; then echo "No package passed its smoke test; nothing to publish." >&2; exit 1; fi
+          # Every 0.x release is a prerelease.
+          if [[ "${GITHUB_REF_NAME}" =~ ^v[1-9][0-9]*\.[0-9]+\.[0-9]+$ ]]; then pre=(); else pre=(--prerelease); fi
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" "${pre[@]}" --title "cadai-maker ${GITHUB_REF_NAME}" --notes-file notes.md
+            gh release upload "${GITHUB_REF_NAME}" "${files[@]}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "${files[@]}" "${pre[@]}" --verify-tag --title "cadai-maker ${GITHUB_REF_NAME}" --notes-file notes.md
+          fi

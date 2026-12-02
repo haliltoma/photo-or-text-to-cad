@@ -36,3 +36,14 @@ spikes/0.7-image-to-3d/inputs/
 # Local scratch
 .demo-data/
 graphify-out/
+
+# Release packaging (packages are release artifacts, never committed)
+app/release/
+packaging/core/.venv/
+packaging/core/build/
+packaging/core/dist/
+packaging/core/VERSION
+dist-release/
+status/
+core-smoke.log
+app-smoke.log
