@@ -26,12 +26,13 @@ const FILE_RE = {
 }
 
 const statuses = {}
+// download-artifact keeps the upload's folder layout, so the files may sit in a subfolder: search the tree.
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]))
 if (existsSync(statusDir)) {
-  for (const f of readdirSync(statusDir)) {
-    if (f.endsWith('.json')) {
-      const s = JSON.parse(readFileSync(join(statusDir, f), 'utf8'))
-      statuses[s.leg] = s
-    }
+  for (const f of walk(statusDir).filter((p) => p.endsWith('.json'))) {
+    const s = JSON.parse(readFileSync(f, 'utf8'))
+    statuses[s.leg] = s
   }
 }
 const assets = existsSync(assetsDir) ? readdirSync(assetsDir) : []
@@ -44,9 +45,13 @@ const rows = PLATFORMS.map(([leg, name]) => {
   const ci = s
     ? `CI: çekirdek duman testi ${word(s.core_smoke)}, paketleme ${word(s.package)}, uygulama duman testi ${word(s.app_smoke)}`
     : 'CI sonucu yok'
+  const noSandbox = leg.startsWith('windows') || leg.startsWith('linux')
+  const caveat = noSandbox
+    ? ' Bu çekirdek sürümünde bu platformda güçlü sandbox yok: duman testi model üretimini değil, çekirdeğin bunu açıkça bildirip model kodunu çalıştırmamasını doğruladı.'
+    : ''
   const hand = HAND_VERIFIED[leg] ?? 'Gerçek bir makinede elle denenmedi.'
   const state = published ? 'Yayında' : 'YAYINA KONMADI: duman testi geçmedi (deneysel, çalışmıyor)'
-  return `| ${name} | ${state} | ${ci}${s?.run_url ? ` ([günlük](${s.run_url}))` : ''} | ${hand} |`
+  return `| ${name} | ${state} | ${ci}${s?.run_url ? ` ([günlük](${s.run_url}))` : ''}.${caveat} | ${hand} |`
 })
 
 console.log(`# cadai-maker ${tag}: ön sürüm (alpha)
