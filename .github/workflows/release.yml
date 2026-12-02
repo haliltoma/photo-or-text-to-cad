@@ -136,7 +136,7 @@ jobs:
         env:
           SMOKE_ELECTRON_ARGS: ${{ runner.os == 'Linux' && '--no-sandbox' || '' }}
         run: |
-          if [ -x ../packaging/core/.venv/Scripts/python.exe ]; then export SMOKE_PYTHON="$PWD/../packaging/core/.venv/Scripts/python.exe"; else export SMOKE_PYTHON="$PWD/../packaging/core/.venv/bin/python"; fi
+          if [ -x ../packaging/core/.venv/Scripts/python.exe ]; then export SMOKE_PYTHON="$(cygpath -w "$PWD/../packaging/core/.venv/Scripts/python.exe")"; else export SMOKE_PYTHON="$PWD/../packaging/core/.venv/bin/python"; fi
           if [ "${RUNNER_OS}" = "Linux" ]; then RUN="xvfb-run -a"; else RUN=""; fi
           $RUN node scripts/smoke-packaged.mjs "${{ matrix.app_exe }}" --expect-sandbox "${{ matrix.expect_sandbox }}" 2>&1 | tee ../app-smoke.log
           test "${PIPESTATUS[0]}" = 0
