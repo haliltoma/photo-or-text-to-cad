@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { BrowserWindow, Menu, app, clipboard, dialog, ipcMain, net, protocol, session, shell } from 'electron'
 import { type DaemonState, type DeliverableResult, IPC } from '../shared/bridge'
 import { resolveAppFile } from './appPath'
-import { resolveDaemonCommand } from './config'
+import { resolveBundledCore, resolveDaemonCommand } from './config'
 import { DaemonManager } from './daemon'
 import { dataDirFor, resolveDeliverable } from './deliverables'
 import { buildCsp } from './csp'
@@ -31,8 +31,11 @@ const rendererOrigin = devServerUrl ? new URL(devServerUrl).origin : APP_ORIGIN
 const rendererRoot = join(__dirname, '../renderer')
 const csp = buildCsp({ dev: Boolean(devServerUrl) })
 
+/** Packaged: the frozen core in `<resources>/core`; development: null (the `core/.venv` checkout). */
+const bundledCore = resolveBundledCore(app.isPackaged, process.resourcesPath)
+
 const daemon = new DaemonManager(() =>
-  resolveDaemonCommand(app.getAppPath(), process.env, devServerUrl ? rendererOrigin : null)
+  resolveDaemonCommand(app.getAppPath(), process.env, devServerUrl ? rendererOrigin : null, bundledCore)
 )
 let window: BrowserWindow | null = null
 let quitting = false
@@ -51,7 +54,7 @@ const aiService = new AiService({
   dataDir: dataDirFor(process.env),
   finder: defaultFinderDeps(process.env),
   manager: aiManager,
-  mcpLaunch: () => resolveMcpLaunch(app.getAppPath(), process.env),
+  mcpLaunch: () => resolveMcpLaunch(app.getAppPath(), process.env, process.platform, undefined, bundledCore),
   confirmCustom: (line) => confirmCustomCommand(dialog, window, line),
   timing: timingFromEnv(process.env)
 })
@@ -198,7 +201,7 @@ app.whenReady().then(() => {
   )
   ipcMain.handle(IPC.getMcpLaunch, (event) => {
     if (!fromRenderer(event)) throw new Error('forbidden')
-    return resolveMcpLaunch(app.getAppPath(), process.env)
+    return resolveMcpLaunch(app.getAppPath(), process.env, process.platform, undefined, bundledCore)
   })
   ipcMain.handle(IPC.openSource, async (event, sourceId: unknown) => {
     if (!fromRenderer(event)) return { ok: false }

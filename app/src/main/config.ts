@@ -10,6 +10,25 @@ export interface DaemonCommand {
   cwd: string
 }
 
+/** The frozen core that ships inside a packaged app (`<resources>/core/cadai-core[.exe]`, see packaging/core). */
+export interface BundledCore {
+  /** `<resources>/core`. */
+  dir: string
+  /** The one binary: `daemon` and `mcp` are its sub-commands. */
+  binary: string
+}
+
+/** The embedded core of a packaged app; `null` while developing (`app.isPackaged` false). */
+export function resolveBundledCore(
+  isPackaged: boolean,
+  resourcesPath: string,
+  platform: NodeJS.Platform = process.platform
+): BundledCore | null {
+  if (!isPackaged) return null
+  const dir = join(resourcesPath, 'core')
+  return { dir, binary: join(dir, platform === 'win32' ? 'cadai-core.exe' : 'cadai-core') }
+}
+
 /** The core checkout: `CADAI_CORE_DIR`, else `<app>/../core`. Shared by the daemon and the MCP launch hint. */
 export function resolveCoreDir(appPath: string, env: NodeJS.ProcessEnv): string {
   return env.CADAI_CORE_DIR ?? join(appPath, '..', 'core')
@@ -26,6 +45,10 @@ export function resolveCoreDir(appPath: string, env: NodeJS.ProcessEnv): string 
  * - `CADAI_DAEMON_ARGS`  JSON array of extra flags appended to the default command line.
  * - `CADAI_DATA_DIR`     passed as `--data-dir` when set.
  *
+ * A packaged app (`bundled` given) starts its embedded binary (`cadai-core daemon ...`) and ignores
+ * `CADAI_CORE_DIR` / `CADAI_DAEMON_PYTHON`: there is no checkout or interpreter to point at.
+ * `CADAI_DAEMON_CMD` still wins (tests).
+ *
  * The default command line carries `--idle-exit` (see `IDLE_EXIT_SECONDS`): when the app quits,
  * the daemon it started is not killed but left to exit by itself once nobody uses it, so a
  * an AI client (MCP) session that shares it is not cut off.
@@ -33,7 +56,9 @@ export function resolveCoreDir(appPath: string, env: NodeJS.ProcessEnv): string 
 export function resolveDaemonCommand(
   appPath: string,
   env: NodeJS.ProcessEnv,
-  devOrigin: string | null
+  devOrigin: string | null,
+  bundled: BundledCore | null = null,
+  exists: (path: string) => boolean = existsSync
 ): DaemonCommand {
   const override = env.CADAI_DAEMON_CMD
   if (override) {
@@ -45,16 +70,32 @@ export function resolveDaemonCommand(
     return { command: command!, args, cwd: appPath }
   }
 
+  if (bundled) {
+    if (!exists(bundled.binary)) {
+      throw new Error(`Gömülü çekirdek bulunamadı: ${bundled.binary} (uygulamayı yeniden kurun)`)
+    }
+    return {
+      command: bundled.binary,
+      args: daemonArgs(env, devOrigin, ['daemon']),
+      cwd: bundled.dir
+    }
+  }
+
   const coreDir = resolveCoreDir(appPath, env)
   const venv = join(coreDir, '.venv')
   const python =
     env.CADAI_DAEMON_PYTHON ??
     (process.platform === 'win32' ? join(venv, 'Scripts', 'python.exe') : join(venv, 'bin', 'python'))
-  if (!existsSync(python)) {
+  if (!exists(python)) {
     throw new Error(`Python bulunamadı: ${python} (core/ içinde "uv sync" çalıştırın)`)
   }
 
-  const args = ['-m', 'cadai_core.daemon', '--parent-watch', '--idle-exit', String(IDLE_EXIT_SECONDS)]
+  return { command: python, args: daemonArgs(env, devOrigin, ['-m', 'cadai_core.daemon']), cwd: coreDir }
+}
+
+/** `prefix` (how to reach the daemon's main) plus the flags every start carries. */
+function daemonArgs(env: NodeJS.ProcessEnv, devOrigin: string | null, prefix: string[]): string[] {
+  const args = [...prefix, '--parent-watch', '--idle-exit', String(IDLE_EXIT_SECONDS)]
   if (env.CADAI_DATA_DIR) args.push('--data-dir', env.CADAI_DATA_DIR)
   if (devOrigin) args.push('--dev-origin', devOrigin)
   if (env.CADAI_DAEMON_ARGS) {
@@ -64,5 +105,5 @@ export function resolveDaemonCommand(
     }
     args.push(...(extra as string[]))
   }
-  return { command: python, args, cwd: coreDir }
+  return args
 }

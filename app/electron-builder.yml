@@ -1,0 +1,54 @@
+# electron-builder configuration. Run through `pnpm package` (scripts/package.mjs); needs the frozen core in
+# ../packaging/core/dist/cadai-core (packaging/core/build.sh) and `pnpm build` output in out/.
+appId: io.github.haliltoma.cadai-maker
+productName: cadai-maker
+copyright: cadai-maker contributors
+directories:
+  output: release
+  buildResources: ../packaging/icon
+# Everything the renderer needs is bundled by Vite; only node-pty (native) travels as a node_modules package.
+files:
+  - out/**
+  - package.json
+asar: true
+asarUnpack:
+  - '**/node_modules/node-pty/**'
+# node-pty is N-API: prebuilt binaries (mac/win) or the install-time node-gyp build (Linux) load in Electron as is.
+npmRebuild: false
+extraResources:
+  - from: ../packaging/core/dist/cadai-core
+    to: core
+    filter: ['**/*']
+afterPack: scripts/after-pack.cjs
+artifactName: cadai-maker-${env.RELEASE_LABEL}-${os}-${arch}.${ext}
+mac:
+  category: public.app-category.graphics-design
+  target:
+    - dmg
+    - zip
+  # No Developer ID certificate: electron-builder must not try to sign; after-pack.cjs ad-hoc signs (arm64 needs it).
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+dmg:
+  sign: false
+win:
+  target:
+    - nsis
+    - zip
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: cadai-maker-${env.RELEASE_LABEL}-${os}-${arch}-setup.${ext}
+linux:
+  executableName: cadai-maker # default would be the npm name (cadai-maker-app)
+  target:
+    - AppImage
+    - deb
+  category: Graphics
+  maintainer: cadai-maker <noreply@users.noreply.github.com>
+  synopsis: Photo or text to a verified, printable 3D model
+deb:
+  depends:
+    [libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0]

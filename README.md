@@ -87,6 +87,25 @@ Sayılar bu depodaki testlerden ve değerlendirmelerden gelir; ayrıntılar [`be
 
 Ölçümler Claude Sonnet ile yapıldı; başka modellerle başarı ölçülmedi.
 
+## İndir
+
+Kurulabilir paketler [Releases sayfasında](https://github.com/haliltoma/photo-or-text-to-cad/releases) (ön sürüm; her yayında `SHA256SUMS.txt` var).
+
+| Platform | Dosya | Doğrulama düzeyi |
+|---|---|---|
+| macOS Apple Silicon | `.dmg` / `.zip` | Elle denendi (gömülü çekirdek, gerçek hat, model üretimi) + CI duman testi |
+| macOS Intel | `.dmg` / `.zip` | Yalnızca CI duman testi |
+| Windows 10/11 x64 | `-setup.exe` / taşınabilir `.zip` | Yalnızca CI duman testi. **Bu sürümde model üretimi çalışmaz** (güçlü sandbox yok; çekirdek bunu bildirir) |
+| Linux x64 | `.AppImage` / `.deb` | Yalnızca CI duman testi. **Bu sürümde model üretimi çalışmaz** (güçlü sandbox yok; çekirdek bunu bildirir) |
+
+Paketler **imzasızdır**:
+
+- **macOS:** uygulamaya sağ tıklayıp **Aç**; ya da `xattr -dr com.apple.quarantine /Applications/cadai-maker.app`.
+- **Windows:** SmartScreen'de **Ek bilgi > Yine de çalıştır**.
+- **Linux:** AppImage için `chmod +x`; `.deb` için `sudo apt install ./dosya.deb`.
+
+Paketleme ve yayın çıkarma: `packaging/README.md`.
+
 ## Geliştirme ortamında çalıştırma (macOS)
 
 Gerekenler: Python 3.12, [uv](https://docs.astral.sh/uv/), Node 24+, pnpm 11. Yapay zekâ için kurulu bir [Claude Code](https://claude.com/claude-code).
@@ -132,7 +151,7 @@ Gerçek OrcaSlicer gerektiren testler, dilimleyici önbelleği yoksa nedenini ya
 
 ## Bilinen sınırlar
 
-- **Windows ve Linux doğrulanmadı.** Model kodunu çalıştıran sandbox yalnızca macOS'ta güçlü kipte çalışır; diğer platformlarda çekirdek, güvenli olmadığı için model kodunu çalıştırmayı reddeder.
+- **Windows ve Linux:** paketler yalnızca CI'da derlenip duman testinden geçti, gerçek makinede denenmedi; model üretimi bu sürümde çalışmaz. Model kodunu çalıştıran sandbox yalnızca macOS'ta güçlü kipte çalışır; diğer platformlarda çekirdek, güvenli olmadığı için model kodunu çalıştırmayı reddeder.
 - **Fotoğraf yalnızca referanstır.** Yapay zekâ fotoğrafa bakar, ama ölçüler senden gelir. Fotoğraftan doğrudan 3D model üretimi henüz yok.
 - **Gerçek baskıyla doğrulanmadı.** Köprü, sarkma ve çarpılma eşikleri kalibrasyon baskılarıyla sınanmadı.
 - **Bazı şekiller ölçülemiyor.** Genel kenar yuvarlatma yarıçapları, geçme toleransı ve dişler doğrudan ölçülmez; raporda "kontrol edilmedi" olarak görünür.
