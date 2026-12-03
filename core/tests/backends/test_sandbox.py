@@ -914,3 +914,37 @@ def test_the_marker_and_token_are_not_visible_to_the_script(sandbox, tmp_path):
         tmp_path / "w",
     )
     assert r.ok and r.stdout.strip() == "[]"
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="seccomp")
+@requires_kernel_sandbox
+def test_a_custom_worker_command_installs_and_proves_its_own_filter(sandbox, tmp_path):
+    """The packaged-app path: no shim, the worker itself (``_worker._seccomp_if_asked``)
+    installs the filter when the sandbox's token is in its environment."""
+    src = str(Path(sbmod.__file__).resolve().parents[2])  # .../core/src
+    scratch = tmp_path / "w"
+    scratch.mkdir()
+    code = (
+        f"import sys; sys.path.insert(0, {src!r})\n"
+        "from cadai_core.backends._worker import _seccomp_if_asked\n"
+        "_seccomp_if_asked()\n"
+        "import os\n"
+        "try:\n    os.fork(); print('FORK-ALLOWED')\n"
+        "except OSError:\n    print('FORK-BLOCKED')\n"
+    )
+    r = sandbox.run(
+        [sys.executable, "-I", "-c", code],
+        cwd=scratch,
+        read_dirs=[Path(src)],
+        limits=SandboxLimits(timeout_s=30, max_children=0),
+    )
+    assert r.killed_for is None and "FORK-BLOCKED" in r.stdout, (r.stdout, r.stderr[-300:])
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="seccomp")
+@requires_kernel_sandbox
+def test_a_command_that_never_installs_the_filter_is_refused(sandbox, tmp_path):
+    scratch = tmp_path / "w"
+    scratch.mkdir()
+    r = sandbox.run([sys.executable, "-I", "-c", "print('no filter here')"], cwd=scratch)
+    assert r.killed_for == "seccomp" and not r.ok

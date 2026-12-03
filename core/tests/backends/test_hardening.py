@@ -528,9 +528,10 @@ def test_runtime_still_reads_what_it_needs(sandbox, tmp_path):
         print(open({str(extra / "in.txt")!r}).read(), time.localtime().tm_year > 2000)
     """
     scratch.mkdir()
-    r = sandbox.run(
-        [sys.executable, "-I", "-c", textwrap.dedent(code)], cwd=scratch, read_dirs=[extra]
-    )
+    (scratch / "s.py").write_text(textwrap.dedent(code), encoding="utf-8")
+    # a script file, not ``-c``: the Linux sandbox only runs what it can put its seccomp filter
+    # in front of, and refuses (killed_for == "seccomp") a command it cannot
+    r = sandbox.run([sys.executable, "-I", "s.py"], cwd=scratch, read_dirs=[extra])
     assert r.ok and r.stdout.split()[0] == "hello", r.stderr[-400:]
 
 
