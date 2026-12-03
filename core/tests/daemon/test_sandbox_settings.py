@@ -75,3 +75,38 @@ def test_a_damaged_settings_file_means_the_safe_default(tmp_path) -> None:
     assert load_settings(tmp_path) == {}
     (tmp_path / SETTINGS_NAME).write_bytes(b"\xff\xfe not json")
     assert load_settings(tmp_path) == {}
+
+
+def test_shutdown_is_the_users_and_stops_the_daemon_once_answered(
+    make_rig: Callable[..., Rig],
+) -> None:
+    rig = make_rig()
+    stopped = []
+    rig.app.state.daemon.on_shutdown = lambda: stopped.append(1)
+    refused = rig.client.post("/v1/shutdown", headers=MCP)
+    assert refused.status_code == 403 and not stopped
+    ok = rig.client.post("/v1/shutdown")
+    assert ok.status_code == 202 and ok.json() == {"stopping": True}
+    import time
+
+    deadline = time.monotonic() + 3
+    while not stopped and time.monotonic() < deadline:
+        time.sleep(0.05)
+    assert stopped == [1]
+    assert rig.anon().post("/v1/shutdown").status_code == 401  # the token is needed
+
+
+def test_a_daemon_that_cannot_stop_itself_says_so(make_rig: Callable[..., Rig]) -> None:
+    rig = make_rig()
+    assert rig.client.post("/v1/shutdown").status_code == 409
+
+
+def test_settings_show_files_that_could_not_be_secured(
+    make_rig: Callable[..., Rig], monkeypatch
+) -> None:
+    from cadai_core.daemon import _perms
+
+    monkeypatch.setattr(_perms, "_warnings", ["could not restrict daemon.json to the current user"])
+    rig = make_rig()
+    assert rig.client.get("/v1/settings").json()["warnings"] == _perms.warnings()
+    assert "warnings" not in rig.client.get("/v1/health").json()  # health stays minimal

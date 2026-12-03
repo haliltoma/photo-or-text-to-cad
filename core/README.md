@@ -166,7 +166,7 @@ Sandbox (`backends/sandbox.py`): her betik ayrı, öldürülebilir bir süreçte
   listelenemez; Seatbelt'teki "metadata evet, liste hayır" ile aynı). İşçi, ilk iş olarak bir **seccomp**
   süzgeci kurar (geri alınamaz): `fork/vfork/clone(thread olmayan)/execve/execveat/kill/unshare/setns/
   mount/pivot_root/ptrace` EPERM, `clone3` ENOSYS (glibc `clone`'a düşer, o da süzülür). İş parçacıkları
-  çalışır. Süzgeç x86-64 ve aarch64 içindir; başka mimaride kip yoktur. Kip, ilk kullanımda gerçek bir
+  çalışır. Süzgeç ayrıca x32 ABI'yi, `io_uring_*`, `bpf`, `userfaultfd`, `keyctl/add_key/request_key`, `perf_event_open`, `process_vm_*` çağrılarını reddeder. Süzgeç x86-64 ve aarch64 içindir; başka mimaride kip yoktur. **Kanıt:** işçi süzgeci kurunca çekirdeğin `Seccomp: 2` dediğini doğrular ve ebeveynin tek kullanımlık jetonunu bir işaret dosyasına yazar; ebeveyn işareti görmeden sonucu kabul etmez (`killed_for="seccomp"`). Özel işçi komutunda (`CADAI_WORKER_COMMAND`) aynısı geçerlidir ve ilk deneme koşusu onu da sınar. `bwrap` yalnızca `/usr/bin:/bin:/usr/local/bin` içinde aranır; başarısız deneme 60 sn sonra yeniden yapılır (kurunca yeniden başlatma gerekmez). Kip, ilk kullanımda gerçek bir
   deneme koşusuyla sınanır (`python -m cadai_core.backends.sandbox` sonucu yazar); bubblewrap yoksa ya da
   kullanıcı ad alanları kapalıysa (AppArmor `apparmor_restrict_unprivileged_userns`, Docker varsayılanı,
   `user.max_user_namespaces=0`) güçlü kip YOKTUR: neden ve kurulum ipucu (`apt install bubblewrap`)

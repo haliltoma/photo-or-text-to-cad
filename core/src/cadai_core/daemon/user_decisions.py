@@ -107,6 +107,13 @@ USER_ONLY: tuple[UserOnly, ...] = (
         "options", "PUT", "/v1/runs/{rid}/options", "always", "the run options", {"print": False}
     ),
     UserOnly(
+        "shutdown",
+        "POST",
+        "/v1/shutdown",
+        "always",
+        "stopping the daemon (the app does it when it takes the daemon over)",
+    ),
+    UserOnly(
         "slicer_update",
         "POST",
         "/v1/print/slicer/update",

@@ -15,8 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _seccomp_if_asked() -> None:
-    """A worker started through a custom command (packaged app) installs its own filter."""
-    if os.environ.get("CADAI_SECCOMP") == "1" and not os.environ.get("CADAI_SECCOMP_DONE"):
+    """A worker started through a custom command (packaged app) installs its own filter when
+    the bubblewrap sandbox asked for it (a one-time token in the environment). The default
+    command gets its filter from the shim, which has already consumed the token. If the filter
+    cannot be installed and confirmed, the process ends before any model code: the parent then
+    finds no marker and refuses the run."""
+    if os.environ.get("CADAI_SECCOMP_TOKEN"):
         from cadai_core.backends.sandbox import install_seccomp_filter
 
         install_seccomp_filter()
@@ -34,8 +38,7 @@ def _load(name: str):
 
 def main() -> int:
     sys.path.insert(0, HERE)
-    if "cadai_core" in sys.modules:  # imported as a package: custom command
-        _seccomp_if_asked()
+    _seccomp_if_asked()
     with open("job.json", encoding="utf-8") as f:
         job = json.load(f)
     task = job["task"]

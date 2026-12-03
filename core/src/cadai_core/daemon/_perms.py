@@ -10,10 +10,13 @@ so there is no window with the default ACL.
 
 from __future__ import annotations
 
+import logging
 import os
 import re
 import subprocess
 from pathlib import Path
+
+log = logging.getLogger("cadai_core.daemon")
 
 
 def _user() -> str:
@@ -22,9 +25,14 @@ def _user() -> str:
     return f"{domain}\\{name}" if domain and name else name
 
 
+def _icacls_exe() -> str:
+    """The system's own icacls, by full path (not whatever ``PATH`` finds first)."""
+    return os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "icacls.exe")
+
+
 def _icacls(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["icacls", *args],
+        [_icacls_exe(), *args],
         capture_output=True,
         text=True,
         timeout=30,
@@ -33,14 +41,38 @@ def _icacls(*args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def make_owner_only(path: str | Path) -> None:
-    """Best effort on Windows (a failure leaves the user-profile location as the only guard)."""
+_warnings: list[str] = []
+
+
+def warnings() -> list[str]:
+    """What could not be secured, for ``/v1/health`` and the settings document."""
+    return list(_warnings)
+
+
+def make_owner_only(path: str | Path) -> bool:
+    """True when the file is owner-only. On Windows a failure is logged, remembered in
+    :func:`warnings` and returned (the user-profile location is then the only guard)."""
     if os.name != "nt":
         os.chmod(path, 0o600)
-        return
+        return True
     user = _user()
-    if user:
-        _icacls(str(path), "/inheritance:r", "/grant:r", f"{user}:(F)")
+    problem = ""
+    if not user:
+        problem = "the user name is unknown"
+    else:
+        try:
+            r = _icacls(str(path), "/inheritance:r", "/grant:r", f"{user}:(F)")
+            if r.returncode != 0:
+                problem = f"icacls exited with {r.returncode}: {(r.stderr or r.stdout).strip()[:200]}"
+        except (OSError, subprocess.SubprocessError) as exc:
+            problem = f"icacls could not run: {exc}"
+    if problem:
+        msg = f"could not restrict {os.path.basename(str(path))} to the current user ({problem})"
+        log.warning(msg)
+        if msg not in _warnings:
+            _warnings.append(msg)
+        return False
+    return True
 
 
 def is_owner_only(path: str | Path) -> bool:

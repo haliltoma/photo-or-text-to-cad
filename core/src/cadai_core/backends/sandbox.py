@@ -34,8 +34,10 @@ stdout/stderr (tail kept), and the whole process group killed on any breach.
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import logging
 import os
+import secrets
 import shutil
 import signal
 import subprocess
@@ -52,6 +54,8 @@ from pathlib import Path
 from typing import Literal
 
 import psutil
+
+from cadai_core.backends.worker_cmd import WORKER_COMMAND_ENV, worker_command
 
 log = logging.getLogger(__name__)
 
@@ -396,6 +400,23 @@ def _count_children(procs: list[psutil.Process], wrapper_names: Sequence[str]) -
     return n - 1  # the script itself
 
 
+def _confine_suspended(proc: subprocess.Popen, job: object) -> None:
+    """Put the suspended child into its job, and only then let it run. If it cannot be put in
+    (no limits, no tree kill), it is killed without ever having run and the error goes up."""
+    from cadai_core.backends import _winjob
+
+    try:
+        _winjob.assign(job, proc)
+    except BaseException:
+        with contextlib.suppress(OSError, psutil.Error):
+            proc.kill()
+        with contextlib.suppress(subprocess.TimeoutExpired, OSError):
+            proc.wait(timeout=10)
+        _winjob.close(job)
+        raise
+    psutil.Process(proc.pid).resume()
+
+
 def _describe(procs: list[psutil.Process]) -> list[tuple[int, str, list[str]]]:
     out = []
     for p in procs:
@@ -441,10 +462,7 @@ def _supervise(
     if job is not None:
         from cadai_core.backends import _winjob
 
-        try:
-            _winjob.assign(job, proc)
-        finally:
-            psutil.Process(proc.pid).resume()
+        _confine_suspended(proc, job)
     out = _TailReader(proc.stdout, limits.max_output_bytes)
     err = _TailReader(proc.stderr, limits.max_output_bytes)
     out.start()
@@ -681,9 +699,15 @@ _SECCOMP_SHIM = r"""
 import ctypes, os, platform, runpy, struct, sys
 ARCH = {
     "x86_64": (0xC000003E, dict(fork=57, vfork=58, clone=56, execve=59, execveat=322, kill=62,
-        clone3=435, unshare=272, setns=308, mount=165, pivot_root=155, ptrace=101)),
+        clone3=435, unshare=272, setns=308, mount=165, pivot_root=155, ptrace=101,
+        io_uring_setup=425, io_uring_enter=426, io_uring_register=427, bpf=321,
+        userfaultfd=323, keyctl=250, add_key=248, request_key=249, perf_event_open=298,
+        process_vm_readv=310, process_vm_writev=311)),
     "aarch64": (0xC00000B7, dict(clone=220, execve=221, execveat=281, kill=129,
-        clone3=435, unshare=97, setns=268, mount=40, pivot_root=41, ptrace=117)),
+        clone3=435, unshare=97, setns=268, mount=40, pivot_root=41, ptrace=117,
+        io_uring_setup=425, io_uring_enter=426, io_uring_register=427, bpf=280,
+        userfaultfd=282, keyctl=219, add_key=217, request_key=218, perf_event_open=241,
+        process_vm_readv=270, process_vm_writev=271)),
 }
 m = platform.machine()
 if m not in ARCH:
@@ -696,9 +720,13 @@ KILL = 0x80000000
 def ins(code, k, jt=0, jf=0):
     return struct.pack("HBBI", code, jt, jf, k)
 LD, JEQ, JSET, RET = 0x20, 0x15, 0x45, 0x06
-prog = [ins(LD, 4), ins(JEQ, audit, 1, 0), ins(RET, KILL), ins(LD, 0)]
+# x32 ABI (x86-64 number space | 0x40000000) would slip past every number below: refuse it
+prog = [ins(LD, 4), ins(JEQ, audit, 1, 0), ins(RET, KILL), ins(LD, 0),
+        ins(0x35, 0x40000000, 0, 1), ins(RET, KILL)]
 for name in ("fork", "vfork", "execve", "execveat", "kill", "unshare", "setns", "mount",
-             "pivot_root", "ptrace"):
+             "pivot_root", "ptrace", "io_uring_setup", "io_uring_enter", "io_uring_register",
+             "bpf", "userfaultfd", "keyctl", "add_key", "request_key", "perf_event_open",
+             "process_vm_readv", "process_vm_writev"):
     if name in nr:
         prog += [ins(JEQ, nr[name], 0, 1), ins(RET, 0x00050000 | EPERM)]
 prog += [ins(JEQ, nr["clone3"], 0, 1), ins(RET, 0x00050000 | ENOSYS)]
@@ -712,6 +740,19 @@ libc = ctypes.CDLL(None, use_errno=True)
 if libc.prctl(38, 1, 0, 0, 0) != 0 or libc.prctl(22, 2, ctypes.byref(fp)) != 0:
     sys.stderr.write("seccomp-shim: cannot install filter, errno %d\n" % ctypes.get_errno())
     os._exit(98)
+# prove it to the parent: the kernel itself says the filter is active, and only then a marker
+# carrying the parent's one-time token is written (the token is removed from the environment so
+# the script cannot read it)
+token = os.environ.pop("CADAI_SECCOMP_TOKEN", "")
+try:
+    active = any(ln.split()[:2] == ["Seccomp:", "2"] for ln in open("/proc/self/status"))
+except OSError:
+    active = False
+if not active or not token:
+    sys.stderr.write("seccomp-shim: filter not confirmed active\n")
+    os._exit(99)
+with open(".seccomp_ok", "w") as _f:
+    _f.write(token)
 """
 
 _SECCOMP_RUN = """
@@ -721,9 +762,20 @@ runpy.run_path(script, run_name="__main__")
 """
 
 
+def seccomp_active() -> bool:
+    """Does the kernel report a seccomp filter on this process (``Seccomp: 2``)?"""
+    try:
+        with open("/proc/self/status", encoding="ascii", errors="replace") as f:
+            return any(ln.split()[:2] == ["Seccomp:", "2"] for ln in f)
+    except OSError:
+        return False
+
+
 def install_seccomp_filter() -> None:
     """For a packaged worker that is not the default Python command: install the same filter
-    in this process (Linux only; the bwrap sandbox asks for it with ``CADAI_SECCOMP=1``)."""
+    in this process, check that the kernel reports it, and leave the parent's marker. The bwrap
+    sandbox asks for it by putting a one-time ``CADAI_SECCOMP_TOKEN`` in the environment; the
+    parent refuses the result of a run that did not leave the marker."""
     exec(_SECCOMP_SHIM, {"__name__": "cadai_seccomp"})  # noqa: S102 - our own constant
 
 
@@ -743,6 +795,38 @@ class BwrapSandbox(Sandbox):
 
     def __init__(self, exe: str) -> None:
         self.exe = exe
+        self._local = threading.local()
+
+    def _token(self) -> str:
+        return getattr(self._local, "token", "")
+
+    def run(self, argv, *, cwd, write_dirs=(), read_dirs=(), limits=None, env=None):
+        """Like :meth:`Sandbox.run`, but the result is only accepted if the worker proved, in
+        this very run, that its seccomp filter was active before it touched untrusted code
+        (marker file with a one-time token). No proof means ``killed_for == "seccomp"``."""
+        cwd = Path(cwd).resolve()
+        token = secrets.token_hex(16)
+        marker = cwd / ".seccomp_ok"
+        marker.unlink(missing_ok=True)
+        self._local.token = token
+        try:
+            result = super().run(
+                argv, cwd=cwd, write_dirs=write_dirs, read_dirs=read_dirs, limits=limits, env=env
+            )
+        finally:
+            self._local.token = ""
+        try:
+            proven = marker.read_text(encoding="ascii") == token
+        except (OSError, ValueError):
+            proven = False
+        marker.unlink(missing_ok=True)
+        if not proven and result.killed_for is None:
+            result = dataclasses.replace(
+                result,
+                killed_for="seccomp",
+                stderr=(result.stderr + "\nthe seccomp filter was not confirmed active").strip(),
+            )
+        return result
 
     def _wrap(self, argv, writes, reads, cwd, limits):
         args = [
@@ -757,8 +841,8 @@ class BwrapSandbox(Sandbox):
             "--dev",
             "/dev",
             "--setenv",
-            "CADAI_SECCOMP",
-            "1",
+            "CADAI_SECCOMP_TOKEN",
+            self._token(),
         ]
         bound: list[str] = []
         for d in _LINUX_SYSTEM_DIRS:
@@ -818,46 +902,67 @@ class BwrapSandbox(Sandbox):
         return [*args, *argv]
 
 
-_bwrap_cache: dict[str, tuple[str | None, str]] = {}
+#: ``(result, expires_at)``: a working bwrap is remembered for good, a missing or broken one only
+#: for a minute, so installing it (or turning user namespaces on) needs no restart.
+_bwrap_cache: dict[str, tuple[tuple[str | None, str], float]] = {}
+BWRAP_RETRY_S = 60.0
+#: Where bubblewrap is looked for. Not ``PATH``: a program the daemon's environment could
+#: shadow must not become the thing that confines untrusted code.
+BWRAP_DIRS = "/usr/bin:/bin:/usr/local/bin"
 
 
 def _bwrap_probe() -> tuple[str | None, str]:
     """(path of a working bwrap, "") or (None, reason). Runs a real sandbox once and checks
-    that the namespaces came up and the seccomp shim blocks fork."""
-    if "r" in _bwrap_cache:
-        return _bwrap_cache["r"]
-    result: tuple[str | None, str]
-    exe = shutil.which("bwrap")
-    if sys.platform != "linux":
-        result = (None, f"bubblewrap is Linux only (this is {sys.platform})")
-    elif exe is None:
-        result = (None, "bubblewrap (bwrap) is not installed")
-    else:
-        with tempfile.TemporaryDirectory() as d:
-            scratch = Path(d).resolve()
-            (scratch / "p.py").write_text(
-                "import os\nprint('probe-ok')\n"
-                "try:\n    os.fork(); print('probe-fork-allowed')\n"
-                "except OSError:\n    print('probe-fork-blocked')\n",
-                encoding="utf-8",
-            )
-            try:
-                r = BwrapSandbox(exe).run(
-                    [sys.executable, "-I", "p.py"],
-                    cwd=scratch,
-                    limits=SandboxLimits(timeout_s=30, max_children=0),
-                )
-            except OSError as exc:
-                r = None
-                result = (None, f"bwrap could not be started: {exc}")
-            if r is not None:
-                if "probe-ok" in r.stdout and "probe-fork-blocked" in r.stdout:
-                    result = (exe, "")
-                else:
-                    tail = (r.stderr.strip() or r.stdout.strip() or "no output")[-300:]
-                    result = (None, f"bwrap is installed but does not work here: {tail}")
-    _bwrap_cache["r"] = result
+    that the namespaces came up, the seccomp filter is confirmed active and fork is blocked;
+    when a custom worker command is configured, that command is run through bwrap as well."""
+    hit = _bwrap_cache.get("r")
+    if hit is not None and time.monotonic() < hit[1]:
+        return hit[0]
+    result = _bwrap_probe_uncached()
+    _bwrap_cache["r"] = (result, float("inf") if result[0] else time.monotonic() + BWRAP_RETRY_S)
     return result
+
+
+def _bwrap_probe_uncached() -> tuple[str | None, str]:
+    exe = shutil.which("bwrap", path=BWRAP_DIRS)
+    if sys.platform != "linux":
+        return (None, f"bubblewrap is Linux only (this is {sys.platform})")
+    if exe is None:
+        return (None, "bubblewrap (bwrap) is not installed")
+    with tempfile.TemporaryDirectory() as d:
+        scratch = Path(d).resolve()
+        (scratch / "p.py").write_text(
+            "import os\nprint('probe-ok')\n"
+            "try:\n    os.fork(); print('probe-fork-allowed')\n"
+            "except OSError:\n    print('probe-fork-blocked')\n",
+            encoding="utf-8",
+        )
+        limits = SandboxLimits(timeout_s=30, max_children=0)
+        try:
+            r = BwrapSandbox(exe).run(
+                [sys.executable, "-I", "p.py"], cwd=scratch, limits=limits
+            )
+        except OSError as exc:
+            return (None, f"bwrap could not be started: {exc}")
+        if not ("probe-ok" in r.stdout and "probe-fork-blocked" in r.stdout):
+            tail = (r.stderr.strip() or r.stdout.strip() or "no output")[-300:]
+            return (None, f"bwrap is installed but does not work here: {tail}")
+        if os.environ.get(WORKER_COMMAND_ENV):
+            # the packaged worker must install and prove its own filter: run it on a job it
+            # rejects; what matters is the marker, not the result
+            custom = scratch / "custom"
+            custom.mkdir()
+            (custom / "job.json").write_text('{"task": "probe"}', encoding="utf-8")
+            try:
+                argv = worker_command()
+                rc = BwrapSandbox(exe).run(
+                    argv, cwd=custom, read_dirs=[Path(argv[0]).resolve().parent], limits=limits
+                )
+            except (OSError, ValueError) as exc:
+                return (None, f"the configured worker command cannot be probed: {exc}")
+            if rc.killed_for == "seccomp":
+                return (None, "the configured worker command does not install the seccomp filter")
+    return (exe, "")
 
 
 # --------------------------------------------------------------------------- selection

@@ -37,6 +37,7 @@ from cadai_core.contracts import (
     Run,
     StationId,
 )
+from cadai_core.daemon._perms import warnings as perms_warnings
 from cadai_core.daemon._version import __version__
 from cadai_core.daemon.activity import DEFAULT_CLIENT_TTL, Activity
 from cadai_core.daemon.allowed_folders import AllowedFolders
@@ -268,6 +269,8 @@ class Daemon:
         self.decision_key = new_decision_key()
         self.decision_key_mode = DEFAULT_KEY_MODE
         self.allowed_folders = allowed_folders or AllowedFolders(store.root)
+        #: Set by the process that runs the server (``daemon/__main__``): ends it gracefully.
+        self.on_shutdown: Callable[[], None] | None = None
 
     def require_user(
         self, request: Request, key: str, *, triggered: bool = True, detail: str = ""
@@ -619,6 +622,7 @@ def create_app(
                 "hint": st.hint_tr or None,
                 "limited_warning": LIMITED_WARNING_TR,
             },
+            "warnings": perms_warnings(),
         }
 
     async def get_settings(request: Request) -> Response:
@@ -662,6 +666,17 @@ def create_app(
         except InputRejected as exc:
             raise invalid_request(exc.message, exc.hint) from None
         return JSONResponse(await d.io(_folders_body))
+
+    async def shutdown(request: Request) -> Response:
+        """The polite stop request for platforms without a usable SIGTERM (Windows: SIGTERM is
+        TerminateProcess). Token, Host and Origin checks as everywhere; the user's decision
+        (MCP: 403; with the decision key required, the key). Answers first, stops 0.3 s later."""
+        d.require_user(request, "shutdown")
+        stop = d.on_shutdown
+        if stop is None:
+            raise conflict("this daemon cannot stop itself through the API")
+        asyncio.get_running_loop().call_later(0.3, stop)
+        return JSONResponse({"stopping": True}, status_code=202)
 
     # ---- inputs
 
@@ -953,6 +968,7 @@ def create_app(
         Route("/v1/clients", list_clients),
         Route("/v1/settings", get_settings),
         Route("/v1/settings", put_settings, methods=["PUT"]),
+        Route("/v1/shutdown", shutdown, methods=["POST"]),
         Route("/v1/settings/allowed-folders", get_allowed_folders),
         Route("/v1/settings/allowed-folders", put_allowed_folders, methods=["PUT"]),
         Route("/v1/projects", list_projects),

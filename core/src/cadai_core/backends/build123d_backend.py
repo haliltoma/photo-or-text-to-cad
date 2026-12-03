@@ -583,6 +583,11 @@ class Build123dBackend(GeometryBackend):
             return f"build timed out after {timeout_s:g}s and was killed"
         if run.killed_for == "memory":
             return f"build exceeded the memory limit (peak {run.peak_rss_mb:.0f} MB) and was killed"
+        if run.killed_for == "seccomp":
+            return (
+                "the sandbox could not confirm its seccomp filter was active, so the run was "
+                "refused and its result discarded"
+            )
         if run.killed_for == "processes":
             return "script tried to start child processes and was killed"
         if run.killed_for == "disk":

@@ -16,7 +16,8 @@ packaged binary the ``--worker`` sub-command is simply::
 
 ``argv[0]`` must be an absolute path to an executable; its directory is made readable inside
 the sandbox. On Linux the sandbox asks the worker to install its own seccomp filter (it sets
-``CADAI_SECCOMP=1``; ``_worker.main`` honours it), because the in-sandbox Python shim only
+a one-time ``CADAI_SECCOMP_TOKEN``; ``_worker.main`` installs the filter, checks that the kernel
+reports it and leaves a marker the parent requires, otherwise the run is refused), because the in-sandbox Python shim only
 exists for the default command.
 """
 

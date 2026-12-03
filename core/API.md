@@ -429,3 +429,14 @@ ANALYSIS no longer lets a summary promise what nothing measures:
   only offered when `sandbox.strong` is false), and a persistent banner with `limited_warning` while it is
   on and on every delivery report view (`delivery.json` `sandbox.warning`).
 - Worker command for packaged apps: `CADAI_WORKER_COMMAND` (see `README.md`, "İşçi komutu").
+
+### Review follow-ups (5.2)
+
+- `POST /v1/shutdown` (token, Host, Origin as always): the polite stop request for platforms where
+  `SIGTERM` is `TerminateProcess` (Windows). A user decision: `X-Cadai-Client: mcp` is `403`; with
+  `--decision-key required` the key is needed. `202 {"stopping": true}`, the daemon exits 0.3 s later
+  (gate file removed as on any clean exit). `409` if the process cannot stop itself (embedded use).
+- `GET /v1/settings` adds `"warnings": [string]`: files that could not be made owner-only (Windows
+  `icacls` failed). `/v1/health` stays minimal (no warnings there).
+- Previews of pictures and meshes carry `"sandbox": "weak"` and `"sandbox_warning"` (the Turkish
+  limited-mode text) when the workers ran in limited mode.

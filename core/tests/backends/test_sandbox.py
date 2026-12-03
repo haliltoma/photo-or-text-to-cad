@@ -550,7 +550,6 @@ def test_environment_is_not_leaked(monkeypatch, tmp_path, mode):
         "JOBLIB_MULTIPROCESSING",
         "__CF_USER_TEXT_ENCODING",
         "LC_CTYPE",
-        "CADAI_SECCOMP",  # bubblewrap asks the worker to install its seccomp filter
         "PWD",  # bubblewrap sets it from --chdir (the scratch dir)
     }
 
@@ -758,7 +757,7 @@ def test_linux_hints_say_what_to_install_and_what_to_check():
 
 
 def test_the_probe_reports_why_when_bubblewrap_is_missing(monkeypatch):
-    monkeypatch.setattr(sbmod.shutil, "which", lambda name: None)
+    monkeypatch.setattr(sbmod.shutil, "which", lambda name, path=None: None)
     monkeypatch.setattr(sbmod, "_bwrap_cache", {})
     monkeypatch.setattr(sbmod.sys, "platform", "linux")
     exe, reason = sbmod._bwrap_probe()
@@ -783,3 +782,133 @@ def test_the_windows_platform_probe_is_not_counted_as_a_child(monkeypatch):
     console = P("conhost.exe", ["conhost.exe", "0x4"])
     assert sbmod._count_children([root, probe, console], ("conhost.exe",)) == 0
     assert sbmod._count_children([root, probe, other], ("conhost.exe",)) == 1
+
+
+def test_bubblewrap_is_looked_for_in_system_directories_only(monkeypatch):
+    seen = {}
+
+    def which(name, path=None):
+        seen["path"] = path
+
+    monkeypatch.setattr(sbmod.shutil, "which", which)
+    monkeypatch.setattr(sbmod, "_bwrap_cache", {})
+    monkeypatch.setattr(sbmod.sys, "platform", "linux")
+    sbmod._bwrap_probe()
+    assert seen["path"] == sbmod.BWRAP_DIRS == "/usr/bin:/bin:/usr/local/bin"
+
+
+def test_a_failed_probe_is_retried_after_a_minute_a_good_one_is_kept(monkeypatch):
+    calls = []
+
+    def fake():
+        calls.append(1)
+        return (None, "not installed") if len(calls) == 1 else ("/usr/bin/bwrap", "")
+
+    monkeypatch.setattr(sbmod, "_bwrap_probe_uncached", fake)
+    monkeypatch.setattr(sbmod, "_bwrap_cache", {})
+    now = [1000.0]
+    monkeypatch.setattr(sbmod.time, "monotonic", lambda: now[0])
+    assert sbmod._bwrap_probe()[0] is None and sbmod._bwrap_probe()[0] is None
+    assert len(calls) == 1  # inside the minute: no second probe
+    now[0] += sbmod.BWRAP_RETRY_S + 1  # the user installed bubblewrap meanwhile
+    assert sbmod._bwrap_probe()[0] == "/usr/bin/bwrap" and len(calls) == 2
+    now[0] += 10_000
+    assert sbmod._bwrap_probe()[0] == "/usr/bin/bwrap" and len(calls) == 2  # kept for good
+
+
+def test_a_run_without_the_seccomp_proof_is_refused(tmp_path):
+    """The worker must prove its filter was active; a wrapper that never installs one (here:
+    no shim at all) gives no marker, and the result is not accepted."""
+
+    class NoFilter(sbmod.BwrapSandbox):
+        def _wrap(self, argv, writes, reads, cwd, limits):
+            return list(argv)  # no bwrap, no shim: nothing writes the marker
+
+    (tmp_path / "s.py").write_text("print('ran')\n")
+    r = NoFilter("/nonexistent").run([sys.executable, "-I", "s.py"], cwd=tmp_path)
+    assert r.killed_for == "seccomp" and not r.ok and "not confirmed" in r.stderr
+
+
+def test_a_forged_or_stale_marker_does_not_count(tmp_path):
+    class Forger(sbmod.BwrapSandbox):
+        def _wrap(self, argv, writes, reads, cwd, limits):
+            (Path(cwd) / ".seccomp_ok").write_text("a-guess")
+            return list(argv)
+
+    (tmp_path / "s.py").write_text("print('ran')\n")
+    (tmp_path / ".seccomp_ok").write_text("stale")
+    r = Forger("/nonexistent").run([sys.executable, "-I", "s.py"], cwd=tmp_path)
+    assert r.killed_for == "seccomp"
+    assert not (tmp_path / ".seccomp_ok").exists()
+
+
+def test_a_job_object_failure_kills_the_child_before_it_ever_runs(monkeypatch):
+    from cadai_core.backends import _winjob
+
+    events = []
+
+    class FakeProc:
+        pid = 123
+
+        def kill(self):
+            events.append("kill")
+
+        def wait(self, timeout=None):
+            events.append("wait")
+
+    def boom(job, proc):
+        raise OSError("AssignProcessToJobObject failed")
+
+    class NoResume:
+        def __init__(self, pid):
+            pass
+
+        def resume(self):
+            events.append("RESUMED")
+
+    monkeypatch.setattr(_winjob, "assign", boom)
+    monkeypatch.setattr(_winjob, "close", lambda job: events.append("close"))
+    monkeypatch.setattr(sbmod.psutil, "Process", NoResume)
+    with pytest.raises(OSError, match="AssignProcessToJobObject"):
+        sbmod._confine_suspended(FakeProc(), object())
+    assert "RESUMED" not in events and events[0] == "kill"
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="seccomp")
+@requires_kernel_sandbox
+def test_the_seccomp_filter_refuses_the_dangerous_kernel_interfaces(sandbox, tmp_path):
+    r = run_py(
+        sandbox,
+        """
+        import ctypes, platform
+        NR = {
+            "x86_64": dict(io_uring_setup=425, bpf=321, userfaultfd=323, keyctl=250,
+                           add_key=248, perf_event_open=298, process_vm_readv=310,
+                           ptrace=101, unshare=272, mount=165),
+            "aarch64": dict(io_uring_setup=425, bpf=280, userfaultfd=282, keyctl=219,
+                            add_key=217, perf_event_open=241, process_vm_readv=270,
+                            ptrace=117, unshare=97, mount=40),
+        }[platform.machine()]
+        libc = ctypes.CDLL(None, use_errno=True)
+        for name, nr in NR.items():
+            rc = libc.syscall(nr, 0, 0, 0, 0, 0, 0)
+            print(name, rc, ctypes.get_errno())
+        # the filter itself is what the kernel reports
+        print([ln for ln in open("/proc/self/status") if ln.startswith("Seccomp:")][0].strip())
+        """,
+        tmp_path / "w",
+    )
+    lines = r.stdout.splitlines()
+    assert lines[-1] == "Seccomp:\t2", r.stdout
+    assert all(ln.split()[1:] == ["-1", "1"] for ln in lines[:-1]), r.stdout  # EPERM, not run
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="seccomp")
+@requires_kernel_sandbox
+def test_the_marker_and_token_are_not_visible_to_the_script(sandbox, tmp_path):
+    r = run_py(
+        sandbox,
+        "import os\nprint(sorted(k for k in os.environ if 'SECCOMP' in k))\n",
+        tmp_path / "w",
+    )
+    assert r.ok and r.stdout.strip() == "[]"

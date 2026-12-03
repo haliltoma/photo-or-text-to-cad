@@ -24,6 +24,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from cadai_core.backends.sandbox import LIMITED_WARNING_TR
 from cadai_core.contracts import Artifact, ArtifactKind
 from cadai_core.daemon.input_policy import _image_matches, secret_in_text
 
@@ -126,7 +127,15 @@ class Previewer:
                 f"the file is not a {suffix.lstrip('.')} picture (its content says otherwise)",
                 "ask the user for a real PNG or JPEG file",
             )
-        return {"kind": "image", **self._sandboxed_image(path)}
+        return {"kind": "image", **self._sandboxed_image(path), **self._sandbox_note()}
+
+    def _sandbox_note(self) -> dict[str, Any]:
+        """Pictures and meshes are opened by sandbox workers; in limited mode the answer says
+        so, in the user's words (the same warning every report carries)."""
+        sandbox = getattr(self.backend(), "sandbox", None)
+        if getattr(getattr(sandbox, "mode", None), "value", None) == "weak":
+            return {"sandbox": "weak", "sandbox_warning": LIMITED_WARNING_TR}
+        return {}
 
     def _sandboxed_image(self, path: Path) -> dict[str, Any]:
         from cadai_core.backends.build123d_backend import BackendError
@@ -193,6 +202,7 @@ class Previewer:
             "data": data,
             "width": w,
             "height": h,
+            **self._sandbox_note(),
         }
 
 
