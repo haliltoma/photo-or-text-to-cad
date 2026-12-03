@@ -90,7 +90,7 @@ def test_platform_table_is_complete_and_only_mac_is_marked_tested():
         "linux-x64",
         "linux-aarch64",
     }
-    assert PLATFORMS_TESTED == {"mac-universal"}
+    assert PLATFORMS_TESTED == {"mac-universal", "win-x64", "linux-x64"}
     assert platform_key("Darwin", "arm64") == "mac-universal"
     assert platform_key("Windows", "AMD64") == "win-x64"
     assert platform_key("Windows", "ARM64") == "win-arm64"

@@ -25,8 +25,8 @@ class AssetRule:
 
 
 # Platform -> asset naming, observed on v2.5.3. Data, not logic: a renamed asset is a one-line
-# change. Only "mac-universal" has been exercised on a real machine; the rest are matched in
-# unit tests against release-list fixtures and are NOT tested end to end.
+# change. The platforms in PLATFORMS_TESTED were exercised on real machines; the rest are matched in
+# unit tests against release-list fixtures; see PLATFORMS_TESTED for the ones run for real.
 ASSET_RULES: dict[str, tuple[AssetRule, ...]] = {
     "mac-universal": (AssetRule("dmg", r"^OrcaSlicer_Mac_universal_V[\d.]+\.dmg$"),),
     "win-x64": (
@@ -51,7 +51,9 @@ ASSET_RULES: dict[str, tuple[AssetRule, ...]] = {
     ),
 }
 #: Platforms on which install + smoke have been run for real.
-PLATFORMS_TESTED = frozenset({"mac-universal"})
+#: mac: developer machine; win-x64 (portable zip) and linux-x64 (AppImage, needs glibc 2.38+)
+#: on GitHub Actions runners (CI slicer layer: install, smoke test with three vendors, slicing).
+PLATFORMS_TESTED = frozenset({"mac-universal", "win-x64", "linux-x64"})
 
 
 @dataclass(frozen=True)
