@@ -14,22 +14,42 @@ import traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def _seccomp_if_asked() -> None:
+    """A worker started through a custom command (packaged app) installs its own filter."""
+    if os.environ.get("CADAI_SECCOMP") == "1" and not os.environ.get("CADAI_SECCOMP_DONE"):
+        from cadai_core.backends.sandbox import install_seccomp_filter
+
+        install_seccomp_filter()
+
+
+def _load(name: str):
+    """``_w_*`` as flat modules (``python -I _worker.py``) or from the package (packaged app)."""
+    import importlib
+
+    try:
+        return importlib.import_module(name)
+    except ImportError:
+        return importlib.import_module(f"cadai_core.backends.{name}")
+
+
 def main() -> int:
     sys.path.insert(0, HERE)
+    if "cadai_core" in sys.modules:  # imported as a package: custom command
+        _seccomp_if_asked()
     with open("job.json", encoding="utf-8") as f:
         job = json.load(f)
     task = job["task"]
     try:
         if task == "run_model":
-            import _w_run as mod
+            mod = _load("_w_run")
         elif task in ("analyze", "measure", "features", "to_glb"):
-            import _w_analyze as mod
+            mod = _load("_w_analyze")
         elif task == "clean_mesh":
-            import _w_clean as mod
+            mod = _load("_w_clean")
         elif task == "render":
-            import _w_render as mod
+            mod = _load("_w_render")
         elif task == "image_preview":
-            import _w_image as mod
+            mod = _load("_w_image")
         else:
             raise ValueError(f"unknown task {task!r}")
         result = mod.run(job)

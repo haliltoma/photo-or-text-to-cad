@@ -353,6 +353,10 @@ def copy_input_file(
     or that grew past the limit since it was checked is refused. Returns the bytes copied."""
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
+        if os.name == "nt":  # no O_NOFOLLOW there: refuse symlinks, junctions, any reparse point
+            st = os.lstat(source)
+            if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & 0x400:
+                raise OSError("link")
         fd = os.open(source, flags)
     except OSError:
         raise InputRejected("invalid path: the file cannot be read",

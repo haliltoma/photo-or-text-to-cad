@@ -183,6 +183,8 @@ async def test_rerun_after_unseen_draws_new_views_and_asks_again(connect: Connec
         )
         await say(mcp, "line", action="advance", run_id=rid)
         state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45)
+        while state.data["status"] == "running":  # a slow machine: keep waiting
+            state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45)
         assert state.data["status"] == "waiting_agent", state.text
         assert state.data["blocking"]["work"][0]["id"] == "visual_followup"
         for station in ("visual_verify", "build"):

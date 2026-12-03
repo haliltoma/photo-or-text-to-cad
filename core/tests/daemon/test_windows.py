@@ -23,6 +23,8 @@ from cadai_core.daemon import __main__ as daemon_main
 from cadai_core.daemon import gate
 from cadai_core.mcp import daemon_link
 
+from .test_process import pids_of
+
 
 @pytest.fixture
 def windows(monkeypatch: pytest.MonkeyPatch) -> list[tuple[int, int]]:
@@ -79,7 +81,8 @@ def test_the_gate_file_is_written_without_fchmod(
 def test_the_mcp_link_detaches_the_daemon_without_posix_sessions(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    assert daemon_link._detached() == {"start_new_session": True}
+    if sys.platform != "win32":
+        assert daemon_link._detached() == {"start_new_session": True}
     monkeypatch.setattr(sys, "platform", "win32")
     flags = daemon_link._detached()["creationflags"]
     assert flags & 0x00000008 and flags & 0x00000200  # DETACHED_PROCESS | NEW_PROCESS_GROUP
@@ -126,6 +129,10 @@ def test_sigbreak_is_handled_where_it_exists(monkeypatch: pytest.MonkeyPatch) ->
     assert 21 in seen
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="the Windows event loop has no add_signal_handler and os.kill(SIGTERM) kills the test run",
+)
 def test_a_loop_with_signal_support_uses_it_and_removes_the_handlers() -> None:
     async def scenario() -> None:
         loop = asyncio.get_running_loop()
@@ -140,6 +147,9 @@ def test_a_loop_with_signal_support_uses_it_and_removes_the_handlers() -> None:
     asyncio.run(scenario())
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32", reason="forces the Windows situation on a Unix loop; see the next test"
+)
 def test_the_daemon_shuts_down_cleanly_when_the_loop_cannot_handle_signals(
     tmp_path: Path,
 ) -> None:
@@ -157,10 +167,31 @@ def test_the_daemon_shuts_down_cleanly_when_the_loop_cannot_handle_signals(
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
         line = proc.stdout.readline()
-        assert json.loads(line)["pid"] == proc.pid
+        assert json.loads(line)["pid"] in pids_of(proc)
         proc.send_signal(signal.SIGINT)
         assert proc.wait(timeout=15) == 0, proc.stderr.read()
     finally:
         if proc.poll() is None:
             proc.kill()
     assert not (tmp_path / "data" / "daemon.json").exists()  # cleaned up like a normal exit
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Ctrl+Break is the Windows stop request")
+def test_ctrl_break_stops_the_real_daemon_cleanly_on_windows(tmp_path: Path) -> None:
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "cadai_core.daemon", "--data-dir", str(tmp_path / "data")],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
+    )
+    try:
+        line = proc.stdout.readline()
+        assert json.loads(line)["pid"] in pids_of(proc)
+        proc.send_signal(signal.CTRL_BREAK_EVENT)
+        assert proc.wait(timeout=20) == 0, proc.stderr.read()
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+    assert not (tmp_path / "data" / "daemon.json").exists()

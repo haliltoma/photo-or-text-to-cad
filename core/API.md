@@ -403,3 +403,29 @@ ANALYSIS no longer lets a summary promise what nothing measures:
 - VISUAL_VERIFY: an item "unseen" twice drops to optional only when the numeric gate really
   measured that feature (a passed `hole.<id>.*`, `slot.<id>.*`, point, section or wall check);
   otherwise it stays a required check and the decision goes to the user.
+
+## Additions (phase 5.2: Linux and Windows, sandbox policy)
+
+### Sandbox policy (`GET` / `PUT /v1/settings`)
+
+- `GET /v1/settings` now answers
+  `{"human_decisions": ..., "sandbox_policy": "strong_only" | "allow_limited", "sandbox": {...}}` with
+  `sandbox = {"platform", "strong": bool, "strong_mode": "seatbelt" | "bwrap" | null, "reason": str | null,
+  "hint": str | null (Turkish, what the user can do), "limited_warning": str (Turkish, the exact text
+  every limited-mode report carries)}`.
+- `PUT /v1/settings` takes `human_decisions` and/or `sandbox_policy` (at least one; unknown fields and
+  values are `400`). `sandbox_policy` is the USER's: a request with `X-Cadai-Client: mcp` is `403`,
+  exactly like `human_decisions`. The value is saved to `<data dir>/settings.json` and applies to the next
+  model run of every backend that does not fix its own policy.
+- Default `strong_only`: where no strong sandbox exists (Windows; Linux without a working bubblewrap;
+  macOS without `sandbox-exec`) the BUILD station cannot run model code and says why (`build.ok`
+  message carries the install hint). `allow_limited` runs the model code with process limits only (no
+  file or network isolation). Then the BUILD station's `build.sandbox` check is `not_checked`,
+  `required: false`, `actual: "weak"`, message = `limited_warning`; `delivery.json` has
+  `sandbox: {"mode", "limited": bool, "warning": str | null}` and `delivery.md` starts with
+  `**UYARI: ...**`.
+- App changes needed (outside `core/`): a settings switch "Sınırlı kip" bound to `sandbox_policy`
+  (off by default, shown with `sandbox.hint` and a confirmation that repeats `sandbox.limited_warning`;
+  only offered when `sandbox.strong` is false), and a persistent banner with `limited_warning` while it is
+  on and on every delivery report view (`delivery.json` `sandbox.warning`).
+- Worker command for packaged apps: `CADAI_WORKER_COMMAND` (see `README.md`, "İşçi komutu").

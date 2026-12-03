@@ -103,7 +103,7 @@ Görevler `docs/roadmap.md` Faz 4'te. 4.4 (uzak işçi) kullanıcının NVIDIA s
 |---|---|---|---|---|
 | 5.0 | Depo: kişisel yollar ve üçüncü taraf örnek dosyalar ayıklandı, README, ilk commit, GitHub'a gönderim | ana oturum | ✅ | https://github.com/haliltoma/photo-or-text-to-cad (public, `main`) |
 | 5.1 | Paketleme ve yayın hattı: gömülü çekirdek, macOS/Windows/Linux paketleri, `release.yml`, ön sürüm | devops · Sonnet | 🔄 | dal `release-pipeline` |
-| 5.2 | Çekirdeğin Linux/Windows uyumluluğu: Linux sandbox (bubblewrap), Windows sınırlı kip + açık kullanıcı seçimi, platform hataları, `ci.yml` | developer · Sonnet | 🔄 | dal `cross-platform` |
+| 5.2 | Çekirdeğin Linux/Windows uyumluluğu: Linux sandbox (bubblewrap), Windows sınırlı kip + açık kullanıcı seçimi, platform hataları, `ci.yml` | developer · Sonnet | 🔄 PR #3 | dal `cross-platform`; ayrıntı PR açıklamasında |
 
 Diğer görevler `docs/roadmap.md` Faz 5'te.
 
@@ -113,5 +113,5 @@ Diğer görevler `docs/roadmap.md` Faz 5'te.
 |---|---|---|
 | NVIDIA sunucu bağlantısı | kullanıcı | Faz 4.4'te gerekecek |
 | Commit | ana oturum | Kullanıcı onayı bekliyor; onaylanırsa her faz kapanışında bir commit |
-| Windows ve Linux doğrulaması | — | Faz 5'e kadar hiçbir şey denenmedi |
+| Windows ve Linux doğrulaması | 5.2 | CI'da yapıldı (PR #3); Windows'ta güçlü sandbox yok (AppContainer sonraki iş); arayüzde `sandbox_policy` anahtarı gerekli |
 | Kıyaslama referansları build123d ile üretildi | — | build123d koluna küçük avantaj olasılığı |

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -63,8 +64,12 @@ _GEOMETRY_FILES = {
     "mcp/test_print_flow.py",
     "daemon/test_real_line.py",
     "daemon/test_preview.py",
+    "mcp/test_guides.py",
+    "mcp/test_input_view.py",
+    "stations/test_registry.py",
+    "stations/test_numeric_station.py",
 }
-_SLICER_FIXTURES = {"real_manager", "library"}
+_SLICER_FIXTURES = {"real_manager"}  # everything that installs / runs a real OrcaSlicer
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -78,11 +83,27 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     for item in items:
         rel = Path(str(item.path)).relative_to(root).as_posix()
         top = rel.split("/")[0]
-        if top == "slicer" and (
-            item.get_closest_marker("slow") or _SLICER_FIXTURES & set(item.fixturenames)
+        if (top == "slicer" and item.get_closest_marker("slow")) or (
+            _SLICER_FIXTURES & set(item.fixturenames)
         ):
             item.add_marker(pytest.mark.slicer)
         elif top in _GEOMETRY_DIRS or rel in _GEOMETRY_FILES:
             item.add_marker(pytest.mark.geometry)
         else:
             item.add_marker(pytest.mark.fast)
+
+
+no_fifo = pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no named pipes on this platform")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _ci_limited_sandbox_where_no_strong_one_exists():
+    """Windows has no strong sandbox. CI sets ``CADAI_CI_ALLOW_LIMITED=1`` there so the
+    geometry layer can still exercise the real build123d line in limited mode (the Job Object
+    sandbox). This is a test harness switch only: the product's switch is the user's setting."""
+    from cadai_core.backends import sandbox as sbmod
+
+    if os.environ.get("CADAI_CI_ALLOW_LIMITED") == "1":
+        sbmod.set_sandbox_policy("allow_limited")
+    yield
+    sbmod.set_sandbox_policy("strong_only")

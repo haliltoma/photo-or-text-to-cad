@@ -23,6 +23,7 @@ from pathlib import Path, PurePosixPath
 
 import cadai_core.stations._text_p as TP
 import cadai_core.stations._text_y as T
+from cadai_core.backends.sandbox import LIMITED_WARNING_TR
 from cadai_core.brief import DesignBrief
 from cadai_core.contracts import (
     ADVANCING,
@@ -204,6 +205,7 @@ class DeliverStation(Station):
             "stations": stations,
             "features_exhaustive": brief.expectations.features_exhaustive,
             "unlisted_features": unlisted_features(ctx.run),
+            "sandbox": self._sandbox_note(ctx),
             "print": print_state["report"],
             "ok": gate.passed,
         }
@@ -409,6 +411,25 @@ class DeliverStation(Station):
     # ------------------------------------------------------------------ report
 
     @staticmethod
+    def _sandbox_note(ctx: StationContext) -> dict:
+        """Which isolation the model code ran in; limited mode gets its warning here too."""
+        latest = ctx.run.station(StationId.BUILD).latest
+        check = next(
+            (
+                c
+                for c in (latest.gate.checks if latest and latest.gate else ())
+                if c.id == "build.sandbox"
+            ),
+            None,
+        )
+        mode = check.actual if check is not None else None
+        return {
+            "mode": mode,
+            "limited": mode == "weak",
+            "warning": LIMITED_WARNING_TR if mode == "weak" else None,
+        }
+
+    @staticmethod
     def _station_notes(ctx: StationContext) -> list[dict]:
         notes = []
         for sid in STATION_ORDER:
@@ -436,6 +457,8 @@ class DeliverStation(Station):
     @staticmethod
     def _markdown(brief: DesignBrief, built: BuiltModel, data: dict) -> str:
         lines = [f"# Teslim raporu: {brief.title}", "", brief.summary, ""]
+        if data["sandbox"]["warning"]:
+            lines += [f"**UYARI: {data['sandbox']['warning']}**", ""]
         lines += ["## Teslim edilen dosyalar", "", "| Dosya | Boyut | SHA-256 |", "|---|---|---|"]
         for f in data["files"]:
             lines.append(

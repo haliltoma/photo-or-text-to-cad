@@ -11,6 +11,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
@@ -54,7 +55,7 @@ class Http:
         meta: dict[str, Any] | None = None
         if body_p.exists() and meta_p.exists():
             try:
-                meta = json.loads(meta_p.read_text())
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
             except ValueError:
                 meta = None
         if meta and (self.offline or time.time() - meta["fetched_at"] < max_age_s):
@@ -62,6 +63,11 @@ class Http:
         if self.offline:
             raise NetworkUnavailable(f"çevrimdışı ve önbellekte yok: {url}")
         headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json, */*"}
+        # Shared CI runners hit GitHub's anonymous rate limit (HTTP 403): an optional token,
+        # sent to api.github.com only (never to a download host or redirect target).
+        token = os.environ.get("GITHUB_TOKEN")
+        if token and urllib.parse.urlsplit(url).hostname == "api.github.com":
+            headers["Authorization"] = f"Bearer {token}"
         if meta and meta.get("etag"):
             headers["If-None-Match"] = meta["etag"]
         try:

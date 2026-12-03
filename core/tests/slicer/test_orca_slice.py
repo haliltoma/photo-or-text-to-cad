@@ -227,3 +227,15 @@ def test_user_profiles_slice_like_system_profiles(real_manager, library, cube_st
         res.report.effective["layer_height"] == 0.12 and res.report.layers == 166
     )  # 20 / 0.12 = 166.7 layers, the last partial one is dropped
     assert b.verify(req, res) == ()
+
+
+def test_a_very_deep_output_folder_still_slices(backend, cube_stl, tmp_path):
+    """Windows' 260-character path limit: OrcaSlicer is not long-path aware, so the backend
+    works in a short folder and copies the results back (a plain no-op elsewhere)."""
+    deep = tmp_path
+    for _ in range(9):
+        deep = deep / ("a_rather_long_folder_name_" + "x" * 12)
+    res = backend.slice(request(cube_stl), deep / "out")
+    assert res.ok, res.error
+    assert Path(res.gcode).is_file() and Path(res.gcode).parent == deep / "out"
+    assert res.project_3mf and Path(res.project_3mf).is_file()

@@ -143,7 +143,7 @@ starts a daemon.
 - `build` istisna fırlatmaz: `ok=False`, kısaltılmış `error` ve betikteki `error_line` döner.
 - `mesh_watertight` gerçek STL üzerinde sınanır (küre kutbundaki sıfır alanlı üçgen de "açık" sayılır).
 
-Sandbox (`backends/sandbox.py`): her betik ayrı, öldürülebilir bir süreçte çalışır (süreç grubu SIGKILL).
+Sandbox (`backends/sandbox.py`): her betik ayrı, öldürülebilir bir süreçte çalışır (POSIX'te süreç grubu SIGKILL, Windows'ta Job Object sonlandırma).
 
 - `seatbelt` (macOS, `sandbox-exec`): ağ yok, fork/exec yok, yalnızca çıktı/scratch klasörüne yazma,
   başka sürece sinyal yok, `sysctl` ile süreç ortamı okunamaz, POSIX shm adlarının hiçbiri açık değil.
@@ -158,18 +158,71 @@ Sandbox (`backends/sandbox.py`): her betik ayrı, öldürülebilir bir süreçte
   sistem kütüphaneleri; kullanıcı verisi içermez. (5) `/Library/Apple`, `/private/var/db/dyld`,
   `/private/var/db/timezone`, `/private/etc/localtime`, `/usr/share/icu`: platform verisi. (6) Python
   kurulum kökü ve venv tümüyle okunabilir (alt dizin düzeyinde daraltmak, paket yükleme düzenini bozar).
-- `weak` (Linux/Windows, henüz çekirdek yalıtımı yok): yalnızca süreç sınırları. Ağ/dosya/süreç
-  erişimini ENGELLEMEZ. **Varsayılan olarak çalıştırılmaz:** `Build123dBackend()` güçlü sandbox bulamazsa
-  kurulur ama `build` hiçbir şey çalıştırmadan `ok=False` (açıklayıcı `error`) döner, diğer yöntemler
-  `BackendError` fırlatır. Zayıf kip yalnızca `Build123dBackend(allow_weak_sandbox=True)` ile açılır; her
-  `BuildResult.stdout_tail` yine `[sandbox=weak]` ile başlar ve günlüğe uyarı yazılır.
-  (`require_strong_sandbox` kurucu parametresi geriye uyum için durur, varsayılanı `True`; tek başına
-  `False` artık `ValueError` verir.)
+- `bwrap` (Linux, bubblewrap + kullanıcı ad alanları): yeni user/pid/ipc/uts/net/cgroup ad alanları
+  (ağ yok, kendi pid uzayı), `--die-with-parent`, `--new-session`, `--cap-drop ALL`, kök dosya sistemi
+  salt-okunur (`--remount-ro /`). İçeriden görünen: `/usr`, `/bin`, `/lib*`, `/etc/ld.so.cache`,
+  Python çalışma zamanı (venv + taban kurulum + sembolik bağ zincirinin adları), `read_dirs` (salt-okunur),
+  yazılabilir dizinler. Ev dizini ve proje yoktur; bağ noktası olan üst dizinler `0111` (geçilebilir,
+  listelenemez; Seatbelt'teki "metadata evet, liste hayır" ile aynı). İşçi, ilk iş olarak bir **seccomp**
+  süzgeci kurar (geri alınamaz): `fork/vfork/clone(thread olmayan)/execve/execveat/kill/unshare/setns/
+  mount/pivot_root/ptrace` EPERM, `clone3` ENOSYS (glibc `clone`'a düşer, o da süzülür). İş parçacıkları
+  çalışır. Süzgeç x86-64 ve aarch64 içindir; başka mimaride kip yoktur. Kip, ilk kullanımda gerçek bir
+  deneme koşusuyla sınanır (`python -m cadai_core.backends.sandbox` sonucu yazar); bubblewrap yoksa ya da
+  kullanıcı ad alanları kapalıysa (AppArmor `apparmor_restrict_unprivileged_userns`, Docker varsayılanı,
+  `user.max_user_namespaces=0`) güçlü kip YOKTUR: neden ve kurulum ipucu (`apt install bubblewrap`)
+  `sandbox_status()` ile (ve `GET /v1/settings`) bildirilir.
+  Seatbelt'ten farklar: ağ hatası `EPERM` değil `ENETUNREACH` türündendir; `kill(getppid())` pid ad
+  alanında EPERM verir (seccomp); `/proc` içeridekileri gösterir.
+- `weak` ("sınırlı kip"; Windows, bubblewrap'siz Linux, `sandbox-exec`siz macOS): yalnızca süreç sınırları
+  (süre, bellek, süreç sayısı, çıktı kuyruğu, temiz ortam; POSIX'te rlimit'ler, Windows'ta **Job Object**:
+  ağaç öldürme, iş belleği tavanı, etkin süreç tavanı, CPU süresi, UI kısıtları). Ağ/dosya erişimini
+  ENGELLEMEZ. **Varsayılan olarak çalıştırılmaz.**
+- **Sandbox ilkesi** (`sandbox_policy`): `strong_only` (varsayılan) | `allow_limited`. Güçlü kip yoksa ve
+  ilke `strong_only` ise `Build123dBackend` kurulur ama `build` hiçbir şey çalıştırmadan `ok=False`
+  (açıklayıcı `error`, kurulum ipucu) döner, diğer yöntemler `BackendError` fırlatır. `allow_limited`'ı
+  YALNIZCA kullanıcı uygulamadan açar (`PUT /v1/settings`; MCP istemcisi `403` alır; ayar
+  `<veri dizini>/settings.json`'a yazılır, geçersiz/bozuk dosya = güvenli varsayılan). Açıkken yapay
+  zekânın kodu bu bilgisayarda kısıtsız dosya ve ağ erişimiyle çalışır; bu yüzden her üretim raporunda
+  (`delivery.md` en üstte, `delivery.json` `sandbox`, BUILD istasyonunun `build.sandbox` uyarısı) şu
+  metin görünür: "Sınırlı kipte çalıştı: yapay zekânın yazdığı kod bu bilgisayarda kısıtsız dosya ve ağ
+  erişimiyle çalıştı." Kurucuda `Build123dBackend(sandbox_policy=...)` o arka uç için ayarı sabitler;
+  `allow_weak_sandbox=True` eski, yalnızca-test yoludur (istasyon yine reddeder, `[sandbox=weak]` başlığı
+  kalır). `require_strong_sandbox` geriye uyum için durur; tek başına `False` `ValueError` verir.
 - Her kipte: duvar saati zaman aşımı, süreç ağacı RSS tavanı (varsayılan 2 GB, 20 ms'de bir yoklanır),
   çocuk süreç tavanı, stdout/stderr kuyruğu sınırlı, ortam değişkenleri sıfırdan kurulur, **disk kotası**:
   çıktı + scratch toplamı için boyut (`max_disk_mb=1024`) ve girdi sayısı (`max_files=2000`), 50 ms'de bir
   yoklanır, aşılırsa süreç grubu öldürülür ve `ok=False` ("disk quota") döner (bir yoklama aralığındaki
   taşma kadar sapma olur; dosya başına tavan ayrıca 512 MB).
+
+**İşçi komutu (paketlenmiş uygulama için).** İşçi süreci tek yerden başlatılır
+(`backends/worker_cmd.py`). Varsayılan `[sys.executable, "-I", ".../_worker.py"]`'dir; paketlenmiş
+ikilide `sys.executable` Python değildir, bu yüzden komut yapılandırılır:
+
+- ortam değişkeni `CADAI_WORKER_COMMAND` = JSON dizi, örn.
+  `["/Applications/CadAI.app/Contents/MacOS/cadai-core", "--worker"]`, ya da
+- `Build123dBackend(worker_command=[...])` (değişkenden önceliklidir).
+
+Komut, çalışma dizini scratch olarak çalıştırılır ve `python -I _worker.py` gibi davranmalıdır:
+`job.json`'u okur, `result.json`'u yazar, 0 ile çıkar. `--worker` alt komutu yalnızca
+`from cadai_core.backends._worker import main; raise SystemExit(main())`dir (`_w_*` modüllerini düz ya da
+paket adıyla yükler). `argv[0]` mutlak yol olmalıdır; dizini sandbox içinde okunabilir yapılır
+(Seatbelt'te `process-exec` yalnızca bu dosyaya izin verir). Linux'ta bwrap işçiye `CADAI_SECCOMP=1`
+verir; `_worker.main` kendi seccomp süzgecini kurar (varsayılan Python komutunda bunu kabuk yapar).
+Sınır: işçi komutu `--worker` ile bile kendi alt süreç başlatmamalıdır (fork/exec yasaktır).
+
+**Tasarım notu: Windows'ta güçlü kip (sonraki iş, AppContainer).** Bugün Windows'ta yalnızca sınırlı kip
+vardır. Güçlü kip için plan: (1) işçiyi **AppContainer** kapsamında başlat (`CreateAppContainerProfile` +
+`PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES`, yetenek yok: ağ yok, kullanıcı dosyaları yok); (2) AppContainer
+yalnızca ACL'i ona açık yerlere erişir: scratch ve çıktı dizinine, çalışma zamanı ve venv'e
+(salt-okunur) AppContainer SID'i için açıkça ACE eklenir (`SetNamedSecurityInfo`), iş bitince ACE'ler
+geri alınır; (3) aynı Job Object (tek süreç, UI kısıtları, bellek/CPU tavanı) ve `KILL_ON_JOB_CLOSE`;
+(4) düşük bütünlük düzeyi + `PROCESS_CREATION_CHILD_PROCESS_POLICY` (`CHILD_PROCESS_RESTRICTED`) ile alt
+süreç yaratma kapatılır (Seatbelt'teki fork/exec yasağının karşılığı); (5) `ctypes` ile ya da `pywin32`
+ile uygulanır; paketlenmiş python/ikili AppContainer'dan okunabilmeli (kurulum dizini `ALL APPLICATION
+PACKAGES` okuma ACE'i alır); (6) sınama: bu dosyadaki kaçış testlerinin aynısı (`requires_kernel_sandbox`)
+Windows'ta da koşar. Bilinen riskler: `python.exe` venv başlatıcısı bir alt süreç yaratır (çözüm: gerçek
+yorumlayıcıyı doğrudan başlat), OCP DLL'lerinin AppContainer'da yüklenmesi, `%TEMP%` yönlendirmesi. Windows
+10 ve sonrası; Windows Server'da AppContainer sınırlı olabilir.
 
 Ebeveyn süreç güven sınırı (`build123d_backend.py`, `_safe_fs.py`): ebeveyn, sandbox'ın yazabildiği hiçbir
 yola güvenmez.
@@ -194,3 +247,23 @@ yola güvenmez.
 Render: tek kontak sayfası PNG, GPU/GL gerektirmeyen numpy z-buffer + Pillow (`backends/_w_render.py`).
 Her `build` iki işçi süreç başlatır (betik, sonra STEP'ten ölçüm), ~3 sn sıcak; ana süreç build123d içe aktarmaz.
 Test: `uv run pytest -q tests/backends` (kullanılmayan kip testleri atlanır).
+
+## Test katmanları ve CI (Linux, Windows, macOS)
+
+`tests/conftest.py` her teste tam bir katman işareti verir (`fast` hariç her şey `geometry` ya da `slicer`
+değilse `fast` olur; yani yeni bir test CI'dan düşemez):
+
+| Katman | İçerik | CI'da |
+|---|---|---|
+| `fast` | sözleşmeler, motor, depo, daemon, MCP, istasyon mantığı (gerçek OCP/OrcaSlicer yok) | her PR, 3 sistem |
+| `geometry` | build123d/OCP + sandbox + doğrulama + basılabilirlik (üç parça: `kernel`, `stations`, `mcp`) | her PR, 3 sistem |
+| `slicer` | gerçek OrcaSlicer indirir (önbellekli) | haftalık ya da elle (`workflow_dispatch`, `slicer=true`); Linux'ta Ubuntu 24.04 |
+
+`uv run pytest -q -m fast`, `-m geometry`, `-m slicer`. Yerel tam koşu (`uv run pytest -q`) hepsini çalıştırır.
+Elle hızlı yineleme için `workflow_dispatch` girdisi `only` (örn. `tests/backends/test_sandbox.py`) üç
+sistemde yalnızca o dosyaları koşar. Her iş özeti kaç testin neden atlandığını yazar
+(`.github/scripts/ci_summary.py`); koşuda hiç test yoksa iş başarısız olur. Ortam değişkenleri (yalnızca
+test düzeneği): `CADAI_REQUIRE_STRONG_SANDBOX=1` (Linux/macOS'ta güçlü sandbox kaybı atlama değil hata
+olur), `CADAI_CI_ALLOW_LIMITED=1` (Windows CI'sında gerçek hattı sınırlı kipte koşturur; ürünün anahtarı
+kullanıcı ayarıdır).
+

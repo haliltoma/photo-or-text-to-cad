@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-import os
-import signal
+import sys
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
 from pathlib import Path
@@ -125,7 +124,7 @@ async def test_recovers_when_the_daemon_dies_between_calls(connect: Connect) -> 
     async with connect(*DEMO) as mcp:
         first = await mcp.call("project", action="create", name="Survivor")
         old_pid = mcp.gate["pid"]
-        os.kill(old_pid, signal.SIGKILL)
+        psutil.Process(old_pid).kill()
         wait_until(
             lambda: (
                 not psutil.pid_exists(old_pid)
@@ -146,7 +145,7 @@ async def test_wait_survives_a_daemon_restart(connect: Connect) -> None:
 
         import threading
 
-        threading.Timer(0.7, os.kill, (old_pid, signal.SIGKILL)).start()
+        threading.Timer(0.7, psutil.Process(old_pid).kill).start()
         waited = await mcp.call("line", action="wait", run_id=rid, timeout_s=30)
         assert not waited.is_error, waited.text
         assert waited.data["status"] == "halted", waited.text  # interrupted by the crash
@@ -171,6 +170,11 @@ async def test_no_spawn_uses_a_daemon_that_is_already_running(connect: Connect) 
             assert not listed.is_error and "Shared" in listed.text
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="the MCP client library ends the server's whole process tree on Windows, daemon "
+    "included; the next MCP call restarts it (test_recovers_when_the_daemon_dies_between_calls)",
+)
 async def test_the_daemon_outlives_the_mcp_server_and_serves_two_clients(
     connect: Connect, data_dir: Path
 ) -> None:

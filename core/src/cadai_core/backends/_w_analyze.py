@@ -35,10 +35,31 @@ def mesh_is_watertight(mesh) -> bool:
     return bool(mesh.is_watertight and mesh.is_winding_consistent)
 
 
+def ocp_path(path: str) -> str:
+    """The path as the OpenCASCADE file readers/writers can open it.
+
+    They take narrow (ANSI) strings, so on Windows a path with letters outside the active code
+    page (a user name such as "Günay", a folder "çıktı ğ") fails: "STL export failed". The
+    directory's 8.3 short name is plain ASCII. Without 8.3 names (disabled volumes) the path
+    is returned unchanged and the export fails as before; the backend then says so.
+    """
+    path = str(path)
+    if os.name != "nt" or path.isascii():
+        return path
+    import ctypes
+
+    directory, name = os.path.split(path)
+    buf = ctypes.create_unicode_buffer(32768)
+    n = ctypes.windll.kernel32.GetShortPathNameW(directory, buf, len(buf))
+    if n and buf.value.isascii() and name.isascii():
+        return os.path.join(buf.value, name)
+    return path
+
+
 def stl_from_shape(shape, path: str, tolerance: float, angular: float):
     from build123d import export_stl
 
-    if not export_stl(shape, path, tolerance=tolerance, angular_tolerance=angular):
+    if not export_stl(shape, ocp_path(path), tolerance=tolerance, angular_tolerance=angular):
         raise RuntimeError("STL export failed")
     return load_mesh(path)
 
@@ -804,10 +825,14 @@ def run(job: dict) -> dict:
 
     from build123d import export_gltf, import_step
 
-    shape = import_step(path)
+    shape = import_step(ocp_path(path))
     if task == "to_glb":
         if not export_gltf(
-            shape, job["glb_path"], binary=True, linear_deflection=tol, angular_deflection=ang
+            shape,
+            ocp_path(job["glb_path"]),
+            binary=True,
+            linear_deflection=tol,
+            angular_deflection=ang,
         ):
             raise RuntimeError("GLB export failed")
         return {"ok": True}
@@ -819,7 +844,11 @@ def run(job: dict) -> dict:
     result = {"ok": True, "measurements": measure_shape(shape, mesh_is_watertight(mesh))}
     if task == "analyze":
         if not export_gltf(
-            shape, job["glb_path"], binary=True, linear_deflection=tol, angular_deflection=ang
+            shape,
+            ocp_path(job["glb_path"]),
+            binary=True,
+            linear_deflection=tol,
+            angular_deflection=ang,
         ):
             raise RuntimeError("GLB export failed")
         result["features"] = extract_features(shape)

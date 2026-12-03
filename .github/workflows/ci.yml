@@ -2,13 +2,18 @@ name: ci
 
 on:
   push:
+    branches: [main]  # other branches are covered by their pull request
   pull_request:
   workflow_dispatch:
     inputs:
       slicer:
-        description: "Also run the real OrcaSlicer layer"
+        description: "Run only the real OrcaSlicer layer"
         type: boolean
         default: false
+      only:
+        description: "Run only these pytest targets on all three systems (skips the layers), e.g. tests/backends/test_sandbox.py"
+        type: string
+        default: ""
   schedule:
     - cron: "17 3 * * 1" # weekly: slicer layer
 
@@ -16,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 env:
@@ -37,10 +42,11 @@ jobs:
   # Layer a: contracts, engine, store, daemon, MCP, station logic (no real OCP / OrcaSlicer).
   fast:
     needs: lint
+    if: github.event_name != 'workflow_dispatch' || (inputs.only == '' && !inputs.slicer)
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-14]
+        os: [ubuntu-22.04, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     defaults:
@@ -50,20 +56,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync --locked
-      - run: uv run pytest -q -m fast -rs --junitxml=junit-fast.xml -p no:cacheprovider
+      - run: uv run pytest -q -m fast -rfEs --junitxml=junit-fast.xml -p no:cacheprovider
       - name: Summary
         if: always()
         shell: bash
         run: python3 ../.github/scripts/ci_summary.py junit-fast.xml "fast / ${{ matrix.os }}"
 
-  # Layer b: build123d + sandbox + verification + printability.
+  # Layer b: build123d + sandbox + verification + printability. Three shards per system: the
+  # whole layer needs 1.5 hours on a 2-core Windows runner.
   geometry:
     needs: lint
+    if: github.event_name != 'workflow_dispatch' || (inputs.only == '' && !inputs.slicer)
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-14]
+        os: [ubuntu-22.04, windows-latest, macos-15]
+        shard: [kernel, stations, mcp]
+        include:
+          - shard: kernel
+            paths: tests/backends tests/verify tests/printability
+          - shard: stations
+            paths: tests/stations tests/daemon
+          - shard: mcp
+            paths: tests/mcp
     runs-on: ${{ matrix.os }}
+    name: geometry (${{ matrix.os }}, ${{ matrix.shard }})
     timeout-minutes: 60
     defaults:
       run:
@@ -78,11 +95,50 @@ jobs:
       - name: Sandbox availability
         shell: bash
         run: uv run python -m cadai_core.backends.sandbox
-      - run: uv run pytest -q -m geometry -rs --junitxml=junit-geometry.xml -p no:cacheprovider
+      - name: pytest
+        shell: bash
+        env:
+          PATHS: ${{ matrix.paths }}
+          # Linux and macOS must have a strong sandbox: losing it must fail, not skip
+          CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
+          # Windows: no strong sandbox; run the real line in the Job Object "limited" mode
+          CADAI_CI_ALLOW_LIMITED: ${{ runner.os == 'Windows' && '1' || '0' }}
+        run: uv run pytest -q -m geometry $PATHS -rfEs --junitxml=junit-geometry.xml -p no:cacheprovider
       - name: Summary
         if: always()
         shell: bash
-        run: python3 ../.github/scripts/ci_summary.py junit-geometry.xml "geometry / ${{ matrix.os }}"
+        run: python3 ../.github/scripts/ci_summary.py junit-geometry.xml "geometry / ${{ matrix.os }} / ${{ matrix.shard }}"
+
+  # By hand only: a few test files on all three systems, for quick iteration.
+  quick:
+    needs: lint
+    if: github.event_name == 'workflow_dispatch' && inputs.only != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - name: bubblewrap (Linux sandbox)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - run: uv sync --locked
+      - name: Sandbox availability
+        shell: bash
+        run: uv run python -m cadai_core.backends.sandbox
+      - name: pytest
+        shell: bash
+        env:
+          ONLY: ${{ inputs.only }}
+          CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
+          CADAI_CI_ALLOW_LIMITED: ${{ runner.os == 'Windows' && '1' || '0' }}
+        run: uv run pytest -q -rfEs -p no:cacheprovider $ONLY
 
   # Layer c: real OrcaSlicer (downloads ~100-400 MB; cached). Weekly or by hand.
   slicer:
@@ -91,11 +147,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-14]
+        os: [ubuntu-24.04, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
       CADAI_SLICER_TEST_HOME: ${{ github.workspace }}/.slicer-test-home
+      CADAI_CI_ALLOW_LIMITED: ${{ startsWith(matrix.os, 'windows') && '1' || '0' }}
+      GITHUB_TOKEN: ${{ github.token }}  # only raises the API rate limit; read-only permissions
     defaults:
       run:
         working-directory: core
@@ -106,11 +164,18 @@ jobs:
         with:
           path: .slicer-test-home
           key: slicer-${{ runner.os }}-${{ hashFiles('core/src/cadai_core/slicer/releases.py') }}
-      - name: FUSE and display (Linux AppImage)
+      - name: Strong sandbox on Ubuntu 24.04 (user namespaces)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libfuse2 xvfb bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          echo "--- without the AppArmor setting (what a user sees by default):"
+          (uv sync --locked -q && uv run python -m cadai_core.backends.sandbox) || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: OrcaSlicer host libraries (Linux AppImage)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfuse2 libopengl0 libgl1 libglu1-mesa libgtk-3-0 libwebkit2gtk-4.1-0 xvfb bubblewrap
       - run: uv sync --locked
-      - run: uv run pytest -q -m slicer -rs --junitxml=junit-slicer.xml -p no:cacheprovider
+      - run: uv run pytest -q -m slicer -rfEs --junitxml=junit-slicer.xml -p no:cacheprovider
       - name: Summary
         if: always()
         shell: bash

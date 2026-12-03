@@ -98,6 +98,10 @@ class CachedBackend(GeometryBackend):
     def sandbox(self) -> Any:
         return getattr(self.real, "sandbox", None)
 
+    @property
+    def limited_acknowledged(self) -> bool:
+        return bool(getattr(self.real, "limited_acknowledged", False))
+
     def build(self, source, out_dir, params=None, timeout_s=120.0) -> BuildResult:
         key = (source, tuple(sorted((params or {}).items())))
         with self._lock:

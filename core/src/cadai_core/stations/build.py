@@ -18,6 +18,7 @@ from typing import Any
 
 import cadai_core.stations._text_y as T
 from cadai_core.backends.api import BuildResult, Feature, GeometryBackend, Measurements
+from cadai_core.backends.sandbox import LIMITED_WARNING_TR
 from cadai_core.brief import DesignBrief
 from cadai_core.contracts import (
     Artifact,
@@ -288,6 +289,17 @@ class BuildStation(Station):
                 message=T.SANDBOX_UNKNOWN,
                 fix_hint=T.SANDBOX_HINT,
                 fix_station=StationId.BUILD,
+            )
+        if mode == "weak" and getattr(self._backend, "limited_acknowledged", False):
+            # the user turned limited mode on in the app: the build is accepted, but every
+            # report carries the warning (a non-required check shows up as "Uyarı")
+            return Check(
+                id="build.sandbox",
+                label=T.LABEL_SANDBOX_LIMITED,
+                status=CheckStatus.NOT_CHECKED,
+                required=False,
+                actual=mode,
+                message=LIMITED_WARNING_TR,
             )
         if mode in ("weak", "none"):
             return _fail("build.sandbox", T.LABEL_SANDBOX, T.sandbox_weak(mode), T.SANDBOX_HINT)

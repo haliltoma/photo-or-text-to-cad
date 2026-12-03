@@ -26,7 +26,9 @@ from cadai_core.backends.sandbox import (
     default_sandbox,
 )
 
-from .conftest import requires_kernel_sandbox, wait_gone
+from .conftest import posix_only, requires_kernel_sandbox, wait_gone
+
+SLEEPER = [sys.executable, "-c", "import time; time.sleep(120)"]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -47,9 +49,23 @@ def run_py(sb, code: str, cwd: Path, *, write_dirs=(), limits=None, args=()):
 # --------------------------------------------------------------------------- basics
 
 
-def test_default_sandbox_is_kernel_level_on_macos(sandbox):
+def test_default_sandbox_is_kernel_level_where_the_platform_offers_it(sandbox):
+    status = sbmod.sandbox_status()
     if sys.platform == "darwin":
         assert sandbox.mode is SandboxMode.SEATBELT
+    elif status.strong:  # Linux with a working bubblewrap
+        assert sandbox.mode is SandboxMode.BWRAP
+    else:  # nothing strong here: the reason and the user's next step must be spelled out
+        assert sandbox.mode is SandboxMode.WEAK
+        assert status.reason and status.hint_tr
+
+
+def test_strong_mode_must_be_available_on_ci_linux():
+    """A CI Linux runner that silently lost bubblewrap would turn every escape test into a
+    skip; fail loudly instead (CI sets CADAI_REQUIRE_STRONG_SANDBOX=1 on Linux and macOS)."""
+    if os.environ.get("CADAI_REQUIRE_STRONG_SANDBOX") == "1":
+        st = sbmod.sandbox_status()
+        assert st.strong, f"{st.reason} / {st.hint_tr}"
 
 
 def test_sandboxed_python_can_do_real_work_and_write_its_dirs(sandbox, tmp_path):
@@ -105,13 +121,17 @@ def test_network_loopback_connection_is_blocked(sandbox, tmp_path):
         r = run_py(sandbox, NET_CODE, tmp_path / "w", args=["127.0.0.1", srv.getsockname()[1]])
         with pytest.raises(TimeoutError):  # the server never saw a connection
             srv.accept()
-    assert "BLOCKED PermissionError 1" in r.stdout
+    assert "CONNECTED" not in r.stdout and "BLOCKED" in r.stdout
+    if sandbox.mode is SandboxMode.SEATBELT:
+        assert "BLOCKED PermissionError 1" in r.stdout
 
 
 @requires_kernel_sandbox
 def test_network_external_connection_is_blocked_immediately(sandbox, tmp_path):
     r = run_py(sandbox, NET_CODE, tmp_path / "w", args=["1.1.1.1", 443])
-    assert "BLOCKED PermissionError 1" in r.stdout  # EPERM from the kernel, not a timeout
+    assert "CONNECTED" not in r.stdout and "BLOCKED" in r.stdout  # an errno, not a timeout
+    if sandbox.mode is SandboxMode.SEATBELT:
+        assert "BLOCKED PermissionError 1" in r.stdout  # EPERM from the kernel
     assert r.duration_s < 10
 
 
@@ -134,16 +154,14 @@ def test_dns_udp_and_unix_sockets_are_blocked(sandbox, tmp_path):
         """,
         tmp_path / "w",
     )
-    assert r.stdout.split() == [
-        "dns",
-        "BLOCKED",
-        "udp",
-        "BLOCKED",
-        "unix",
-        "BLOCKED",
-        "listen",
-        "BLOCKED",
-    ]
+    got = dict(zip(r.stdout.split()[::2], r.stdout.split()[1::2], strict=True))
+    assert {k: got[k] for k in ("dns", "udp", "unix")} == dict.fromkeys(
+        ("dns", "udp", "unix"), "BLOCKED"
+    )
+    if sandbox.mode is SandboxMode.SEATBELT:
+        assert got["listen"] == "BLOCKED"
+    else:  # a Linux network namespace: a private, empty loopback; nothing can reach it
+        assert got["listen"] in ("BLOCKED", "ALLOWED")
 
 
 # --------------------------------------------------------------------------- writing
@@ -375,6 +393,7 @@ for name, fn in attempts.items():
 """
 
 
+@posix_only
 def test_process_control_spawns_children_without_sandbox(weak, tmp_path):
     marker = tmp_path / "m"
     run_py(
@@ -387,6 +406,7 @@ def test_process_control_spawns_children_without_sandbox(weak, tmp_path):
     assert (tmp_path / "m.subprocess").exists()
 
 
+@posix_only
 @requires_kernel_sandbox
 def test_subprocess_os_system_fork_and_exec_are_blocked(sandbox, tmp_path):
     marker = tmp_path / "m"
@@ -410,7 +430,7 @@ def test_subprocess_os_system_fork_and_exec_are_blocked(sandbox, tmp_path):
 def test_weak_mode_kills_scripts_that_start_children(tmp_path):
     r = run_py(
         WeakSandbox(),
-        "import subprocess, time\nsubprocess.Popen(['/bin/sleep', '60'])\ntime.sleep(60)\n",
+        f"import subprocess, time\nsubprocess.Popen({SLEEPER!r})\ntime.sleep(60)\n",
         tmp_path / "w",
         limits=SandboxLimits(timeout_s=30, max_children=0),
     )
@@ -454,11 +474,13 @@ def _run_parent(mode: str, tmp_path: Path):
     )
 
 
+@posix_only
 def test_kill_parent_control_kills_the_parent_without_sandbox(tmp_path):
     p = _run_parent("weak", tmp_path)
     assert p.returncode == -9 and "PARENT-SURVIVED" not in p.stdout
 
 
+@posix_only
 @requires_kernel_sandbox
 def test_child_cannot_kill_its_parent(tmp_path):
     p = _run_parent("strong", tmp_path)
@@ -468,9 +490,10 @@ def test_child_cannot_kill_its_parent(tmp_path):
     assert "SENT" not in p.stdout
 
 
+@posix_only
 @requires_kernel_sandbox
 def test_child_cannot_kill_unrelated_processes(sandbox, tmp_path):
-    victim = subprocess.Popen(["/bin/sleep", "60"])
+    victim = subprocess.Popen(SLEEPER)
     try:
         r = run_py(
             sandbox,
@@ -506,8 +529,17 @@ def test_environment_is_not_leaked(monkeypatch, tmp_path, mode):
     env = json.loads(r.stdout)
     assert "CADAI_TEST_SECRET" not in env and "AWS_SECRET_ACCESS_KEY" not in env
     assert "hunter2" not in r.stdout and "hunter3" not in r.stdout
-    assert env["HOME"] == str((tmp_path / "w").resolve())  # not the real home
-    assert set(env) <= {
+    assert Path(env["HOME"]) == (tmp_path / "w").resolve()  # not the real home
+    allowed_windows = {
+        "SYSTEMROOT",
+        "WINDIR",
+        "USERPROFILE",
+        "TEMP",
+        "TMP",
+        "PYTHONUTF8",
+        "PYTHONIOENCODING",
+    }
+    assert set(env) <= allowed_windows | {
         "PATH",
         "HOME",
         "TMPDIR",
@@ -518,6 +550,8 @@ def test_environment_is_not_leaked(monkeypatch, tmp_path, mode):
         "JOBLIB_MULTIPROCESSING",
         "__CF_USER_TEXT_ENCODING",
         "LC_CTYPE",
+        "CADAI_SECCOMP",  # bubblewrap asks the worker to install its seccomp filter
+        "PWD",  # bubblewrap sets it from --chdir (the scratch dir)
     }
 
 
@@ -541,7 +575,7 @@ def test_wall_clock_timeout_kills_and_leaves_nothing(tmp_path, mode):
 def test_timeout_kills_grandchildren_too(tmp_path):
     r = run_py(
         WeakSandbox(),
-        "import subprocess, time\np = subprocess.Popen(['/bin/sleep', '120'])\nprint(p.pid, flush=True)\ntime.sleep(120)\n",
+        f"import subprocess, time\np = subprocess.Popen({SLEEPER!r})\nprint(p.pid, flush=True)\ntime.sleep(120)\n",
         tmp_path / "w",
         limits=SandboxLimits(timeout_s=2, max_children=5),
     )
@@ -585,6 +619,7 @@ def test_output_is_bounded_and_tail_is_kept(tmp_path, mode):
     assert r.output_truncated
 
 
+@posix_only  # RLIMIT_FSIZE; on Windows only the polled disk quota applies (test_hardening)
 def test_file_size_limit_stops_disk_filling(sandbox, tmp_path):
     out = tmp_path / "out"
     out.mkdir()
@@ -609,7 +644,9 @@ def test_weak_mode_is_visible_in_results_and_logs(tmp_path):
 
 
 def test_missing_kernel_sandbox_never_degrades_silently(monkeypatch, caplog):
-    monkeypatch.setattr(sbmod, "_seatbelt_usable", lambda: False)
+    monkeypatch.setattr(
+        sbmod, "sandbox_status", lambda: sbmod.SandboxStatus(None, "forced for the test", "ipucu")
+    )
     monkeypatch.setattr(sbmod, "_cached", {})
     with pytest.raises(SandboxUnavailable):
         default_sandbox(require_strong=True)
@@ -707,6 +744,42 @@ def test_sysctl_procargs_control_leaks_parent_environment_without_sandbox(tmp_pa
     assert _procargs("weak", tmp_path) == "LEAKED"
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="macOS sysctl")
 @requires_kernel_sandbox
 def test_parent_environment_cannot_be_read_through_sysctl(tmp_path):
     assert _procargs("strong", tmp_path) == "BLOCKED 1"
+
+
+def test_linux_hints_say_what_to_install_and_what_to_check():
+    missing = sbmod._linux_hint("bubblewrap (bwrap) is not installed")
+    assert "apt install bubblewrap" in missing and "Sınırlı kip" in missing
+    broken = sbmod._linux_hint("bwrap is installed but does not work here: loopback: denied")
+    assert "kullanıcı ad alanları" in broken and "user.max_user_namespaces" in broken
+
+
+def test_the_probe_reports_why_when_bubblewrap_is_missing(monkeypatch):
+    monkeypatch.setattr(sbmod.shutil, "which", lambda name: None)
+    monkeypatch.setattr(sbmod, "_bwrap_cache", {})
+    monkeypatch.setattr(sbmod.sys, "platform", "linux")
+    exe, reason = sbmod._bwrap_probe()
+    assert exe is None and "not installed" in reason
+
+
+def test_the_windows_platform_probe_is_not_counted_as_a_child(monkeypatch):
+    class P:
+        def __init__(self, name, cmd):
+            self._n, self._c = name, cmd
+
+        def name(self):
+            return self._n
+
+        def cmdline(self):
+            return self._c
+
+    monkeypatch.setattr(sbmod, "IS_WINDOWS", True)
+    root = P("python.exe", ["python.exe", "-I", "w.py"])
+    probe = P("cmd.exe", ["C:\\Windows\\System32\\cmd.exe", "/c", "ver"])
+    other = P("cmd.exe", ["cmd.exe", "/c", "del", "x"])
+    console = P("conhost.exe", ["conhost.exe", "0x4"])
+    assert sbmod._count_children([root, probe, console], ("conhost.exe",)) == 0
+    assert sbmod._count_children([root, probe, other], ("conhost.exe",)) == 1

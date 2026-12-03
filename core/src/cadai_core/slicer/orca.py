@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import contextlib
 import math
+import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -40,9 +42,27 @@ from .verify import compare, expected_settings
 
 MESH_SUFFIXES = {".stl", ".obj", ".3mf", ".ply", ".off"}
 WORKDIR = ".slice-work"
+#: Windows: a project folder longer than this makes the slicer work in a short temp directory.
+SHORT_PATH_LIMIT = 100
 
 # CLI/log phrases -> plain Turkish reasons. First match wins; the raw tail is always appended.
 _KNOWN_ERRORS: tuple[tuple[str, str], ...] = (
+    (
+        r"GLIBC_\d+\.\d+['\"]? not found",
+        (
+            "bu OrcaSlicer sürümü bu Linux'tan daha yeni bir glibc gerektiriyor (AppImage Ubuntu "
+            "24.04 ve sonrası için derlenmiş; Ubuntu 22.04 ve eskisinde çalışmaz): sistemi "
+            "yükseltin ya da Flatpak/dağıtım paketi sürümünü kendiniz kurup 'kendi "
+            "OrcaSlicer'ım' yolunu verin"
+        ),
+    ),
+    (
+        r"missing host (OpenGL|WebKitGTK)[^\n]*librar",
+        (
+            "sistem kütüphanesi eksik (Debian/Ubuntu: libopengl0, libwebkit2gtk-4.1-0, "
+            "libgtk-3-0, libglu1-mesa)"
+        ),
+    ),
     (r"not compatible with printer", "süreç profili bu yazıcıyla uyumlu değil"),
     (r"Preset was not found in the loaded bundle", "profil paketinde ata profil bulunamadı"),
     (
@@ -170,8 +190,17 @@ class OrcaSlicerBackend(SlicerBackend):
         if not model.is_file():
             raise _RequestError(f"model dosyası yok: {model}")
         out_dir.mkdir(parents=True, exist_ok=True)
-        work = out_dir / WORKDIR
-        shutil.rmtree(work, ignore_errors=True)
+        # OrcaSlicer is not long-path aware on Windows (MAX_PATH 260): a deep project folder
+        # makes it fail with "can not find setting file". The CLI then works in a short
+        # directory of its own and its results are copied back.
+        short_root: Path | None = None
+        if os.name == "nt" and len(str(out_dir)) > SHORT_PATH_LIMIT:
+            short_root = Path(tempfile.mkdtemp(prefix="cx"))
+            work, run_out = short_root / "w", short_root / "o"
+            run_out.mkdir()
+        else:
+            work, run_out = out_dir / WORKDIR, out_dir
+            shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
         stem = model.stem
         try:
@@ -197,7 +226,10 @@ class OrcaSlicerBackend(SlicerBackend):
                 f"{stem}.3mf",
                 str(prepared),
             ]
-            run = run_cli(self.install.binary, args, work, out_dir, timeout_s)
+            run = run_cli(self.install.binary, args, work, run_out, timeout_s)
+            if short_root is not None:
+                for produced_file in run_out.iterdir():
+                    shutil.copy2(produced_file, out_dir / produced_file.name)
             (out_dir / f"{stem}.slicer.log").write_text(run.log, encoding="utf-8")
             if run.timed_out:
                 return SliceResult(
@@ -229,6 +261,8 @@ class OrcaSlicerBackend(SlicerBackend):
         finally:
             for sub in ("profiles", "datadir"):
                 shutil.rmtree(work / sub, ignore_errors=True)
+            if short_root is not None:
+                shutil.rmtree(short_root, ignore_errors=True)
 
     # ------------------------------------------------------------------ verification
     def verify(self, request: SliceRequest, result: SliceResult) -> tuple[SettingMismatch, ...]:

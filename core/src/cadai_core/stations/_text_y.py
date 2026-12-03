@@ -12,6 +12,7 @@ from cadai_core.verify.messages import num, poss
 # --------------------------------------------------------------------------- build
 
 LABEL_SANDBOX = "Güvenli çalıştırma ortamı"
+LABEL_SANDBOX_LIMITED = "Çalıştırma ortamı (sınırlı kip)"
 LABEL_PARAMS = "Özet parametreleri betikte"
 LABEL_BUILD_OK = "Model kaynağı çalıştı"
 LABEL_SOLIDS = "Gövde sayısı"
