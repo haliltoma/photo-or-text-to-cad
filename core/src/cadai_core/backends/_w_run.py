@@ -133,8 +133,8 @@ def run(job: dict) -> dict:
         except Exception:  # noqa: BLE001 - never let the diagnosis hide the verdict
             why = "`result` is not a valid B-rep solid"
         return {"ok": False, "error": why[:MAX_ERROR_CHARS], "line": None}
-    from _w_analyze import ocp_path
+    from _w_analyze import ocp_call
 
-    if not export_step(result, ocp_path(job["step_path"])):
+    if not ocp_call(job["step_path"], lambda p: export_step(result, p)):
         return {"ok": False, "error": "STEP export failed", "line": None}
     return {"ok": True}
