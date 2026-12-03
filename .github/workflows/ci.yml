@@ -58,7 +58,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest -q -m fast -rfEs --junitxml=junit-fast.xml -p no:cacheprovider
         env:
-          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && '--basetemp=D:/pt' || '' }}
       - name: Summary
         if: always()
         shell: bash
@@ -102,7 +102,7 @@ jobs:
         env:
           PATHS: ${{ matrix.paths }}
           # Windows: a short base outside the user profile (AppData inputs are refused by design)
-          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && '--basetemp=D:/pt' || '' }}
           # Linux and macOS must have a strong sandbox: losing it must fail, not skip
           CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
           # Windows: no strong sandbox; run the real line in the Job Object "limited" mode
@@ -140,7 +140,7 @@ jobs:
         shell: bash
         env:
           ONLY: ${{ inputs.only }}
-          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && '--basetemp=D:/pt' || '' }}
           CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
           CADAI_CI_ALLOW_LIMITED: ${{ runner.os == 'Windows' && '1' || '0' }}
         run: uv run pytest -q -rfEs -p no:cacheprovider $ONLY
@@ -182,7 +182,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest -q -m slicer -rfEs --junitxml=junit-slicer.xml -p no:cacheprovider
         env:
-          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && '--basetemp=D:/pt' || '' }}
       - name: Summary
         if: always()
         shell: bash
