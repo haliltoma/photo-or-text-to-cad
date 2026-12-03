@@ -14,10 +14,8 @@ import subprocess
 import sys
 from ctypes import wintypes
 
-if sys.platform != "win32":  # pragma: no cover - imported lazily, only on Windows
-    raise ImportError("_winjob is Windows only")
-
-_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+# Importable everywhere (the import-graph test loads every module); only usable on Windows.
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True) if sys.platform == "win32" else None
 
 JOB_OBJECT_LIMIT_JOB_TIME = 0x4
 JOB_OBJECT_LIMIT_ACTIVE_PROCESS = 0x8
@@ -62,17 +60,18 @@ class _UiRestrictions(ctypes.Structure):
     _fields_ = [("UIRestrictionsClass", wintypes.DWORD)]
 
 
-_k32.CreateJobObjectW.restype = wintypes.HANDLE
-_k32.CreateJobObjectW.argtypes = [wintypes.LPVOID, wintypes.LPCWSTR]
-_k32.SetInformationJobObject.argtypes = [
-    wintypes.HANDLE,
-    ctypes.c_int,
-    wintypes.LPVOID,
-    wintypes.DWORD,
-]
-_k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
-_k32.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
-_k32.CloseHandle.argtypes = [wintypes.HANDLE]
+if _k32 is not None:
+    _k32.CreateJobObjectW.restype = wintypes.HANDLE
+    _k32.CreateJobObjectW.argtypes = [wintypes.LPVOID, wintypes.LPCWSTR]
+    _k32.SetInformationJobObject.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_int,
+        wintypes.LPVOID,
+        wintypes.DWORD,
+    ]
+    _k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    _k32.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+    _k32.CloseHandle.argtypes = [wintypes.HANDLE]
 
 
 def _check(ok: int, what: str) -> None:
