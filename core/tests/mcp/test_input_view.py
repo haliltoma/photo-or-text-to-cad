@@ -76,7 +76,7 @@ async def test_the_ai_sees_the_photo_the_model_and_the_text_the_user_added(
 
         # the analysis station tells the AI to look, and about photos
         await say(mcp, "line", action="advance", run_id=rid)
-        state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=60)
+        state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=60, detail="full")
         work = state.data["blocking"]["work"][0]
         assert work["kind"] == "design_brief" and len(work["instructions"]) <= 1200
         assert "Look at each input with line view" in work["instructions"]
