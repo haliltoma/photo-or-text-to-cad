@@ -44,12 +44,17 @@ def make_owner_only(path: str | Path) -> None:
 
 
 def is_owner_only(path: str | Path) -> bool:
-    """POSIX: mode is exactly 0600. Windows: exactly one principal has an ACE."""
+    """POSIX: mode is exactly 0600. Windows: only the user (plus SYSTEM and Administrators, which
+    cannot be excluded) has an ACE; Users, Everyone and the like do not."""
     if os.name != "nt":
         return (os.stat(path).st_mode & 0o777) == 0o600
-    principals = re.findall(r"(\S+):\(", _icacls(str(path)).stdout.replace(str(path), ""))
+    out = _icacls(str(path)).stdout.replace(str(path), "")
+    principals = [p.lower() for p in re.findall(r"^\s*(.+?):\(", out, re.M)]
     me = os.environ.get("USERNAME", "").lower()
-    return len(principals) == 1 and bool(me) and principals[0].lower().endswith(me)
+    # SYSTEM and Administrators can always take over a file; no one else may have an entry
+    allowed = ("nt authority\\system", "builtin\\administrators")
+    others = [p for p in principals if p not in allowed and not (me and p.endswith(me))]
+    return bool(principals) and not others and any(me and p.endswith(me) for p in principals)
 
 
 def describe_acl(path: str | Path) -> str:

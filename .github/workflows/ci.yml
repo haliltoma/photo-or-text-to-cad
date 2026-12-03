@@ -57,6 +57,8 @@ jobs:
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync --locked
       - run: uv run pytest -q -m fast -rfEs --junitxml=junit-fast.xml -p no:cacheprovider
+        env:
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
       - name: Summary
         if: always()
         shell: bash
@@ -99,6 +101,8 @@ jobs:
         shell: bash
         env:
           PATHS: ${{ matrix.paths }}
+          # Windows: a short base outside the user profile (AppData inputs are refused by design)
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
           # Linux and macOS must have a strong sandbox: losing it must fail, not skip
           CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
           # Windows: no strong sandbox; run the real line in the Job Object "limited" mode
@@ -136,6 +140,7 @@ jobs:
         shell: bash
         env:
           ONLY: ${{ inputs.only }}
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
           CADAI_REQUIRE_STRONG_SANDBOX: ${{ runner.os == 'Windows' && '0' || '1' }}
           CADAI_CI_ALLOW_LIMITED: ${{ runner.os == 'Windows' && '1' || '0' }}
         run: uv run pytest -q -rfEs -p no:cacheprovider $ONLY
@@ -176,6 +181,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libfuse2 libopengl0 libgl1 libglu1-mesa libgtk-3-0 libwebkit2gtk-4.1-0 xvfb bubblewrap
       - run: uv sync --locked
       - run: uv run pytest -q -m slicer -rfEs --junitxml=junit-slicer.xml -p no:cacheprovider
+        env:
+          PYTEST_ADDOPTS: ${{ runner.os == 'Windows' && format('--basetemp={0}/pt', runner.temp) || '' }}
       - name: Summary
         if: always()
         shell: bash
