@@ -49,7 +49,7 @@ def is_owner_only(path: str | Path) -> bool:
     if os.name != "nt":
         return (os.stat(path).st_mode & 0o777) == 0o600
     out = _icacls(str(path)).stdout.replace(str(path), "")
-    principals = [p.lower() for p in re.findall(r"^\s*(.+?):\(", out, re.M)]
+    principals = [p.lower() for p in re.findall(r"^\s*(.+?):\(", out, re.MULTILINE)]
     me = os.environ.get("USERNAME", "").lower()
     # SYSTEM and Administrators can always take over a file; no one else may have an entry
     allowed = ("nt authority\\system", "builtin\\administrators")
