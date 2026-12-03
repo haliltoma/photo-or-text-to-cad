@@ -1,3 +1,4 @@
+import { AI_TEXT } from '../state/aiText'
 import { GUIDE_TEXT } from '../state/guideText'
 import { Icon } from './Icon'
 
@@ -50,6 +51,9 @@ export function GuideConnectStep({
       </div>
       <p>{connected ? T.connectedLine : wasConnected ? T.wasConnectedLine : T.waitingLine}</p>
       <p>{T.mcpLine}</p>
+      <p className="help" data-testid="guide-auto-warning">
+        {AI_TEXT.autoModeWarning}
+      </p>
       {connected ? null : (
         <details className="g-help" data-testid="guide-connect-help">
           <summary>{T.helpHeading}</summary>

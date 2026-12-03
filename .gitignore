@@ -36,3 +36,4 @@ spikes/0.7-image-to-3d/inputs/
 # Local scratch
 .demo-data/
 graphify-out/
+app/test-results/

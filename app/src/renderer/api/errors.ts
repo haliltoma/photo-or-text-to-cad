@@ -9,6 +9,7 @@ export type ApiErrorCode =
   | 'internal'
   | 'unavailable'
   | 'slicer_not_ready'
+  | 'decision_key_required'
   | 'corrupt'
   | 'network'
   | 'unexpected_response'
@@ -23,8 +24,14 @@ const KNOWN: ReadonlySet<string> = new Set([
   'internal',
   'unavailable',
   'slicer_not_ready',
+  'decision_key_required',
   'corrupt'
 ])
+
+/** The daemon was not started by this app, so the app holds no decision key for it (its own text is English/mixed). */
+export const DECISION_KEY_TEXT =
+  'Bu karar şu an verilemez: arka plan hizmetini bu uygulama başlatmadığı için karar anahtarı yok. ' +
+  'Hizmeti yeniden başlatın (üstteki uyarıdaki "Şimdi yeniden başlat" düğmesi); çalışan iş yoksa uygulama bunu kendisi yapar.'
 
 export class ApiError extends Error {
   constructor(
@@ -39,6 +46,7 @@ export class ApiError extends Error {
 
   /** User-facing text: message plus the daemon's hint when there is one. */
   get display(): string {
+    if (this.code === 'decision_key_required') return DECISION_KEY_TEXT
     return this.hint ? `${this.message} ${this.hint}` : this.message
   }
 }

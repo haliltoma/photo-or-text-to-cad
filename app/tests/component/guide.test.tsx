@@ -176,6 +176,9 @@ describe('steps follow the real state', () => {
     await userEvent.setup().click(screen.getByTestId('guide-step-connect'))
     expect(screen.getByTestId('guide-connect-status')).toHaveTextContent('Henüz bağlanmadı')
     expect(screen.getByTestId('guide-connect-help')).toHaveTextContent('Bağlanmadı mı?')
+    expect(screen.getByTestId('guide-auto-warning')).toHaveTextContent(
+      '"her şeyi kendiliğinden onayla" kipinde çalıştırırsan, bu uygulamanın ona yazdıkları da sorgusuz çalışır'
+    )
     expect(status('connect')).toBe('todo')
 
     view.rerender(<Harness app={{ ...EMPTY, agent: connected }} bridge={bridge} />)

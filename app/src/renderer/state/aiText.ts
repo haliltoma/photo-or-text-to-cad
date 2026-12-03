@@ -68,6 +68,20 @@ export const AI_TEXT = {
   },
   endedHelp: 'Son çıktı aşağıda duruyor. Yeniden başlatınca yeni bir oturum açılır.',
 
+  // ---- a question on the terminal (permission, "trust this folder"): only the user answers it
+  asking: 'Yapay zekâ senden bir onay bekliyor: terminale bak',
+  askingHelp: 'Uygulama bu soruya hiçbir şey yazmaz; yanıtı sen terminalde verirsin.',
+  askingTrust: (name: string): string =>
+    `${name} bu klasöre güvenip güvenmediğini soruyor (uygulamanın kendi çalışma klasörü).`,
+  askingTopbar: 'Onay bekliyor',
+  askingTopbarSr: ' (yapay zekâ senden onay bekliyor)',
+  askingShow: 'Terminali göster',
+  /** The program runs without asking (heuristic: footer text); information only. */
+  autoModeNote: (name: string): string => `${name} onay sormadan çalışıyor.`,
+  /** One plain sentence for Ayarlar and the start guide: what "approve everything" means for this app. */
+  autoModeWarning:
+    'Yapay zekâ programını "her şeyi kendiliğinden onayla" kipinde çalıştırırsan, bu uygulamanın ona yazdıkları da sorgusuz çalışır.',
+
   // ---- Ayarlar
   settings: {
     heading: 'Yapay zekâ oturumu',

@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { aiPaths, mcpConfigContent, writeMcpConfig } from '../../src/main/ai/mcpConfig'
+import { aiPaths, defaultWorkspace, mcpConfigContent, writeMcpConfig } from '../../src/main/ai/mcpConfig'
 import { resolveMcpLaunch } from '../../src/main/mcpLaunch'
 
 const dirs: string[] = []
@@ -40,7 +40,7 @@ describe('MCP configuration of an in-app session', () => {
 
   it('writes ai/cadai-mcp.json with mode 0600 and makes the empty workspace folder', async () => {
     const data = tmp()
-    const paths = aiPaths(data)
+    const paths = aiPaths(data, join(tmp(), 'ai-workspace'))
     const launch = resolveMcpLaunch(APP, { CADAI_DATA_DIR: data }, 'darwin', () => true)
     const file = await writeMcpConfig(paths, launch, null)
     expect(file).toBe(join(data, 'ai', 'cadai-mcp.json'))
@@ -59,5 +59,25 @@ describe('MCP configuration of an in-app session', () => {
     const launch = resolveMcpLaunch(APP, {}, 'darwin', () => true)
     const text = mcpConfigContent(launch, null)
     expect(text).not.toMatch(/token|env|Bearer/i)
+  })
+})
+
+describe('the working folder of the AI program', () => {
+  it('is in the platform cache folder, never under the data folder', () => {
+    expect(defaultWorkspace({}, 'darwin', '/Users/u')).toBe(
+      '/Users/u/Library/Caches/cadai-maker/ai-workspace'
+    )
+    expect(defaultWorkspace({ XDG_CACHE_HOME: '/x/cache' }, 'linux', '/home/u')).toBe(
+      '/x/cache/cadai-maker/ai-workspace'
+    )
+    expect(defaultWorkspace({}, 'linux', '/home/u')).toBe('/home/u/.cache/cadai-maker/ai-workspace')
+    expect(defaultWorkspace({ LOCALAPPDATA: 'C:\\L' }, 'win32', 'C:\\Users\\u')).toContain('cadai-maker')
+  })
+
+  it('a chosen absolute path (CADAI_AI_WORKSPACE) wins; a relative one is ignored', () => {
+    expect(defaultWorkspace({ CADAI_AI_WORKSPACE: '/tmp/w' }, 'darwin', '/Users/u')).toBe('/tmp/w')
+    expect(defaultWorkspace({ CADAI_AI_WORKSPACE: 'rel/w' }, 'darwin', '/Users/u')).toBe(
+      '/Users/u/Library/Caches/cadai-maker/ai-workspace'
+    )
   })
 })

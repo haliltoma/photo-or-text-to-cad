@@ -1,6 +1,9 @@
+import type { DecideRequest, DecideResult } from '../../shared/bridge'
+import { isDecisionRoute } from '../../shared/decisionRoutes'
 import { ApiError, errorFromResponse, networkError } from './errors'
 import type {
   Accepted,
+  AllowedFolders,
   Artifact,
   ClientInfo,
   DaemonSettings,
@@ -22,6 +25,11 @@ export interface ClientOptions {
   /** Kept in memory only. Sent as a Bearer header, never in a URL. */
   token: string
   fetch?: typeof fetch
+  /**
+   * Sends the user's decisions (answers, waive, settings, print setup, dropped files...) through the main process,
+   * which adds the decision key the renderer never sees. Without it (tests, a browser) they go out by `fetch`.
+   */
+  decide?: (request: DecideRequest) => Promise<DecideResult>
 }
 
 export interface ArtifactQuery {
@@ -62,6 +70,9 @@ export interface ApiClient {
   putRunOptions(runId: string, print: boolean): Promise<{ print: boolean }>
   getSettings(): Promise<DaemonSettings>
   putSettings(settings: DaemonSettings): Promise<DaemonSettings>
+  getAllowedFolders(): Promise<AllowedFolders>
+  /** Replaces the user's extra folders; the daemon refuses unsafe ones (400 with its reason). */
+  putAllowedFolders(folders: string[]): Promise<AllowedFolders>
 }
 
 export interface ProfileQuery {
@@ -109,10 +120,36 @@ export function createClient(options: ClientOptions): ApiClient {
     }
   }
 
-  const put = <T>(path: string, body: unknown): Promise<T> =>
-    json<T>(path, { method: 'PUT', body: JSON.stringify(body) })
-  const post = <T>(path: string, body?: unknown): Promise<T> =>
-    json<T>(path, { method: 'POST', ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+  /** A user decision through the main process (it adds the decision key). */
+  async function viaMain<T>(request: DecideRequest): Promise<T> {
+    let result: DecideResult
+    try {
+      result = await options.decide!(request)
+    } catch (cause) {
+      throw networkError(cause)
+    }
+    if (result.status === 0) {
+      const err = (JSON.parse(result.body || '{}') as { error?: { message?: unknown } }).error
+      throw new ApiError(
+        0,
+        'network',
+        typeof err?.message === 'string' ? err.message : "Daemon'a ulaşılamadı."
+      )
+    }
+    const res = new Response(result.body, { status: result.status })
+    if (!res.ok) throw await errorFromResponse(res)
+    try {
+      return (await res.json()) as T
+    } catch {
+      throw new ApiError(res.status, 'unexpected_response', 'Daemon geçersiz JSON döndürdü.')
+    }
+  }
+  const send = <T>(method: 'POST' | 'PUT', path: string, body?: unknown): Promise<T> =>
+    options.decide && isDecisionRoute(method, path)
+      ? viaMain<T>({ method, path, ...(body === undefined ? {} : { body }) })
+      : json<T>(path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+  const put = <T>(path: string, body: unknown): Promise<T> => send<T>('PUT', path, body)
+  const post = <T>(path: string, body?: unknown): Promise<T> => send<T>('POST', path, body)
   const enc = encodeURIComponent
 
   return {
@@ -166,6 +203,8 @@ export function createClient(options: ClientOptions): ApiClient {
     getRunOptions: (id) => json<{ print: boolean }>(`/v1/runs/${enc(id)}/options`),
     putRunOptions: (id, print) => put<{ print: boolean }>(`/v1/runs/${enc(id)}/options`, { print }),
     getSettings: () => json<DaemonSettings>('/v1/settings'),
-    putSettings: (settings) => put<DaemonSettings>('/v1/settings', settings)
+    putSettings: (settings) => put<DaemonSettings>('/v1/settings', settings),
+    getAllowedFolders: () => json<AllowedFolders>('/v1/settings/allowed-folders'),
+    putAllowedFolders: (folders) => put<AllowedFolders>('/v1/settings/allowed-folders', { folders })
   }
 }

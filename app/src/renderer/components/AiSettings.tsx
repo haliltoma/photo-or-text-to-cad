@@ -31,6 +31,9 @@ export function AiSettings({ bridge }: { bridge: AiSettingsBridge }) {
   return (
     <section className="cn-sec" aria-labelledby="ais-title" data-testid="ai-settings">
       <h3 id="ais-title">{AI_TEXT.settings.heading}</h3>
+      <p className="help" data-testid="ai-auto-warning">
+        {AI_TEXT.autoModeWarning}
+      </p>
       <label className="sl-auto">
         <input
           type="checkbox"

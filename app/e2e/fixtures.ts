@@ -47,6 +47,11 @@ export interface MockStats {
     answers: Record<string, string>
     submissions: number
   }[]
+  decisionsKeyed: number
+  decisionsRefused: number
+  keyLeaks: number
+  decisionKey: string | null
+  allowedFolders: string[]
 }
 
 export interface Launched {
@@ -62,7 +67,7 @@ export async function launch(
   scenario: Record<string, unknown> = {},
   env: Record<string, string> = {},
   /** Reuse a user-data folder (a "restart" of the app); the caller removes it. */
-  opts: { userData?: string } = {}
+  opts: { userData?: string; decisionKey?: 'required' | 'optional' | null } = {}
 ): Promise<Launched> {
   const controlPort = await freePort()
   const userData = opts.userData ?? mkdtempSync(join(tmpdir(), 'cadai-e2e-'))
@@ -70,6 +75,8 @@ export async function launch(
     process.execPath,
     mockServer,
     '--parent-watch',
+    // Like the real default command line: the mock refuses decisions that come without the app's key.
+    ...(opts.decisionKey === null ? [] : ['--decision-key', opts.decisionKey ?? 'required']),
     '--control-port',
     String(controlPort),
     '--scenario',

@@ -12,7 +12,14 @@ import { DEFAULT_TIMING, buildContinueContext, buildNudgeMessage } from '../../s
 const HELP = readFileSync(join(__dirname, '../fixtures/ai-help-2.1.334.txt'), 'utf8')
 const RUN = 'r_c9d02b1d84b9b6641ee99509'
 const PROJECT = 'p_ec6922a349ba436c1621ee0d'
-const BOX = '\n╭──────────╮\n│ > \n╰──────────╯\n  ? for shortcuts\n'
+const RULE = '─'.repeat(80)
+// The input box as the real program draws it (rule, prompt line, rule, footer), and a busy footer under it.
+const BOX = `\r\n${RULE}\r\n❯\u00a0\r\n${RULE}\r\n  ⏵⏵ auto mode on (shift+tab to cycle)\r\n`
+const BUSY_BOX = `\x1b[2J\x1b[H${RULE}\r\n❯\u00a0\r\n${RULE}\r\n  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt\r\n`
+const CLEAR = '\x1b[2J\x1b[H'
+const PERMISSION = `${CLEAR} Bash command\r\n   rm -rf ~/x\r\n Do you want to proceed?\r\n ❯ 1. Yes\r\n   2. Yes, and don't ask again\r\n   3. No\r\n Esc to cancel\r\n`
+const TRUST = `${CLEAR} Do you trust the files in this folder?\r\n ❯ 1. Yes, proceed\r\n   2. No, exit\r\n Enter to confirm · Esc to cancel\r\n`
+const IDLE_AGAIN = `${CLEAR}${RULE}\r\n❯\u00a0\r\n${RULE}\r\n  ⏵⏵ auto mode on\r\n`
 
 const dirs: string[] = []
 afterEach(() => {
@@ -23,6 +30,8 @@ afterEach(() => {
 class Pty implements PtyLike {
   pid = 7
   written: string[] = []
+  /** Runs on every write (a test can make the program react to what it receives). */
+  onWrite: (d: string) => void = () => {}
   private dataCb: (d: string) => void = () => {}
   onData(cb: (d: string) => void): void {
     this.dataCb = cb
@@ -30,6 +39,7 @@ class Pty implements PtyLike {
   onExit(): void {}
   write(d: string): void {
     this.written.push(d)
+    this.onWrite(d)
   }
   resize(): void {}
   kill(): void {}
@@ -41,6 +51,8 @@ class Pty implements PtyLike {
 function setup(env: NodeJS.ProcessEnv = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), 'cadai-nudge-'))
   dirs.push(dataDir)
+  const workspace = mkdtempSync(join(tmpdir(), 'cadai-nudgework-'))
+  dirs.push(workspace)
   const clock = { t: 1_000_000 }
   const ptys: Pty[] = []
   const spawned: LaunchSpec[] = []
@@ -58,7 +70,13 @@ function setup(env: NodeJS.ProcessEnv = {}) {
     now: () => clock.t,
     enterDelayMs: 10
   })
-  const fullEnv: NodeJS.ProcessEnv = { PATH: '/bin', HOME: '/h', CADAI_AI_BIN: '/bin/aibin', ...env }
+  const fullEnv: NodeJS.ProcessEnv = {
+    PATH: '/bin',
+    HOME: '/h',
+    CADAI_AI_BIN: '/bin/aibin',
+    CADAI_AI_WORKSPACE: workspace,
+    ...env
+  }
   const finder: FinderDeps = {
     env: fullEnv,
     platform: 'darwin',
@@ -127,15 +145,23 @@ describe('activity', () => {
 })
 
 describe('nudge', () => {
-  it('writes the fixed line, then Enter as its own write', async () => {
-    vi.useFakeTimers()
+  const PASTE = (text: string): string => `\u001b[200~${text}\u001b[201~`
+
+  it('writes the fixed line, then Enter as its own write (plain text when the program has no paste mode)', async () => {
     const { service, startSession, idleFor, pty } = setup()
     await startSession()
     idleFor(5000)
     expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: true })
-    expect(pty().written).toEqual([buildNudgeMessage(RUN)])
-    await vi.advanceTimersByTimeAsync(20)
     expect(pty().written).toEqual([buildNudgeMessage(RUN), '\r'])
+  })
+
+  it('the line goes as a bracketed paste when the program asked for it (ESC[?2004h), Enter separately', async () => {
+    const { service, startSession, idleFor, pty } = setup()
+    await startSession()
+    pty().emit('\u001b[?2004h')
+    idleFor(5000)
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: true })
+    expect(pty().written).toEqual([PASTE(buildNudgeMessage(RUN)), '\r'])
   })
 
   it('an automatic nudge needs an idle program: busy and typing are refused', async () => {
@@ -151,11 +177,17 @@ describe('nudge', () => {
     expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: true })
   })
 
-  it('the button (manual) works while the program is busy', async () => {
+  it('the button (manual) works while the program works, but not without an input box on screen', async () => {
     const { service, startSession, pty } = setup()
     await startSession()
-    pty().emit('output\n')
+    pty().emit(BUSY_BOX)
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: false, code: 'busy' })
     expect(await service.nudge({ runId: RUN, manual: true })).toEqual({ ok: true })
+    const other = setup()
+    await other.startSession()
+    other.pty().emit('Loading…\r\n') // an unknown screen: no box
+    expect(await other.service.nudge({ runId: RUN, manual: true })).toEqual({ ok: false, code: 'busy' })
+    expect(other.pty().written).toEqual([])
   })
 
   it('without a session, or with the setting off, nothing is written', async () => {
@@ -200,11 +232,105 @@ describe('nudge', () => {
 
   it('the manager refuses to type anything with a line break or an escape in it', async () => {
     const { manager, pty, startSession } = setup()
-    expect(manager.sendLine('x')).toBe(false) // no session
+    const any = () => true
+    expect(await manager.sendLine('x', any)).toMatchObject({ ok: false, reason: 'no_session' })
     await startSession()
-    expect(manager.sendLine('a\nb')).toBe(false)
-    expect(manager.sendLine('a\u001b[2Jb')).toBe(false)
+    pty().emit(BOX)
+    expect(await manager.sendLine('a\nb', any)).toMatchObject({ ok: false, reason: 'invalid' })
+    expect(await manager.sendLine('a\u001b[2Jb', any)).toMatchObject({ ok: false, reason: 'invalid' })
     expect(pty().written).toEqual([])
+  })
+})
+
+describe('a question on screen: the app never types (R2-A)', () => {
+  it.each([
+    ['permission question', PERMISSION, 'question'],
+    ['trust question', TRUST, 'trust']
+  ])(
+    '%s: activity is "dialog"; the line has the turn but not a single byte is written',
+    async (_n, screen, kind) => {
+      const { service, startSession, pty, clock } = setup()
+      await startSession()
+      pty().emit(screen)
+      clock.t += 60_000 // quiet for a long time: still not idle
+      expect(await service.activity()).toMatchObject({ state: 'dialog', dialog: kind })
+      expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: false, code: 'dialog' })
+      // "Devam ettir" too: a button must not answer a question either
+      expect(await service.nudge({ runId: RUN, manual: true })).toEqual({ ok: false, code: 'dialog' })
+      clock.t += 10_000
+      expect(await service.nudge({ runId: RUN, manual: true })).toEqual({ ok: false, code: 'dialog' })
+      expect(pty().written).toEqual([])
+    }
+  )
+
+  it('once the user answered and the screen is empty again, the nudge goes out', async () => {
+    const { service, startSession, pty, clock } = setup()
+    await startSession()
+    pty().emit(PERMISSION)
+    clock.t += 10_000
+    expect((await service.activity()).state).toBe('dialog')
+    pty().emit(IDLE_AGAIN) // the user chose; the program drew its input box again
+    clock.t += 5000
+    expect((await service.activity()).state).toBe('idle')
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: true })
+    expect(pty().written).toEqual([buildNudgeMessage(RUN), '\r'])
+  })
+
+  it('a question that appears AFTER the text was typed: Enter is not pressed and the text is taken back', async () => {
+    const { service, startSession, idleFor, pty } = setup()
+    await startSession()
+    idleFor(10_000)
+    pty().onWrite = (d) => {
+      if (d.includes('[cadai app]')) pty().emit(PERMISSION) // the program shows a question right then
+    }
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: false, code: 'dialog' })
+    expect(pty().written).toEqual([buildNudgeMessage(RUN), '\u0015']) // text, then Ctrl+U; never "\r"
+  })
+
+  it('a key of the user between the text and Enter cancels the line', async () => {
+    const { service, startSession, idleFor, pty, manager } = setup()
+    const { session } = (await startSession()) as { session: { id: string } }
+    idleFor(10_000)
+    pty().onWrite = (d) => {
+      if (d.includes('[cadai app]')) manager.write(session.id, 'y')
+    }
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: false, code: 'typing' })
+    expect(pty().written).not.toContain('\r')
+  })
+
+  it('the program is working when the check runs again: an automatic line is not sent', async () => {
+    const { service, startSession, idleFor, pty } = setup()
+    await startSession()
+    idleFor(10_000)
+    pty().onWrite = (d) => {
+      if (d.includes('[cadai app]')) pty().emit(BUSY_BOX)
+    }
+    expect(await service.nudge({ runId: RUN, manual: false })).toEqual({ ok: false, code: 'busy' })
+    expect(pty().written).not.toContain('\r')
+  })
+
+  it('digits and shortcuts in a line never reach a menu: with a menu open nothing at all is written', async () => {
+    // the property behind the whole design: the check happens BEFORE the first byte
+    const { manager, startSession, pty } = setup()
+    await startSession()
+    pty().emit(PERMISSION)
+    expect(await manager.sendLine('1 2 3 y', (r) => r.kind === 'ready')).toMatchObject({
+      ok: false,
+      reason: 'refused'
+    })
+    expect(pty().written).toEqual([])
+  })
+
+  it('"auto mode on" in the footer is remembered for the session (information only)', async () => {
+    const { service, startSession, pty, clock } = setup()
+    await startSession()
+    pty().emit(`${CLEAR}${RULE}\r\n❯\u00a0\r\n${RULE}\r\n  ? for shortcuts\r\n`)
+    expect((await service.activity()).autoMode).toBe(false)
+    pty().emit(BOX)
+    clock.t += 5000
+    expect((await service.activity()).autoMode).toBe(true)
+    pty().emit(`${CLEAR}${RULE}\r\n❯\u00a0\r\n${RULE}\r\n  ? for shortcuts\r\n`)
+    expect((await service.activity()).autoMode).toBe(true)
   })
 })
 

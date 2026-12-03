@@ -9,7 +9,15 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { agentApi, evidenceDir, expectNoViolations, setTheme } from './fixtures'
-import { type AiLaunched, cleanupAiDirs, launchAi, openPanel, startFake, waitForEvent } from './ai-harness'
+import {
+  type AiLaunched,
+  cleanupAiDirs,
+  launchAi,
+  openPanel,
+  startFake,
+  terminal,
+  waitForEvent
+} from './ai-harness'
 
 let h: AiLaunched
 const scratch: string[] = []
@@ -126,6 +134,63 @@ test("(a) the user's own session: answer in the app -> the app tells the AI exac
 })
 
 const page = (x: AiLaunched): Page => x.page
+
+test('(i) a permission question is open: the turn comes to the AI, but not one byte is typed; the user answers, then it is told', async () => {
+  h = await launchAi(SCENARIO, { ...FAST, FAKE_AI_PERMISSION: '1' })
+  const { page: p } = h
+  await startRun(p)
+  await startFake(p)
+  await waitForEvent(h, (e) => e.event === 'dialog', 'the fake program showing its question')
+  const stats = await h.stats()
+  const runId = stats.runs[0]!.id
+  const api = agentApi(stats)
+  await api.submit(runId, 'analysis', 'design_brief', '{"v":1}')
+  await api.advance(runId)
+  await expect(p.getByTestId('question-text')).toBeVisible()
+  await p.getByTestId('question-input').fill('2,8')
+  await p.getByTestId('question-submit').click()
+  await expect(p.getByTestId('run-pill')).toContainText('Yapay zekâ bekleniyor')
+
+  // the screen says a question waits for the user, in the dock and (panel closed) in the top bar
+  await expect(p.getByTestId('agent-asking')).toContainText(
+    'Yapay zekâ senden bir onay bekliyor: terminale bak'
+  )
+  await expect(p.getByTestId('ai-asking')).toBeVisible()
+  await p.getByTestId('ai-toggle').click() // close the panel
+  await expect(p.getByTestId('ai-toggle-asking')).toContainText('Onay bekliyor')
+
+  // long enough for the quiet time and several polls: nothing at all reached the program
+  await p.waitForTimeout(4000)
+  expect(nudges(h)).toHaveLength(0)
+  expect(h.events().filter((e) => e.event === 'dialog-input' || e.event === 'input')).toEqual([])
+  // not even the button's request goes through (the renderer cannot make the app answer a question)
+  const manual = await p.evaluate((id) => window.cadai.aiNudge({ runId: id, manual: true }), runId)
+  expect(manual).toEqual({ ok: false, code: 'dialog' })
+  expect(h.events().filter((e) => e.event === 'dialog-input' || e.event === 'input')).toEqual([])
+
+  // the user answers in the terminal; the input box comes back; only then the app tells the AI
+  await openPanel(p)
+  await terminal(p).click()
+  await p.keyboard.type('1')
+  await p.keyboard.press('Enter')
+  await waitForEvent(h, (e) => e.event === 'dialog-answered', 'the answer to the question')
+  const nudge = await waitForEvent(
+    h,
+    (e) => e.event === 'nudge',
+    'the your-turn line after the answer',
+    30_000
+  )
+  expect(nudge.run).toBe(runId)
+  expect(
+    h
+      .events()
+      .filter((e) => e.event === 'dialog-input')
+      .map((e) => e.data)
+      .join('')
+  ).toBe('1\r') // only what the user typed
+  expect(nudges(h)).toHaveLength(1)
+  await expect(p.getByTestId('agent-asking')).toHaveCount(0)
+})
 
 test('(b) while the AI is busy nothing is typed; once it falls idle with the turn still its own, it is told', async () => {
   const file = scriptPath()

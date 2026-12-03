@@ -1,5 +1,8 @@
-import { useContext, useRef } from 'react'
+import { useContext, useRef, useSyncExternalStore } from 'react'
+import { connectionStatus } from '../state/connection'
 import { ControllerContext } from '../state/context'
+import { useDecisionBlock } from '../state/useDecisionBlock'
+import type { CadaiBridge } from '../../shared/bridge'
 import type { StationId } from '../api'
 import type { Brief } from '../state/designBrief'
 import type { Verdict } from '../state/runDocs'
@@ -9,10 +12,13 @@ import type { AgentPresence } from '../state/agentPresence'
 import { CONNECT_TEXT } from '../state/agentText'
 import { AgentConnections, type ConnectionsBridge } from './AgentConnections'
 import { AiSettings, type AiSettingsBridge } from './AiSettings'
+import { AllowedFolders } from './AllowedFolders'
 import { PrintSettings } from './PrintSettings'
 import { type PrintDocs, ReportPanel } from './ReportPanel'
 import type { ImageSource } from './VisualEvidence'
 import { SummaryPanel } from './SummaryPanel'
+
+const noSubscribe = (): (() => void) => () => {}
 
 export type SideTab = 'input' | 'report' | 'settings'
 
@@ -29,7 +35,7 @@ interface Props {
   source: ImageSource | null
   /** The AI client(s) attached to the daemon, for the Ayarlar tab. */
   presence: AgentPresence
-  bridge: ConnectionsBridge & AiSettingsBridge
+  bridge: ConnectionsBridge & AiSettingsBridge & Partial<Pick<CadaiBridge, 'pickFolder'>>
   /** Documents of the print stations (printability, slice, feedback). */
   print?: PrintDocs | null
 }
@@ -55,6 +61,10 @@ export function SidePanel({
 }: Props) {
   const list = useRef<HTMLDivElement>(null)
   const controller = useContext(ControllerContext)
+  const blockedReason = useDecisionBlock(controller)
+  const ready = useSyncExternalStore(controller ? controller.subscribe : noSubscribe, () =>
+    controller ? connectionStatus(controller.getState().connection) === 'connected' : false
+  )
 
   function onKeyDown(e: React.KeyboardEvent): void {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
@@ -137,6 +147,14 @@ export function SidePanel({
           hidden={tab !== 'settings'}
         >
           {controller ? <PrintSettings controller={controller} /> : null}
+          {controller && bridge.pickFolder ? (
+            <AllowedFolders
+              api={controller.folders}
+              pickFolder={bridge.pickFolder}
+              blocked={blockedReason}
+              ready={ready}
+            />
+          ) : null}
           <AiSettings bridge={bridge} />
           <AgentConnections presence={presence} bridge={bridge} />
         </div>

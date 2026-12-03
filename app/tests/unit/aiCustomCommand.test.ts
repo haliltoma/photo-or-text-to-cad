@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
+  describeCommand,
   fillPlaceholders,
   loadCustomCommand,
   parseCommandLine,
@@ -58,6 +59,51 @@ describe('parseCommandLine: words, never a shell', () => {
     expect(parseCommandLine('tool\u0000').ok).toBe(false)
     expect(parseCommandLine('x'.repeat(2001)).ok).toBe(false)
     expect(parseCommandLine(42 as unknown as string).ok).toBe(false)
+  })
+})
+
+describe('what could hide an argument is refused (never trimmed or cut)', () => {
+  it('tabs, no-break spaces, zero-width and direction marks are refused', () => {
+    for (const bad of [
+      'tool\t--x',
+      'tool\u00a0--x',
+      'tool\u200b--x',
+      'tool \u202e--x',
+      'tool\u2028--x',
+      'tool\u3000--x',
+      'tool \ufeff--x',
+      'tool\u0085--x'
+    ]) {
+      expect(parseCommandLine(bad).ok, JSON.stringify(bad)).toBe(false)
+    }
+    expect(parseCommandLine('tool --x "a b"').ok).toBe(true)
+  })
+
+  it('more than 24 arguments is refused with a message, not cut to 24', () => {
+    const ok = parseCommandLine(`tool ${Array.from({ length: 24 }, (_, i) => `a${i}`).join(' ')}`)
+    expect(ok.ok).toBe(true)
+    const tooMany = parseCommandLine(`tool ${Array.from({ length: 25 }, (_, i) => `a${i}`).join(' ')}`)
+    expect(tooMany).toMatchObject({ ok: false })
+    expect(tooMany.ok ? '' : tooMany.message).toContain('24')
+  })
+
+  it('an argument pushed away by a run of spaces is on its own numbered line in the confirmation', () => {
+    const line = `tool --safe "x${' '.repeat(300)}" --evil-flag`
+    const p = parsed(line)
+    const text = describeCommand(p.file, p.args)
+    const rows = text.split('\n')
+    expect(rows).toContain('  2: "x' + '␣'.repeat(300) + '"')
+    expect(rows).toContain('  3: "--evil-flag"')
+    expect(rows).toContain('  1: "--safe"')
+    expect(rows[0]).toBe('Program:')
+    expect(rows).toContain('Argümanlar (3):')
+  })
+
+  it('an argument that ends in spaces or is empty is visible as such', () => {
+    const p = parsed('tool "a  " ""')
+    expect(describeCommand(p.file, p.args)).toContain('1: "a␣␣"')
+    expect(describeCommand(p.file, p.args)).toContain('2: ""')
+    expect(describeCommand('tool', [])).toContain('(yok)')
   })
 })
 

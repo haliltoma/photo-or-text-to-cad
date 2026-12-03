@@ -54,7 +54,16 @@ export function resolveDaemonCommand(
     throw new Error(`Python bulunamadı: ${python} (core/ içinde "uv sync" çalıştırın)`)
   }
 
-  const args = ['-m', 'cadai_core.daemon', '--parent-watch', '--idle-exit', String(IDLE_EXIT_SECONDS)]
+  // `--decision-key required`: the user's decisions need the key only this app gets (stdout handshake).
+  const args = [
+    '-m',
+    'cadai_core.daemon',
+    '--parent-watch',
+    '--idle-exit',
+    String(IDLE_EXIT_SECONDS),
+    '--decision-key',
+    'required'
+  ]
   if (env.CADAI_DATA_DIR) args.push('--data-dir', env.CADAI_DATA_DIR)
   if (devOrigin) args.push('--dev-origin', devOrigin)
   if (env.CADAI_DAEMON_ARGS) {

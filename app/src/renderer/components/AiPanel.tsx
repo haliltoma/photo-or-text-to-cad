@@ -143,6 +143,9 @@ export function AiPanel({
           {AI_TEXT.close}
         </button>
       </header>
+      {running && activity?.running ? (
+        <AskingNotice activity={activity} clientName={session.clientName} />
+      ) : null}
       <div className="ai-body">
         {session ? (
           <TerminalView
@@ -231,6 +234,34 @@ function Grip({
 }
 
 /* eslint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */
+
+/** A question waits for the user in the terminal (the app never answers it), and the "no questions asked" note. */
+function AskingNotice({ activity, clientName }: { activity: AiActivity; clientName: string }) {
+  if (activity.state !== 'dialog' && !activity.autoMode) return null
+  return (
+    <div className="ai-notices">
+      {activity.state === 'dialog' ? (
+        <div className="ai-asking" role="alert" data-testid="ai-asking">
+          <Icon name="waiting" size={16} className="st-waiting" />
+          <p>
+            <b>{AI_TEXT.asking}</b> {AI_TEXT.askingHelp}
+            {activity.dialog === 'trust' ? (
+              <>
+                {' '}
+                <span data-testid="ai-asking-trust">{AI_TEXT.askingTrust(clientName)}</span>
+              </>
+            ) : null}
+          </p>
+        </div>
+      ) : null}
+      {activity.autoMode ? (
+        <p className="ai-automode help" data-testid="ai-automode">
+          {AI_TEXT.autoModeNote(clientName)}
+        </p>
+      ) : null}
+    </div>
+  )
+}
 
 function SessionBar({
   api,

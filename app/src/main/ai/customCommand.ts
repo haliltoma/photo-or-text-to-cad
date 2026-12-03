@@ -16,8 +16,11 @@ export type ParsedCommand = { ok: true; file: string; args: string[] } | { ok: f
 export function parseCommandLine(line: string): ParsedCommand {
   if (typeof line !== 'string') return { ok: false, message: 'Komut metin olmalı.' }
   if (line.length > AI_LIMITS.commandChars) return { ok: false, message: 'Komut çok uzun.' }
-  if (hasControlChar(line)) {
-    return { ok: false, message: 'Komut tek satır olmalı ve denetim karakteri içermemeli.' }
+  if (hasHiddenChar(line)) {
+    return {
+      ok: false,
+      message: 'Komut tek satır olmalı; sekme, denetim karakteri ve görünmeyen karakterler olmamalı.'
+    }
   }
   const words: string[] = []
   let current = ''
@@ -50,16 +53,34 @@ export function parseCommandLine(line: string): ParsedCommand {
   if (inWord) words.push(current)
   const [file, ...args] = words
   if (!file) return { ok: false, message: 'Komut boş.' }
+  if (args.length > AI_LIMITS.commandArgs) {
+    return { ok: false, message: `Komutta en fazla ${AI_LIMITS.commandArgs} argüman olabilir.` }
+  }
   return { ok: true, file, args }
 }
 
-/** Any control character (line breaks and tabs included except the plain tab) is refused. */
-function hasControlChar(text: string): boolean {
-  for (let i = 0; i < text.length; i++) {
-    const c = text.charCodeAt(i)
-    if ((c < 0x20 && c !== 0x09) || c === 0x7f) return true
-  }
-  return false
+/**
+ * Anything that could hide where an argument starts or ends is refused: control characters (tabs and line breaks
+ * included; the only separator is the plain space), no-break and other exotic spaces, zero-width and
+ * direction-changing characters.
+ */
+const HIDDEN_CHAR_RE =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u001f\u007f-\u009f\u00a0\u00ad\u061c\u115f\u1160\u180e\u2000-\u200f\u2028-\u202f\u205f-\u206f\u3000\u3164\ufeff\uffa0\ufff9-\ufffb]/
+function hasHiddenChar(text: string): boolean {
+  return HIDDEN_CHAR_RE.test(text)
+}
+
+/**
+ * The text of the confirmation: the program and EVERY argument on a line of its own, in quotes, with spaces
+ * drawn as "␣", so nothing can be pushed out of sight by padding and an argument that ends in spaces shows it.
+ */
+export function describeCommand(file: string, args: readonly string[]): string {
+  const show = (word: string): string => JSON.stringify(word).replace(/ /g, '␣')
+  const lines = [`Program:`, `  ${show(file)}`, '', `Argümanlar (${args.length}):`]
+  if (args.length === 0) lines.push('  (yok)')
+  args.forEach((a, i) => lines.push(`  ${i + 1}: ${show(a)}`))
+  return lines.join('\n')
 }
 
 /** Replaces the placeholder inside each argument (never in the program name). */

@@ -1300,3 +1300,65 @@ dialog .actions {
 .agent-stuck p {
   color: var(--text-primary);
 }
+
+/* A question on the AI terminal waits for the user: calm but unmistakable (never red: nothing is wrong). */
+.ai-asking {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--status-waiting-edge);
+  border-left: 4px solid var(--status-waiting);
+  border-radius: var(--radius-2);
+  background: var(--status-waiting-bg);
+}
+.ai-asking p {
+  margin: 0;
+  color: var(--text-primary);
+}
+.ai-notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) 0;
+}
+.ai-automode {
+  margin: 0;
+}
+.ai-asking-mark {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--status-waiting-bg);
+  border: 1px solid var(--status-waiting-edge);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+}
+
+/* Ayarlar: folders the AI may name input files from. */
+.fd-sub {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.fd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.fd-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.fd-list code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+.fd-error {
+  color: var(--status-failed);
+}

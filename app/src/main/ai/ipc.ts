@@ -2,6 +2,7 @@ import type { BrowserWindow, Dialog, IpcMain, IpcMainInvokeEvent, Shell } from '
 import { IPC } from '../../shared/bridge'
 import { DEFAULT_AI_SETTINGS } from '../../shared/aiNudge'
 import type { AiSaveCommandResult, AiStatus } from '../../shared/aiSession'
+import { describeCommand, parseCommandLine } from './customCommand'
 import { safeExternalUrl } from './links'
 import type { AiService } from './service'
 import type { AiSessionManager } from './sessionManager'
@@ -104,6 +105,9 @@ export async function confirmCustomCommand(
   window: BrowserWindow | null,
   commandLine: string
 ): Promise<boolean> {
+  // Whatever reaches the dialog was parsed the way it will be run; a line that does not parse is never shown.
+  const parsed = parseCommandLine(commandLine)
+  if (!parsed.ok) return false
   const options = {
     type: 'warning' as const,
     buttons: ['Vazgeç', 'Kaydet'],
@@ -112,7 +116,7 @@ export async function confirmCustomCommand(
     noLink: true,
     title: 'Özel komutu kaydet',
     message: 'Bu komut bu bilgisayarda çalıştırılacak:',
-    detail: `${commandLine}\n\nKaydet?`
+    detail: `${describeCommand(parsed.file, parsed.args)}\n\nKaydet?`
   }
   const answer = window ? await dialog.showMessageBox(window, options) : await dialog.showMessageBox(options)
   return answer.response === 1

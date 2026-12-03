@@ -31,6 +31,10 @@ export const AGENT_TEXT = {
     stuck: 'Yapay zekâ yanıt vermiyor.',
     stuckRest:
       'Hat yapay zekâyı bekliyor ama terminalde etkinlik yok. Devam ettirmeyi dene; olmazsa yeniden başlat.',
+    asking: 'Yapay zekâ senden bir onay bekliyor: terminale bak.',
+    askingRest: 'Uygulama bu soruya hiçbir şey yazmaz; yanıtı sen terminalde verirsin. Sonra hat devam eder.',
+    askingTrust:
+      'Yapay zekâ programı bu klasöre güvenip güvenmediğini soruyor (uygulamanın kendi çalışma klasörü).',
     resume: 'Devam ettir',
     resumeSending: 'Gönderiliyor…',
     restart: 'Yapay zekâyı yeniden başlat',

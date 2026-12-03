@@ -51,7 +51,30 @@ const isDecision = (id) => DECISION_PREFIXES.some((p) => id.startsWith(p))
  * @property {string} [mcpName]      optional `name` the listed MCP client reports (the real daemon does not send one yet)
  */
 
-export function createMockDaemon({ scenario = {}, origins = ['app://cadai'], port = 0 } = {}) {
+const DECISION_ID = '[A-Za-z0-9_-]+'
+/** The routes of core/daemon/user_decisions.py (+ the user's inputs) that need the decision key in `required` mode. */
+const DECISION_ROUTES = [
+  ['POST', new RegExp(`^/v1/runs/${DECISION_ID}/answers$`)],
+  ['POST', new RegExp(`^/v1/runs/${DECISION_ID}/waive$`)],
+  ['PUT', /^\/v1\/settings$/],
+  ['PUT', /^\/v1\/settings\/allowed-folders$/],
+  ['PUT', /^\/v1\/print\/setup$/],
+  ['PUT', /^\/v1\/print\/calibration$/],
+  ['PUT', new RegExp(`^/v1/runs/${DECISION_ID}/options$`)],
+  ['POST', /^\/v1\/print\/slicer\/update$/],
+  ['POST', new RegExp(`^/v1/runs/${DECISION_ID}/inputs$`)]
+]
+
+/**
+ * `decisionKeyMode`: null = a daemon that knows no decision key; 'optional' | 'required' like the real one.
+ * The key is in `api.decisionKey` (the CLI puts it in the stdout handshake only).
+ */
+export function createMockDaemon({
+  scenario = {},
+  origins = ['app://cadai'],
+  port = 0,
+  decisionKeyMode = null
+} = {}) {
   /** @type {Scenario} */
   const sc = {
     stationMs: 150,
@@ -85,7 +108,16 @@ export function createMockDaemon({ scenario = {}, origins = ['app://cadai'], por
   const startedAt = Date.now()
   const projects = new Map()
   const runs = new Map()
-  const stats = { sseConnects: [], sseOpen: 0, requests: 0 }
+  const stats = {
+    sseConnects: [],
+    sseOpen: 0,
+    requests: 0,
+    decisionsKeyed: 0,
+    decisionsRefused: 0,
+    keyLeaks: 0
+  }
+  const decisionKey = randomBytes(32).toString('base64url')
+  const allowedFolders = { folders: [], defaults: ['/Users/test/Desktop', '/Users/test/Documents'] }
   const sseSockets = new Set()
   let holdSseUntil = 0
   let idCounter = 0
@@ -698,6 +730,45 @@ export function createMockDaemon({ scenario = {}, origins = ['app://cadai'], por
       }
       const isHealth = path === '/v1/health'
       checkSecurity(req, !isHealth)
+      // A request that carries the key anywhere but the header is a leak (the renderer must never hold it).
+      if (decisionKeyMode && (req.url ?? '').includes(decisionKey)) stats.keyLeaks += 1
+      if (decisionKeyMode && DECISION_ROUTES.some(([mm, re]) => mm === req.method && re.test(path))) {
+        const sent = req.headers['x-cadai-decision-key']
+        if (sent !== undefined && sent !== decisionKey) {
+          stats.decisionsRefused += 1
+          throw new HttpError(403, 'forbidden', 'the decision key is wrong', 'send the key of this daemon')
+        }
+        if (sent === undefined && decisionKeyMode === 'required') {
+          stats.decisionsRefused += 1
+          throw new HttpError(
+            403,
+            'decision_key_required',
+            'decision not possible: this daemon was not started by the app, so the app has no decision key',
+            'start the app first, or restart the daemon from the app'
+          )
+        }
+        if (sent !== undefined) stats.decisionsKeyed += 1
+      }
+      if (path === '/v1/settings/allowed-folders') {
+        if (m0(req) === 'GET') return send(res, 200, allowedFolders)
+        if (m0(req) === 'PUT') {
+          const body = await readJson(req)
+          if (!Array.isArray(body.folders) || body.folders.some((f) => typeof f !== 'string'))
+            throw new HttpError(400, 'invalid_request', 'folders must be a list of paths')
+          const bad = body.folders.find((f) => /\.ssh|\.aws|\/Library\b/.test(f))
+          if (bad)
+            throw new HttpError(
+              400,
+              'invalid_request',
+              `This folder cannot be allowed: ${bad} may hold credentials.`,
+              'choose a folder of your own files'
+            )
+          allowedFolders.folders = body.folders
+          return send(res, 200, allowedFolders)
+        }
+      }
+      if (path === '/v1/settings' && req.method === 'GET' && decisionKeyMode)
+        return send(res, 200, { ...printMock.state.settings, decision_key: decisionKeyMode })
       const m = req.method
 
       if (isHealth) {
@@ -1008,9 +1079,11 @@ export function createMockDaemon({ scenario = {}, origins = ['app://cadai'], por
     }
   })
 
+  const m0 = (req) => req.method
   let actualPort = 0
   const api = {
     token,
+    decisionKey: decisionKeyMode ? decisionKey : null,
     get port() {
       return actualPort
     },
@@ -1028,6 +1101,10 @@ export function createMockDaemon({ scenario = {}, origins = ['app://cadai'], por
       sseConnects: stats.sseConnects,
       sseOpen: stats.sseOpen,
       requests: stats.requests,
+      decisionsKeyed: stats.decisionsKeyed,
+      decisionsRefused: stats.decisionsRefused,
+      keyLeaks: stats.keyLeaks,
+      allowedFolders: allowedFolders.folders,
       runs: [...runs.values()].map((c) => ({
         id: c.run.id,
         status: c.run.status,

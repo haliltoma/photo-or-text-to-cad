@@ -9,6 +9,8 @@ import {
   isDim
 } from '../../shared/aiSession'
 import type { EmbeddedId } from '../../shared/aiClients'
+import { type ScreenReading, readScreen } from './idle'
+import { ScreenReader } from './screen'
 
 /** The part of a node-pty terminal the manager uses (a fake in tests). */
 export interface PtyLike {
@@ -46,6 +48,21 @@ export interface ManagerDeps {
   enterDelayMs?: number
 }
 
+/** What the visible screen of the live session shows, read after all output so far has been parsed. */
+export interface ScreenSnapshot {
+  lines: string[]
+  reading: ScreenReading
+  bracketedPaste: boolean
+}
+
+export type SendLineResult =
+  | { ok: true }
+  | {
+      ok: false
+      reason: 'no_session' | 'invalid' | 'refused' | 'typed' | 'busy' | 'failed'
+      reading: ScreenReading | null
+    }
+
 /** The facts the activity check needs, taken from the live session. */
 export interface SessionFacts {
   id: string
@@ -55,7 +72,8 @@ export interface SessionFacts {
   lastInputAt: number | null
   nudges: number
   lastNudgeAt: number | null
-  tail: string
+  /** The footer said "auto mode on" / "bypass permissions on" at some point in this session (a guess). */
+  autoMode: boolean
 }
 
 /** A line the app types must be one plain line: no line break, no escape character. */
@@ -66,8 +84,10 @@ function hasLineBreakOrEscape(text: string): boolean {
   return false
 }
 
-/** How much of the end of the output is kept for the idle check (raw, with escape sequences). */
-const TAIL_CHARS = 6000
+/** Select-all-left in the program's input box (Ctrl+U): takes back a line the app typed but did not send. */
+const CLEAR_INPUT = '\u0015'
+const PASTE_START = '\u001b[200~'
+const PASTE_END = '\u001b[201~'
 
 const DEFAULT_STEPS = { hangUpMs: 1500, terminateMs: 1500, killMs: 3000 }
 
@@ -98,7 +118,13 @@ interface Live {
   lastInputAt: number | null
   nudges: number
   lastNudgeAt: number | null
-  tail: string
+  screen: ScreenReader
+  autoMode: boolean
+  /** A line of the app is being typed (text, check, Enter): no second one starts meanwhile. */
+  sending: boolean
+  /** Start and size of the window in which the renderer's writes are counted. */
+  writeWindowAt: number
+  writtenInWindow: number
   chunks: string[]
   buffered: number
   /** Characters produced since the session began (never decreases; the replay is the tail of it). */
@@ -159,7 +185,11 @@ export class AiSessionManager {
       lastInputAt: null,
       nudges: 0,
       lastNudgeAt: null,
-      tail: '',
+      screen: new ScreenReader(cols, rows),
+      autoMode: false,
+      sending: false,
+      writeWindowAt: this.clock(),
+      writtenInWindow: 0,
       chunks: [],
       buffered: 0,
       total: 0,
@@ -204,6 +234,14 @@ export class AiSessionManager {
     const s = this.ownLive(sessionId)
     if (!s || typeof data !== 'string' || data.length === 0 || data.length > AI_LIMITS.writeChars)
       return false
+    // Rate limit: a window of keystrokes/pastes has a budget, so a runaway page cannot flood the terminal.
+    const now = this.clock()
+    if (now - s.writeWindowAt >= AI_LIMITS.writeWindowMs) {
+      s.writeWindowAt = now
+      s.writtenInWindow = 0
+    }
+    if (s.writtenInWindow + data.length > AI_LIMITS.writeBudgetChars) return false
+    s.writtenInWindow += data.length
     try {
       s.pty.write(data)
       s.lastInputAt = this.clock()
@@ -225,8 +263,20 @@ export class AiSessionManager {
       lastInputAt: s.lastInputAt,
       nudges: s.nudges,
       lastNudgeAt: s.lastNudgeAt,
-      tail: s.tail
+      autoMode: s.autoMode
     }
+  }
+
+  /** The visible screen of the live session, after the output received so far is parsed; null without a session. */
+  async screen(): Promise<ScreenSnapshot | null> {
+    const s = this.live
+    if (!s || s.state !== 'running') return null
+    await s.screen.settled()
+    if (this.live !== s || s.state !== 'running') return null
+    const lines = s.screen.lines()
+    const reading = readScreen(lines)
+    if (reading.autoMode) s.autoMode = true
+    return { lines, reading, bracketedPaste: s.screen.bracketedPaste }
   }
 
   /** Current time of the manager's clock (so ages are computed against the same clock). */
@@ -235,29 +285,54 @@ export class AiSessionManager {
   }
 
   /**
-   * Types one line the APP built (never text from the renderer) into the live session: the text, then Enter as
-   * its own write after a short pause. Does not count as the user's typing.
+   * Types one line the APP built (never text from the renderer) into the live session, in three steps that stay
+   * one decision: (1) read the screen and ask `allow`; (2) type the text, as a bracketed paste when the program
+   * asked for that mode (so its content is never read as key presses); (3) after a short pause read the screen
+   * AGAIN, and only if `allow` still says yes press Enter. When it does not, Enter is NOT pressed and the typed
+   * text is taken back out of the input box. Does not count as the user's typing; a key the user presses between
+   * the steps also cancels the line.
    */
-  sendLine(text: string): boolean {
+  async sendLine(text: string, allow: (reading: ScreenReading) => boolean): Promise<SendLineResult> {
     const s = this.live
-    if (!s || s.state !== 'running' || text.length === 0 || hasLineBreakOrEscape(text)) return false
+    if (!s || s.state !== 'running') return { ok: false, reason: 'no_session', reading: null }
+    if (text.length === 0 || hasLineBreakOrEscape(text))
+      return { ok: false, reason: 'invalid', reading: null }
+    if (s.sending) return { ok: false, reason: 'busy', reading: null }
+    s.sending = true
     try {
-      s.pty.write(text)
-    } catch {
-      return false
-    }
-    s.nudges += 1
-    s.lastNudgeAt = this.clock()
-    setTimeout(() => {
-      if (this.live === s && s.state === 'running') {
+      const before = await this.screen()
+      if (!before) return { ok: false, reason: 'no_session', reading: null }
+      if (!allow(before.reading)) return { ok: false, reason: 'refused', reading: before.reading }
+      const inputMark = s.lastInputAt
+      const typedAs = before.bracketedPaste ? `${PASTE_START}${text}${PASTE_END}` : text
+      try {
+        s.pty.write(typedAs)
+      } catch {
+        return { ok: false, reason: 'failed', reading: before.reading }
+      }
+      s.nudges += 1
+      s.lastNudgeAt = this.clock()
+      await new Promise<void>((r) => setTimeout(r, this.deps.enterDelayMs ?? 150))
+      if (this.live !== s || s.state !== 'running') return { ok: false, reason: 'no_session', reading: null }
+      const after = await this.screen()
+      const typedByUser = s.lastInputAt !== inputMark
+      if (!after || typedByUser || !allow(after.reading)) {
         try {
-          s.pty.write('\r')
+          s.pty.write(CLEAR_INPUT)
         } catch {
           /* gone */
         }
+        return { ok: false, reason: typedByUser ? 'typed' : 'refused', reading: after?.reading ?? null }
       }
-    }, this.deps.enterDelayMs ?? 150)
-    return true
+      try {
+        s.pty.write('\r')
+      } catch {
+        return { ok: false, reason: 'failed', reading: after.reading }
+      }
+      return { ok: true }
+    } finally {
+      s.sending = false
+    }
   }
 
   resize(sessionId: unknown, cols: unknown, rows: unknown): boolean {
@@ -265,6 +340,7 @@ export class AiSessionManager {
     if (!s || !isDim(cols, AI_LIMITS.cols) || !isDim(rows, AI_LIMITS.rows)) return false
     try {
       s.pty.resize(cols, rows)
+      s.screen.resize(cols, rows)
       s.cols = cols
       s.rows = rows
       return true
@@ -315,7 +391,7 @@ export class AiSessionManager {
 
   private onData(s: Live, data: string): void {
     s.lastOutputAt = this.clock()
-    s.tail = (s.tail + data).slice(-TAIL_CHARS)
+    s.screen.write(data)
     s.total += data.length
     s.chunks.push(data)
     s.buffered += data.length
@@ -344,6 +420,7 @@ export class AiSessionManager {
   private onExit(s: Live, e: { exitCode: number; signal?: number }): void {
     this.flush(s)
     s.state = 'ended'
+    s.screen.dispose()
     s.exitCode = e.exitCode
     s.signal = e.signal ? e.signal : null
     s.endReason =

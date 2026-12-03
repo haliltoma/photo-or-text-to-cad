@@ -217,6 +217,19 @@ export const pidAlive = (pid: number): boolean => {
   }
 }
 
+/** Alive and not a zombie: a daemon that exited but whose parent (the MCP driver) has not reaped it still answers `kill -0`. */
+export const pidRunning = (pid: number): boolean => {
+  try {
+    return (
+      !execFileSync('ps', ['-o', 'stat=', '-p', String(pid)], { encoding: 'utf8' })
+        .trim()
+        .startsWith('Z') && pidAlive(pid)
+    )
+  } catch {
+    return false // ps exits 1 for an unknown pid
+  }
+}
+
 export async function until(cond: () => boolean | Promise<boolean>, ms = 15_000, what = 'condition') {
   const end = Date.now() + ms
   while (!(await cond())) {

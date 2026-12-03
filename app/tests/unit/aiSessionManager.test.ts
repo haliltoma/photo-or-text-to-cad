@@ -106,6 +106,29 @@ describe('AiSessionManager', () => {
     expect(pty.written).toHaveLength(1)
   })
 
+  it('a window of writes has a budget: a runaway page is cut off, a normal paste is not', () => {
+    let now = 1000
+    const pty = new FakePty()
+    const manager = new AiSessionManager({
+      spawnPty: () => pty,
+      killGroup: () => {},
+      emitData: () => {},
+      emitExit: () => {},
+      now: () => now
+    })
+    const r = manager.start(SPEC)
+    if (!r.ok) throw new Error('start')
+    const id = r.session.id
+    const piece = 'x'.repeat(AI_LIMITS.writeChars)
+    let accepted = 0
+    for (let i = 0; i < 100; i++) if (manager.write(id, piece)) accepted++
+    expect(accepted * AI_LIMITS.writeChars).toBeLessThanOrEqual(AI_LIMITS.writeBudgetChars)
+    expect(accepted).toBeGreaterThanOrEqual(20) // a 300 KB paste still fits
+    expect(manager.write(id, piece)).toBe(false)
+    now += AI_LIMITS.writeWindowMs
+    expect(manager.write(id, 'y')).toBe(true) // a new window
+  })
+
   it('validates the size before resizing', () => {
     const { manager, pty } = make()
     const r = manager.start(SPEC)

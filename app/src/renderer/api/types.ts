@@ -231,4 +231,14 @@ export interface SetupBody {
 /** `GET|PUT /v1/settings`. */
 export interface DaemonSettings {
   human_decisions: 'app_only' | 'relay'
+  /** Read-only: whether the daemon needs the app's decision key for decisions (`GET` only). */
+  decision_key?: 'optional' | 'required'
+}
+
+/** `GET|PUT /v1/settings/allowed-folders`: folders the AI may name as input files, besides the defaults. */
+export interface AllowedFolders {
+  /** Added by the user. */
+  folders: string[]
+  /** Built in (Desktop, Documents, Downloads, Pictures); not editable. */
+  defaults: string[]
 }

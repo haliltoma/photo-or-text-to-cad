@@ -24,6 +24,13 @@ describe('AiSettings (Ayarlar)', () => {
     expect(screen.getByText(/yalnızca hat araçlarını yükler/)).toBeInTheDocument()
   })
 
+  it('one plain sentence warns that "approve everything" means the app\'s lines run unquestioned', async () => {
+    render(<AiSettings bridge={bridge()} />)
+    expect(await screen.findByTestId('ai-auto-warning')).toHaveTextContent(
+      'Yapay zekâ programını "her şeyi kendiliğinden onayla" kipinde çalıştırırsan, bu uygulamanın ona yazdıkları da sorgusuz çalışır.'
+    )
+  })
+
   it('a change is sent as a single boolean field', async () => {
     const b = bridge()
     render(<AiSettings bridge={b} />)

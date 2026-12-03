@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { AiActivity } from '../../src/shared/aiNudge'
+import { DEFAULT_TIMING } from '../../src/shared/aiNudge'
 import type { AiSessionInfo, AiStatus } from '../../src/shared/aiSession'
 import { AiPanel } from '../../src/renderer/components/AiPanel'
 import { NO_AGENT } from '../../src/renderer/state/agentPresence'
@@ -78,8 +80,10 @@ function Harness({
   bridge,
   agent = NO_AGENT,
   initialDraft = '',
-  resume = null
+  resume = null,
+  activity = null
 }: {
+  activity?: AiActivity | null
   bridge: ReturnType<typeof makeBridge>['bridge']
   agent?: typeof NO_AGENT
   initialDraft?: string
@@ -102,11 +106,60 @@ function Harness({
       focus={{ target: null, seq: 0 }}
       onEscape={() => {}}
       resume={resume}
+      activity={activity}
     />
   )
 }
 
 afterEach(() => vi.restoreAllMocks())
+
+const act = (over: Partial<AiActivity> = {}): AiActivity => ({
+  running: true,
+  sessionId: 'sid-1',
+  state: 'idle',
+  quietMs: 6000,
+  typedMsAgo: null,
+  ageMs: 60_000,
+  nudges: 0,
+  dialog: null,
+  autoMode: false,
+  settings: { autoResume: true, lean: true },
+  timing: DEFAULT_TIMING,
+  ...over
+})
+
+describe('AiPanel: a question on the terminal and the "no questions asked" note', () => {
+  const live = () => makeBridge({ clients: [found(), custom()], session: session() })
+
+  it('a question is announced prominently, says the app writes nothing, and names the trust question', async () => {
+    const { bridge } = live()
+    render(<Harness bridge={bridge} activity={act({ state: 'dialog', dialog: 'question' })} />)
+    const box = await screen.findByTestId('ai-asking')
+    expect(box).toHaveAttribute('role', 'alert')
+    expect(box).toHaveTextContent('Yapay zekâ senden bir onay bekliyor: terminale bak')
+    expect(box).toHaveTextContent('Uygulama bu soruya hiçbir şey yazmaz')
+    expect(screen.queryByTestId('ai-asking-trust')).toBeNull()
+  })
+
+  it('the trust question is explained in its own words', async () => {
+    const { bridge } = live()
+    render(<Harness bridge={bridge} activity={act({ state: 'dialog', dialog: 'trust' })} />)
+    expect(await screen.findByTestId('ai-asking-trust')).toHaveTextContent(
+      'Programı bu klasöre güvenip güvenmediğini soruyor (uygulamanın kendi çalışma klasörü).'
+    )
+  })
+
+  it('no notice when idle or busy; the auto-mode note is calm information and stays', async () => {
+    const { bridge } = live()
+    const { rerender } = render(<Harness bridge={bridge} activity={act()} />)
+    await screen.findByTestId('ai-terminal')
+    expect(screen.queryByTestId('ai-asking')).toBeNull()
+    expect(screen.queryByTestId('ai-automode')).toBeNull()
+    rerender(<Harness bridge={bridge} activity={act({ autoMode: true, state: 'busy' })} />)
+    expect(await screen.findByTestId('ai-automode')).toHaveTextContent('Programı onay sormadan çalışıyor.')
+    expect(screen.getByTestId('ai-automode')).not.toHaveAttribute('role', 'alert')
+  })
+})
 
 describe('AiPanel with an open run', () => {
   const RESUME = { runId: 'r_c9d02b1d84b9b6641ee99509', projectId: 'p_ec6922a349ba436c1621ee0d', inputs: 5 }

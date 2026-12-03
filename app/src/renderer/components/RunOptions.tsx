@@ -2,6 +2,7 @@ import { useContext, useEffect, useId, useState } from 'react'
 import { ControllerContext } from '../state/context'
 import { PRINT_TEXT as T } from '../state/printText'
 import { usePrint } from '../state/usePrint'
+import { useDecisionBlock } from '../state/useDecisionBlock'
 
 /**
  * "Dilimleme yapma, yalnızca model dosyalarını ver": a per-run switch. It is saved at once (the line reads it
@@ -30,6 +31,7 @@ function RunOptionsBody({
   controller: NonNullable<React.ContextType<typeof ControllerContext>>
 }) {
   const print = usePrint(controller)
+  const blocked = useDecisionBlock(controller)
   const id = useId()
   const [modelOnly, setModelOnly] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
@@ -50,7 +52,8 @@ function RunOptionsBody({
           id={id}
           type="checkbox"
           checked={modelOnly === true}
-          disabled={busy || modelOnly === null}
+          disabled={busy || modelOnly === null || blocked !== null}
+          title={blocked ?? undefined}
           data-testid="model-only"
           aria-describedby={`${id}-h`}
           onChange={(e) => {

@@ -12,13 +12,18 @@
 //                     (python SDK), call `project list` and keep the session open; needs FAKE_AI_PYTHON
 //   FAKE_AI_STUBBORN  ignore SIGHUP and SIGTERM (only SIGKILL ends it)
 //
-// Like the real program in an interactive terminal it shows an input box (`│ > ` and `? for shortcuts`, like the real one) when it is idle, and a
-// line with "esc to interrupt" (repeated) while it is busy. Every line it receives is recorded as {event:'line'}.
+// Like the real program in an interactive terminal it shows an input box (a rule, a `❯` line, a rule and a footer
+// with "auto mode on", as the real one draws it) when it is idle, and lines with "esc to interrupt" (repeated) while
+// it is busy. Every line it receives is recorded as {event:'line'}.
 // The app's "your turn" line (`[cadai app] It is your turn again on run <id>: ...`) is recorded as {event:'nudge'}
 // and answered by a scripted behaviour:
 //   FAKE_AI_NUDGE_WORK_MS   how long it "works" after the line (default 300)
 //   FAKE_AI_IGNORE_NUDGE=1  records the line and does nothing (an AI that does not answer)
 //   FAKE_AI_BUSY_START_MS   works (busy) for this long right after it starts, then idles
+//   FAKE_AI_PERMISSION=1    shows a permission question (a menu: `❯ 1. Yes`, "Esc to cancel") instead of the input
+//                           box, answers nothing by itself and records every byte it receives meanwhile as
+//                           {event:'dialog-input'}; typing `1` + Enter (or `y`) at it ends the question, then the
+//                           input box comes back (record: {event:'dialog-answered'})
 //   FAKE_AI_SCRIPT          path of a JSON file {"base","token","actions":[{"post":"/v1/runs/{run}/...","body":{}}]}: HTTP
 //                           calls to the (mock) daemon made after the nudge, `{run}` = the run id of the line
 //   FAKE_AI_MCP_SCRIPT      path of a JSON file {"actions":[{"tool","args"}]}: the same, through the REAL MCP server
@@ -94,9 +99,20 @@ out(`FAKE-AI READY args=${JSON.stringify(argv)}\n`)
 out('\u001b[?2004h') // bracketed paste on, like a real TUI
 
 let busy = false
+const RULE = '─'.repeat(60)
 const showPrompt = () => {
-  out('\n╭──────────────────╮\n│ > \n╰──────────────────╯\n  ? for shortcuts\n')
+  out(`\n${RULE}\n❯\u00a0\n${RULE}\n  ⏵⏵ auto mode on (shift+tab to cycle)\n`)
   note({ event: 'idle' })
+}
+let dialogOpen = false
+let dialogLine = ''
+/** A permission question like the real program's: a menu with the cursor on "Yes". */
+function showPermission() {
+  dialogOpen = true
+  out(
+    " Bash command\n   rm -rf ~/x\n Do you want to proceed?\n ❯ 1. Yes\n   2. Yes, and don't ask again\n   3. No\n Esc to cancel\n"
+  )
+  note({ event: 'dialog' })
 }
 /** Busy for `ms` (output keeps flowing, with the "esc to interrupt" mark), then back to the prompt. */
 function work(ms, after) {
@@ -105,6 +121,7 @@ function work(ms, after) {
   const spin = setInterval(() => out('fake-ai: working... (esc to interrupt)\n'), 150)
   setTimeout(async () => {
     clearInterval(spin)
+    out('fake-ai: finishing\n')
     try {
       await after?.()
     } catch (err) {
@@ -190,9 +207,31 @@ function handleLine(cmd) {
 }
 
 process.stdin.on('data', (data) => {
-  note({ event: 'input', data })
+  if (dialogOpen) {
+    // Everything that arrives while the question is open is recorded; only the user's answer ends it.
+    note({ event: 'dialog-input', data })
+    for (const ch of data) {
+      if (ch !== '\r') {
+        dialogLine += ch
+        continue
+      }
+      const answer = dialogLine.trim()
+      dialogLine = ''
+      if (answer === '1' || answer === 'y') {
+        dialogOpen = false
+        out('\u001b[2J\u001b[H') // the question is gone; the input box is drawn again
+        note({ event: 'dialog-answered' })
+        showPrompt()
+        return
+      }
+    }
+    return
+  }
+  note({ event: 'input', data, pasted: data.includes('\u001b[200~') })
   out(`got:${JSON.stringify(data)}\n`)
-  for (const ch of data) {
+  // Bracketed paste (mode 2004 is on): the markers are not text.
+  // eslint-disable-next-line no-control-regex
+  for (const ch of data.replace(/\u001b\[20[01]~/g, '')) {
     if (ch === '\r') {
       const cmd = line.trim()
       line = ''
@@ -252,6 +291,7 @@ if (process.env.FAKE_AI_MCP === '1') {
 const first = argv[0] && !argv[0].startsWith('-') ? argv[0] : null
 const busyStart = Number(process.env.FAKE_AI_BUSY_START_MS ?? 0)
 setImmediate(() => {
+  if (process.env.FAKE_AI_PERMISSION === '1') return showPermission()
   if (busyStart > 0) work(busyStart)
   else showPrompt()
   if (first) for (const l of first.split('\n')) handleLine(l.trim())

@@ -14,6 +14,7 @@ import {
   processes,
   daemonFlags,
   pidAlive,
+  pidRunning,
   realFlags,
   shortId,
   sleep,
@@ -40,7 +41,10 @@ async function newJob(mcp: McpSession, name = 'Claude braketi') {
   await mcp.ok('line', {
     action: 'add_input',
     run_id: run.run_id,
-    input: { kind: 'text', text: '40x60 mm, 4 delikli L braket' }
+    input: {
+      kind: 'text',
+      text: '60x40x34 mm L braket, 4 adet M4 delik. Delikler yan kenardan 15 mm; tabanda köşeden 28 mm, dik kanatta 22 mm yükseklikte.'
+    }
   })
   return { projectId: project.id, runId: run.run_id }
 }
@@ -48,7 +52,7 @@ async function newJob(mcp: McpSession, name = 'Claude braketi') {
 const statuses = (data: { stations: { id: string; status: string }[] }) =>
   Object.fromEntries(data.stations.map((s) => [s.id, s.status]))
 
-test('S1 Claude first: the app attaches to the running daemon and shows the stopped run', async () => {
+test('S1 Claude first: the app replaces the idle daemon with its own (it needs the decision key) and shows the stopped run', async () => {
   const mcp = await t.mcp(daemonFlags(['--demo-fail-at', 'numeric_verify']))
   const { runId } = await newJob(mcp)
   await mcp.ok('line', { action: 'advance', run_id: runId })
@@ -58,8 +62,12 @@ test('S1 Claude first: the app attaches to the running daemon and shows the stop
 
   const page = await t.app() // same CADAI_DATA_DIR
 
-  expect(t.gate().pid).toBe(before.pid) // no new daemon
-  expect(t.daemonPids()).toEqual([before.pid])
+  // Nothing was running, so the app stopped Claude's daemon politely and started its own, with the decision key.
+  expect(t.gate().pid).not.toBe(before.pid)
+  expect(pidRunning(before.pid)).toBe(false)
+  expect(t.daemonPids()).toEqual([t.gate().pid])
+  expect((await t.api<{ decision_key: string }>('/v1/settings')).decision_key).toBe('required')
+  await expect(page.getByTestId('decision-key-banner')).toHaveCount(0)
   await expect(page.getByTestId('project-button')).toContainText('Claude braketi')
   await expect(page.getByTestId('run-meta')).toContainText(shortId(runId))
   await expect(page.getByTestId('dock-halt')).toBeVisible()
@@ -74,10 +82,52 @@ test('S1 Claude first: the app attaches to the running daemon and shows the stop
   await expect(m).toContainText('Ölçülen38,50 mm')
 })
 
-test('S2 live watching: MCP advance and rerun move the app with no user input', async () => {
-  const mcp = await t.mcp(daemonFlags(['--demo-fail-at', 'numeric_verify']))
+test('S1b Claude first with a job RUNNING: the app does not stop it, says why, and takes over by itself once the job is done', async () => {
+  const flags = daemonFlags(['--demo-delay', '1.2', '--idle-exit', '60', '--decision-key', 'required'])
+  const mcp = await t.mcp(flags)
   const { runId } = await newJob(mcp)
-  const page = await t.app()
+  await mcp.ok('line', { action: 'advance', run_id: runId })
+  const before = t.gate()
+
+  const page = await t.app(flags)
+  const banner = page.getByTestId('decision-key-banner')
+  await expect(banner).toBeVisible()
+  await expect(banner).toContainText('Karar vermek için arka plan hizmetinin yeniden başlatılması gerekiyor')
+  await expect(banner).toContainText('pasif')
+  expect(t.gate().pid).toBe(before.pid) // the running job is not cut off
+  expect(pidAlive(before.pid)).toBe(true)
+
+  // The job ends; the app replaces the daemon on its own and the notice goes away.
+  await expect(banner).toHaveCount(0, { timeout: 60_000 })
+  expect(t.gate().pid).not.toBe(before.pid)
+  expect(pidRunning(before.pid)).toBe(false)
+  const done = await mcp.ok('line', { action: 'status', run_id: runId }) // the run is on disk: the new daemon has it
+  expect(done.data.status).toBe('completed')
+})
+
+test('S1c "Şimdi yeniden başlat" replaces a daemon with a running job at the user\'s word; the run stays as interrupted', async () => {
+  const flags = daemonFlags(['--demo-delay', '3', '--idle-exit', '60', '--decision-key', 'required'])
+  const mcp = await t.mcp(flags)
+  const { runId } = await newJob(mcp)
+  await mcp.ok('line', { action: 'advance', run_id: runId })
+  const before = t.gate()
+  const page = await t.app(flags)
+  await expect(page.getByTestId('decision-key-banner')).toBeVisible()
+
+  await page.getByTestId('take-over-daemon').click()
+  await until(() => t.hasGate() && t.gate().pid !== before.pid, 30_000, 'the app to start its own daemon')
+  await expect(page.getByTestId('decision-key-banner')).toHaveCount(0)
+  expect(pidRunning(before.pid)).toBe(false)
+  await expect(page.getByTestId('connection')).toHaveAttribute('data-status', 'connected')
+  const status = await mcp.ok('line', { action: 'status', run_id: runId })
+  expect(status.data.status).toBe('halted') // the station the old daemon was running comes back as interrupted
+})
+
+test('S2 live watching: MCP advance and rerun move the app with no user input', async () => {
+  const flags = daemonFlags(['--demo-fail-at', 'numeric_verify'])
+  const mcp = await t.mcp(flags)
+  const { runId } = await newJob(mcp)
+  const page = await t.app(flags) // the same daemon flags: the app replaces Claude's idle daemon with its own
   await expect(page.getByTestId('run-meta')).toContainText(shortId(runId))
   await expect(page.getByTestId('run-pill')).toContainText('Hat boşta') // idle, nobody touched anything
 
@@ -196,13 +246,14 @@ test('S5 accepting a warning is only possible in the app; MCP sees passed_waived
   expect(done.text).toContain('completed with warnings')
 })
 
-test('S6a a daemon Claude started outlives the app', async () => {
+test('S6a a daemon the app took over from Claude outlives the app while Claude is connected', async () => {
   const mcp = await t.mcp(daemonFlags(['--idle-exit', '4']))
   const { runId } = await newJob(mcp)
-  const pid = t.gate().pid
+  const first = t.gate().pid
   const page = await t.app(daemonFlags(['--idle-exit', '4']))
   await expect(page.getByTestId('run-meta')).toContainText(shortId(runId))
-  expect(t.gate().pid).toBe(pid)
+  const pid = t.gate().pid
+  expect(pid).not.toBe(first) // the idle daemon of Claude was replaced by the app's own
 
   await t.quitApp()
   await sleep(1500)
@@ -550,6 +601,61 @@ test('T2 the real line live: Claude sends the summary, the app asks for approval
   const status = await mcp.ok('line', { action: 'status', run_id: runId })
   expect(status.data.status).toBe('waiting_agent')
   expect(status.data.blocking.work[0].kind).toBe('model_source')
+})
+
+test('T2c the decision key on the real daemon: a client that knows the token but not the key cannot approve the summary; the app can', async () => {
+  const flags = realFlags()
+  const page = await t.app(flags)
+  const mcp = await t.mcp(flags)
+  const { runId } = await newJob(mcp, 'Anahtar kanıtı')
+  expect((await t.api<{ decision_key: string }>('/v1/settings')).decision_key).toBe('required')
+
+  await mcp.ok('line', { action: 'advance', run_id: runId })
+  await mcp.ok('line', {
+    action: 'submit',
+    run_id: runId,
+    station: 'analysis',
+    work_id: 'design_brief',
+    content: realText('submissions', '01-analysis', 'design_brief', 'v2.txt')
+  })
+  await mcp.ok('line', { action: 'advance', run_id: runId })
+  await expect(page.getByTestId('question-text')).toContainText('L braket 60x40x34, M4')
+
+  // Someone who read the door file (token) and does NOT send the MCP header: no key, no decision.
+  const g = t.gate()
+  const summary = await t.api<{ blocking: { questions: { id: string; decision: boolean }[] } }>(
+    `/v1/runs/${runId}/summary`
+  )
+  const question = summary.blocking.questions.find((q) => q.decision)!
+  const post = (headers: Record<string, string>) =>
+    fetch(`http://127.0.0.1:${g.port}/v1/runs/${runId}/answers`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${g.token}`, 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ answers: { [question.id]: 'Onayla' } })
+    })
+  const noKey = await post({})
+  expect(noKey.status).toBe(403)
+  expect(((await noKey.json()) as { error: { code: string } }).error.code).toBe('decision_key_required')
+  const wrongKey = await post({ 'X-Cadai-Decision-Key': 'x'.repeat(43) })
+  expect(wrongKey.status).toBe(403)
+  expect(((await wrongKey.json()) as { error: { code: string } }).error.code).toBe('forbidden')
+  // The same for the other decisions: settings and the folders the AI may read.
+  const put = (path: string, body: unknown) =>
+    fetch(`http://127.0.0.1:${g.port}${path}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${g.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+  expect((await put('/v1/settings', { human_decisions: 'relay' })).status).toBe(403)
+  expect((await put('/v1/settings/allowed-folders', { folders: [homedir()] })).status).toBe(403)
+  expect((await t.api<{ human_decisions: string }>('/v1/settings')).human_decisions).toBe('app_only')
+
+  // Nothing happened to the question: it still waits for the user, who approves in the app (with the key).
+  expect((await mcp.ok('line', { action: 'status', run_id: runId })).data.status).toBe('waiting_user')
+  await page.getByRole('button', { name: 'Onayla', exact: true }).click()
+  await page.getByTestId('question-submit').click()
+  await expect(station(page, 'analysis')).toHaveAttribute('data-status', 'passed')
+  await expect(station(page, 'build')).toHaveAttribute('data-status', 'waiting_agent')
 })
 
 test('T2b the user approves in the app and the line moves on with NO hand on it: the app tells the AI session, the AI (real MCP) sends the model source', async () => {

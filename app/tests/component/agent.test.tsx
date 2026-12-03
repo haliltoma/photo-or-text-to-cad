@@ -259,6 +259,26 @@ describe('the rest of the interface speaks the new status', () => {
     expect(pill.getAttribute('style')).not.toContain('--status-waiting)')
   })
 
+  it('top bar: a question on the AI terminal is marked on the button while the panel is closed', () => {
+    const base = {
+      projectName: 'P',
+      status: 'waiting_agent' as const,
+      theme: 'light' as const,
+      onTheme: noop,
+      onProjects: noop,
+      onHelp: noop,
+      guide: { done: 0, total: 7, open: false, onToggle: noop }
+    }
+    const { rerender } = render(
+      <Topbar {...base} ai={{ open: false, running: true, asking: true, onToggle: noop }} />
+    )
+    expect(screen.getByTestId('ai-toggle-asking')).toHaveTextContent('Onay bekliyor')
+    rerender(<Topbar {...base} ai={{ open: true, running: true, asking: true, onToggle: noop }} />)
+    expect(screen.queryByTestId('ai-toggle-asking')).toBeNull() // the panel itself shows it
+    rerender(<Topbar {...base} ai={{ open: false, running: true, asking: false, onToggle: noop }} />)
+    expect(screen.queryByTestId('ai-toggle-asking')).toBeNull()
+  })
+
   it('line panel row: own icon, own text', () => {
     render(<LinePanel run={waiting()} selected={null} onSelect={noop} flash={null} />)
     const row = screen.getByTestId('station-analysis')

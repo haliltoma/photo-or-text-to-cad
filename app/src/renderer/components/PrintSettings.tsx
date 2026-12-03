@@ -5,6 +5,7 @@ import { formatTemp } from '../state/printFormat'
 import { PRINT_TEXT as T } from '../state/printText'
 import { summaryFromResolve } from '../state/setupSummary'
 import { usePrint } from '../state/usePrint'
+import { useDecisionBlock } from '../state/useDecisionBlock'
 import { useNow } from '../state/useNow'
 import { PrinterPicker } from './PrinterPicker'
 import { SetupSummaryView } from './SetupSummaryView'
@@ -54,6 +55,7 @@ export function SavedSetup({ controller, setup }: { controller: AppController; s
 /** Ayarlar: Dilimleyici, Yazıcı ve malzeme, Kararlar. */
 export function PrintSettings({ controller, onClose }: { controller: AppController; onClose?: () => void }) {
   const print = usePrint(controller)
+  const blocked = useDecisionBlock(controller)
   const now = useNow()
   const view = controller.print.view(now / 1000)
   const [editing, setEditing] = useState(false)
@@ -112,6 +114,8 @@ export function PrintSettings({ controller, onClose }: { controller: AppControll
             type="checkbox"
             checked={print.humanDecisions === 'app_only'}
             data-testid="human-decisions"
+            disabled={blocked !== null}
+            title={blocked ?? undefined}
             onChange={(e) => void controller.print.setHumanDecisions(e.target.checked ? 'app_only' : 'relay')}
           />
           <span>

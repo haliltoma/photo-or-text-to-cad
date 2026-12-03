@@ -16,6 +16,8 @@ interface Props {
   /** Receives the station to restart from (the check's `fix_station`, else the halted one). */
   onRerun: (station: Blocking['station']) => Promise<boolean>
   onWaive: (checkIds: string[], reason: string) => Promise<boolean>
+  /** Why accepting a warning is passive right now (the app has no decision key); `null` when it works. */
+  decisionBlock?: string | null
 }
 
 /**
@@ -37,7 +39,15 @@ function titleFor(b: Blocking, first: Blocking['checks'][number] | undefined): R
 }
 
 /** The stop strip: what stopped the line, the numbers, and the decisions (SPEC §3, face "durdu"). */
-export function DockHalt({ blocking, station, enabled, onRetry, onRerun, onWaive }: Props) {
+export function DockHalt({
+  blocking,
+  station,
+  enabled,
+  onRetry,
+  onRerun,
+  onWaive,
+  decisionBlock = null
+}: Props) {
   // Block double submits until the run leaves "halted" (the parent re-keys this component per attempt).
   const [sent, setSent] = useState(false)
   const disabled = !enabled || sent
@@ -61,6 +71,7 @@ export function DockHalt({ blocking, station, enabled, onRetry, onRerun, onWaive
       'İstasyon kapı hatasıyla değil, bir hatayla durdu; kabul edilemez, yalnız yeniden denenebilir.'
   else if (blocking.checks.some((c) => !c.waivable))
     waiveBlocked = 'Engelleyen kontrollerden en az biri kabul edilemez; önce düzeltilmeli.'
+  if (waiveBlocked === null) waiveBlocked = decisionBlock
   const rest = blocking ? blocking.checks.length - 1 : 0
 
   return (

@@ -11,7 +11,13 @@ const flag = (name) => {
 }
 const origins = ['app://cadai', ...argv.flatMap((a, i) => (a === '--dev-origin' ? [argv[i + 1]] : []))]
 const scenario = JSON.parse(flag('--scenario') ?? process.env.CADAI_MOCK_SCENARIO ?? '{}')
-const daemon = createMockDaemon({ scenario, origins, port: Number(flag('--port') ?? 0) })
+const keyMode = flag('--decision-key')
+const daemon = createMockDaemon({
+  scenario,
+  origins,
+  port: Number(flag('--port') ?? 0),
+  decisionKeyMode: keyMode === 'required' || keyMode === 'optional' ? keyMode : null
+})
 const port = await daemon.start()
 
 const controlPort = flag('--control-port')
@@ -23,7 +29,9 @@ if (controlPort !== undefined) {
       res.writeHead(200, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify(body))
     }
-    if (url.pathname === '/stats') return reply({ ...daemon.stats(), token: daemon.token, port })
+    // Test-only channel: the real daemon never shows the key anywhere but its stdout handshake.
+    if (url.pathname === '/stats')
+      return reply({ ...daemon.stats(), token: daemon.token, port, decisionKey: daemon.decisionKey })
     if (url.pathname === '/drop-sse') {
       daemon.dropSse()
       return reply({ ok: true })
@@ -48,7 +56,16 @@ if (controlPort !== undefined) {
   await new Promise((r) => control.listen(Number(controlPort), '127.0.0.1', r))
 }
 
-console.log(JSON.stringify({ port, token: daemon.token, pid: process.pid, version: '0.0.0-mock' }))
+// Like the real daemon: the decision key is in the stdout handshake only (never in /stats, never on disk).
+console.log(
+  JSON.stringify({
+    port,
+    token: daemon.token,
+    pid: process.pid,
+    version: '0.0.0-mock',
+    ...(daemon.decisionKey ? { decision_key: daemon.decisionKey } : {})
+  })
+)
 
 if (argv.includes('--parent-watch')) {
   process.stdin.resume()

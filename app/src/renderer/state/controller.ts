@@ -1,6 +1,7 @@
 import type { CadaiBridge, DaemonState } from '../../shared/bridge'
 import {
   ApiError,
+  type AllowedFolders,
   type ApiClient,
   type InputBody,
   type Project,
@@ -19,7 +20,12 @@ import { blocking as selectBlocking } from './selectors'
 
 export interface ControllerDeps {
   bridge: Pick<CadaiBridge, 'getDaemon' | 'restartDaemon' | 'onDaemonState'> &
-    Partial<Pick<CadaiBridge, 'revealDeliverable' | 'saveDeliverableAs'>>
+    Partial<
+      Pick<
+        CadaiBridge,
+        'revealDeliverable' | 'saveDeliverableAs' | 'decide' | 'takeOverDaemon' | 'pickFolder'
+      >
+    >
   createClient?: typeof createClient
   streamRunEvents?: typeof streamRunEvents
   /** Health poll period while not yet connected / once connected. */
@@ -133,6 +139,35 @@ export class AppController {
     this.onDaemon(await this.deps.bridge.restartDaemon())
   }
 
+  /** The folders the AI may name input files from (Ayarlar). */
+  readonly folders = {
+    load: async (): Promise<AllowedFolders | null> => {
+      try {
+        return (await this.client?.getAllowedFolders()) ?? null
+      } catch {
+        return null // an older daemon has no such endpoint
+      }
+    },
+    save: async (
+      folders: string[]
+    ): Promise<{ ok: true; data: AllowedFolders } | { ok: false; message: string }> => {
+      if (!this.client) return { ok: false, message: 'Arka plan hizmetine bağlı değil.' }
+      try {
+        return { ok: true, data: await this.client.putAllowedFolders(folders) }
+      } catch (err) {
+        return { ok: false, message: err instanceof ApiError ? err.display : 'Klasörler kaydedilemedi.' }
+      }
+    }
+  }
+
+  /** "Şimdi yeniden başlat": the main process replaces the daemon an AI client started with one of its own. */
+  async takeOverDaemon(): Promise<void> {
+    const take = this.deps.bridge.takeOverDaemon
+    if (!take) return
+    this.onDaemon({ status: 'starting' })
+    this.onDaemon(await take())
+  }
+
   private onDaemon(daemon: DaemonState): void {
     if (this.disposed) return
     this.generation += 1
@@ -144,8 +179,20 @@ export class AppController {
     if (daemon.status === 'up') {
       this.baseUrl = daemon.info.baseUrl
       this.token = daemon.info.token
-      this.client = (this.deps.createClient ?? createClient)({ baseUrl: this.baseUrl, token: this.token })
-      this.dispatch({ type: 'connection', action: { type: 'daemon', state: 'up' } })
+      const decide = this.deps.bridge.decide
+      this.client = (this.deps.createClient ?? createClient)({
+        baseUrl: this.baseUrl,
+        token: this.token,
+        ...(decide ? { decide } : {})
+      })
+      this.dispatch({
+        type: 'connection',
+        action: {
+          type: 'daemon',
+          state: 'up',
+          ...(daemon.keyless ? { keyless: daemon.keyless.mode } : {})
+        }
+      })
       void this.pollHealth(this.generation, true)
     } else {
       this.client = null

@@ -1,22 +1,41 @@
 import { chmod, mkdir, rename, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { isAbsolute, join } from 'node:path'
 import { type McpLaunch, SERVER_NAME } from '../../shared/aiClients'
 
 export interface AiPaths {
   /** `<data dir>/ai` */
   aiDir: string
-  /** The folder the AI program runs in: owned by the app, empty, neither the home folder nor a repository. */
+  /**
+   * The folder the AI program runs in: owned by the app, empty, neither the home folder nor a repository, and
+   * OUTSIDE the data folder (which holds the daemon's door file with its token). See `defaultWorkspace`.
+   */
   workspace: string
   mcpConfig: string
   customCommand: string
   settings: string
 }
 
-export function aiPaths(dataDir: string): AiPaths {
+/**
+ * Where the AI program is started: the platform's cache folder, `cadai-maker/ai-workspace`, never under the app's
+ * data folder. The program's shell can still read any file of the same user, so this does not hide the daemon
+ * token; it only means the program does not begin its work (and its file searches) right next to it. A path in
+ * `CADAI_AI_WORKSPACE` (absolute) is used as is (tests, special setups).
+ */
+export function defaultWorkspace(env: NodeJS.ProcessEnv, platform: NodeJS.Platform, home: string): string {
+  const chosen = env.CADAI_AI_WORKSPACE
+  if (chosen && isAbsolute(chosen)) return chosen
+  if (platform === 'darwin') return join(home, 'Library', 'Caches', 'cadai-maker', 'ai-workspace')
+  if (platform === 'win32') {
+    return join(env.LOCALAPPDATA || join(home, 'AppData', 'Local'), 'cadai-maker', 'ai-workspace')
+  }
+  return join(env.XDG_CACHE_HOME || join(home, '.cache'), 'cadai-maker', 'ai-workspace')
+}
+
+export function aiPaths(dataDir: string, workspace: string): AiPaths {
   const aiDir = join(dataDir, 'ai')
   return {
     aiDir,
-    workspace: join(aiDir, 'workspace'),
+    workspace,
     mcpConfig: join(aiDir, 'cadai-mcp.json'),
     customCommand: join(aiDir, 'custom-command.json'),
     settings: join(aiDir, 'settings.json')
@@ -42,6 +61,7 @@ export async function writeMcpConfig(
   launch: McpLaunch,
   uvPath: string | null
 ): Promise<string> {
+  await mkdir(paths.aiDir, { recursive: true, mode: 0o700 })
   await mkdir(paths.workspace, { recursive: true, mode: 0o700 })
   const tmp = `${paths.mcpConfig}.${process.pid}.tmp`
   await writeFile(tmp, mcpConfigContent(launch, uvPath), { mode: 0o600 })

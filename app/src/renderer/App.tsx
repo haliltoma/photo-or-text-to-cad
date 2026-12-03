@@ -4,6 +4,8 @@ import { Announcer } from './components/Announcer'
 import { AiPanel } from './components/AiPanel'
 import { AgentRunBanner } from './components/AgentRunBanner'
 import { ConnectionBanner } from './components/ConnectionBanner'
+import { DecisionKeyBanner } from './components/DecisionKeyBanner'
+import { decisionBlock } from './state/decisionText'
 import { Dialogs } from './components/AppDialogs'
 import { Guide } from './components/Guide'
 import { GuideStartCard } from './components/GuideStartCard'
@@ -368,6 +370,15 @@ export function App({
       />
     ) : null
 
+  const takeOver = async (): Promise<void> => {
+    setRestarting(true)
+    try {
+      await controller.takeOverDaemon()
+    } finally {
+      setRestarting(false)
+    }
+  }
+
   const restart = async (): Promise<void> => {
     setRestarting(true)
     try {
@@ -398,7 +409,12 @@ export function App({
           open: guide.open,
           onToggle: guide.open ? closeGuide : openGuide
         }}
-        ai={{ open: aiOpen, running: aiRunning, onToggle: aiOpen ? closeAi : () => openAi('title') }}
+        ai={{
+          open: aiOpen,
+          running: aiRunning,
+          asking: resumeView.activity?.state === 'dialog',
+          onToggle: aiOpen ? closeAi : () => openAi('title')
+        }}
       />
       <div className="stage">
         <div className="app">
@@ -415,6 +431,11 @@ export function App({
             <ConnectionBanner
               connection={connection}
               onRestart={() => void restart()}
+              restarting={restarting}
+            />
+            <DecisionKeyBanner
+              keyless={connection.keyless}
+              onRestart={() => void takeOver()}
               restarting={restarting}
             />
             <AgentRunBanner
@@ -436,6 +457,7 @@ export function App({
             <Dock
               run={run}
               enabled={enabled}
+              decisionBlock={decisionBlock(connection)}
               agentConnected={state.agent.connected}
               agentName={state.agent.name}
               onConnectAgent={() => setTab('settings')}

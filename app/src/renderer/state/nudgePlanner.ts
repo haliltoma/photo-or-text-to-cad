@@ -68,6 +68,8 @@ export function planNudge({ now, run, activity, memory }: PlanInput): NudgePlan 
       : { action: 'none', why: 'spent' }
   }
   if (activity.state === 'typing') return { action: 'none', why: 'user-typing' }
+  // A question on the terminal waits for the USER: nothing is typed, and the panel says so.
+  if (activity.state === 'dialog') return { action: 'none', why: 'dialog' }
   if (activity.state !== 'idle') return { action: 'none', why: 'busy' }
   if (mem.sent === 0) return { action: 'nudge' }
   const gap = gapsMs[mem.sent - 1] ?? 0
@@ -83,8 +85,9 @@ export function planNudge({ now, run, activity, memory }: PlanInput): NudgePlan 
  *  - `resuming`     idle, and the app has sent (or is about to send) the nudge
  *  - `idle`         idle and nothing is being done about it (setting off, or the AI's own call): a button is offered
  *  - `unresponsive` nudges used up, or silent for `staleMs` while the line waits: a clear warning, never quiet
+ *  - `asking`       the terminal shows a question (permission, "trust this folder"): the USER has to answer it there
  */
-export type AgentHealth = 'no_session' | 'working' | 'resuming' | 'idle' | 'unresponsive'
+export type AgentHealth = 'no_session' | 'working' | 'resuming' | 'idle' | 'unresponsive' | 'asking'
 
 export interface HealthInput {
   activity: AiActivity | null
@@ -98,6 +101,7 @@ export interface HealthInput {
 
 export function agentHealth({ activity, run, memory, waitedMs, exhausted }: HealthInput): AgentHealth {
   if (!activity || !activity.running) return 'no_session'
+  if (activity.state === 'dialog') return 'asking'
   const quiet = activity.quietMs ?? 0
   const stale = quiet >= activity.timing.staleMs && waitedMs >= activity.timing.staleMs
   if (activity.state === 'typing' || (activity.state === 'busy' && !stale)) return 'working'

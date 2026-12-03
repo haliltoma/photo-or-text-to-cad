@@ -261,7 +261,9 @@ export interface WorkRequest {
  * User-measured limits of one printer + material; overrides the generic defaults.
  *
  * Bridging, overhang and clearance have no universal thresholds (research 05): these
- * values come from calibration prints and are stored per (machine, filament).
+ * values come from calibration prints and are stored per (machine, filament). Only values
+ * marked ``measured`` count; an unmeasured calibration always carries the conservative
+ * defaults, whatever it was given, so a loose number never hides a finding.
  *
  * This interface was referenced by `CadaiWireContracts`'s JSON-Schema
  * via the `definition` "Calibration".

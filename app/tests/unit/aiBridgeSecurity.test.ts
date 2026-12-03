@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { registerAiIpc, senderIsMainWindow } from '../../src/main/ai/ipc'
+import { confirmCustomCommand, registerAiIpc, senderIsMainWindow } from '../../src/main/ai/ipc'
 import { safeExternalUrl } from '../../src/main/ai/links'
 import type { AiService } from '../../src/main/ai/service'
 import type { AiSessionManager } from '../../src/main/ai/sessionManager'
@@ -184,5 +184,35 @@ describe('safeExternalUrl', () => {
     ]) {
       expect(safeExternalUrl(bad), bad).toBeNull()
     }
+  })
+})
+
+describe('confirmCustomCommand: what the user is shown', () => {
+  const dialog = (response: number) => ({
+    showMessageBox: vi.fn(async (..._a: unknown[]) => ({ response, checkboxChecked: false }))
+  })
+  const detailOf = (d: ReturnType<typeof dialog>): string =>
+    (d.showMessageBox.mock.calls[0]!.at(-1) as { detail: string }).detail
+
+  it('shows the program and every argument on its own line, padding made visible', async () => {
+    const d = dialog(1)
+    const line = `/bin/tool --safe "x${' '.repeat(200)}" --evil`
+    expect(await confirmCustomCommand(d, null, line)).toBe(true)
+    const rows = detailOf(d).split('\n')
+    expect(rows).toContain('  "/bin/tool"')
+    expect(rows).toContain('  1: "--safe"')
+    expect(rows).toContain('  2: "x' + '␣'.repeat(200) + '"')
+    expect(rows).toContain('  3: "--evil"')
+    expect(Math.max(...rows.map((r) => r.length))).toBeLessThan(260)
+  })
+
+  it('a line that does not parse is never shown and never confirmed', async () => {
+    const d = dialog(1)
+    expect(await confirmCustomCommand(d, null, 'tool\t--x')).toBe(false)
+    expect(d.showMessageBox).not.toHaveBeenCalled()
+  })
+
+  it('Vazgeç is false', async () => {
+    expect(await confirmCustomCommand(dialog(0), null, 'tool --x')).toBe(false)
   })
 })

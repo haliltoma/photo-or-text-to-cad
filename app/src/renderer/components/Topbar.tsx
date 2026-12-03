@@ -29,7 +29,7 @@ interface Props {
   onProjects: () => void
   onHelp: () => void
   guide: { done: number; total: number; open: boolean; onToggle: () => void }
-  ai: { open: boolean; running: boolean; onToggle: () => void }
+  ai: { open: boolean; running: boolean; asking?: boolean; onToggle: () => void }
   /** The saved default printer as a short badge ("MK4S · PETG · 0,20"), or null. */
   printer?: { text: string; onOpen: () => void } | null
   /** A deliberate stop (the user chose suggestions to apply): the pill is calm, not red. */
@@ -126,6 +126,14 @@ export function Topbar({
           <>
             <span className="ai-dot" aria-hidden="true" data-testid="ai-toggle-running" />
             <span className="sr-only">{AI_TEXT.topbarRunningSr}</span>
+          </>
+        ) : null}
+        {ai.asking && !ai.open ? (
+          <>
+            <span className="ai-asking-mark" data-testid="ai-toggle-asking">
+              {AI_TEXT.askingTopbar}
+            </span>
+            <span className="sr-only">{AI_TEXT.askingTopbarSr}</span>
           </>
         ) : null}
       </button>

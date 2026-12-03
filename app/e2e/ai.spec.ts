@@ -53,7 +53,11 @@ test('(a) start -> output in the terminal -> typed text reaches the process -> r
   expect(argv).toContain('--disable-slash-commands')
   expect(argv.join(' ')).not.toMatch(/--bare|--setting-sources|--settings /)
   // the program's own folder, a real terminal, the user's environment, none of the nested-session marks
-  expect(start.cwd).toBe(join(h.dataDir, 'ai', 'workspace'))
+  // the program starts outside the data folder (which holds the daemon's door file) and is not given that folder
+  expect(start.cwd).toBe(h.workspace)
+  expect(start.cwd).not.toContain(h.dataDir)
+  expect(JSON.stringify(start.argv)).not.toContain('--add-dir')
+  expect(JSON.stringify(start.argv)).not.toContain(join(h.dataDir, 'daemon'))
   expect(start.isTTY).toBe(true)
   const env = start.env as Record<string, unknown>
   expect(env.TERM).toBe('xterm-256color')
@@ -268,8 +272,24 @@ test('(f) a custom command: saved only after the NATIVE dialog; arguments, never
   })
   expect(asked).toHaveLength(1)
   expect(asked[0]!.message).toBe('Bu komut bu bilgisayarda çalıştırılacak:')
-  expect(asked[0]!.detail).toBe(`${line}\n\nKaydet?`)
+  // the program and EVERY argument on a line of its own, in quotes
+  const rows = asked[0]!.detail.split('\n')
+  expect(rows[0]).toBe('Program:')
+  expect(rows[1]).toBe(`  "${FAKE_AI}"`)
+  expect(rows).toContain('Argümanlar (12):')
+  expect(rows).toContain('  1: "--cfg"')
+  expect(rows).toContain('  3: "a;b"')
+  expect(rows).toContain('  4: "&&"')
+  expect(rows.at(-1)).toBe('Kaydet?')
   expect(asked[0]!.buttons).toEqual(['Vazgeç', 'Kaydet'])
+
+  // the confirmation may open once per 10 s: an immediate second request gets no dialog
+  await page.getByTestId('ai-custom-save').click()
+  await expect(page.getByTestId('ai-custom-note')).toContainText('Çok sık denendi')
+  expect(await app.evaluate(() => (globalThis as unknown as { __dialogs: unknown[] }).__dialogs.length)).toBe(
+    1
+  )
+  await page.waitForTimeout(10_200)
 
   // now "Kaydet"
   await app.evaluate(({ dialog }) => {

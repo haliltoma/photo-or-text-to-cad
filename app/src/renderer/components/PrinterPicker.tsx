@@ -1,4 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { ControllerContext } from '../state/context'
+import { useDecisionBlock } from '../state/useDecisionBlock'
 import { ApiError, type PrintSetup, type ProfileItem, type ProfileResolve, type SetupResponse } from '../api'
 import type { PrintService } from '../state/printService'
 import { PRINT_TEXT as T } from '../state/printText'
@@ -59,6 +61,7 @@ export function PrinterPicker({
   idPrefix = 'pp'
 }: Props) {
   const uid = useId()
+  const blocked = useDecisionBlock(useContext(ControllerContext))
   const [query, setQuery] = useState('')
   const [machinesRes, setMachines] = useState<Keyed<ProfileItem[]>>(null)
   const [machine, setMachine] = useState<ProfileItem | null>(
@@ -435,7 +438,8 @@ export function PrinterPicker({
           type="button"
           className="btn btn-primary"
           data-testid={`${idPrefix}-save`}
-          disabled={!complete || saving}
+          disabled={!complete || saving || blocked !== null}
+          title={blocked ?? undefined}
           aria-describedby={complete ? undefined : `${uid}-need`}
           onClick={() => void save()}
         >

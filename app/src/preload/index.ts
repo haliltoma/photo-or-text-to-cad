@@ -6,6 +6,9 @@ import { type CadaiBridge, type DaemonState, IPC } from '../shared/bridge'
 const bridge: CadaiBridge = {
   getDaemon: () => ipcRenderer.invoke(IPC.getDaemon),
   restartDaemon: () => ipcRenderer.invoke(IPC.restartDaemon),
+  takeOverDaemon: () => ipcRenderer.invoke(IPC.takeOverDaemon),
+  pickFolder: () => ipcRenderer.invoke(IPC.pickFolder),
+  decide: (request) => ipcRenderer.invoke(IPC.decide, request),
   onDaemonState: (cb) => {
     const handler = (_event: unknown, state: DaemonState): void => cb(state)
     ipcRenderer.on(IPC.daemonState, handler)

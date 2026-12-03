@@ -138,6 +138,24 @@ export function DockAgent({
           </div>
           <p className="help">{AGENT_TEXT.connectHintHelp}</p>
         </div>
+      ) : health === 'asking' ? (
+        <div className="agent-guide ai-asking" role="alert" data-testid="agent-asking" data-health="asking">
+          <p>
+            <Icon name="waiting" size={16} className="st-waiting" /> <b>{AGENT_TEXT.health.asking}</b>{' '}
+            {AGENT_TEXT.health.askingRest}
+            {resume?.activity?.dialog === 'trust' ? <> {AGENT_TEXT.health.askingTrust}</> : null}
+          </p>
+          <div className="agent-actions">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              data-testid="agent-ai-show"
+              onClick={onStartAi}
+            >
+              {AGENT_TEXT.health.showTerminal}
+            </button>
+          </div>
+        </div>
       ) : health === 'working' ? (
         <div
           className="agent-guide"

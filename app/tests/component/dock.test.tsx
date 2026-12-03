@@ -219,3 +219,25 @@ describe('QuestionForm (soru formu)', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('DockHalt without a decision key', () => {
+  it('"Uyarıyı kabul et" is passive and says why; retry and rerun (not decisions) keep working', () => {
+    const reason =
+      'Karar vermek için önce arka plan hizmetinin yeniden başlatılması gerekiyor (üstteki uyarı).'
+    render(
+      <DockHalt
+        blocking={halted()}
+        station="numeric_verify"
+        enabled
+        decisionBlock={reason}
+        onRetry={vi.fn(async () => true)}
+        onRerun={vi.fn(async () => true)}
+        onWaive={vi.fn(async () => true)}
+      />
+    )
+    const waive = screen.getByTestId('accept')
+    expect(waive).toBeDisabled()
+    expect(screen.getByTestId('accept-why')).toHaveTextContent(reason)
+    expect(screen.getByTestId('rerun')).toBeEnabled()
+  })
+})

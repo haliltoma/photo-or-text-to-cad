@@ -9,6 +9,7 @@ import {
   type McpLaunch
 } from '../../shared/aiClients'
 import {
+  AI_LIMITS,
   type AiClientStatus,
   type AiSaveCommandResult,
   type AiStartResult,
@@ -29,11 +30,11 @@ import {
   parseSettingsPatch
 } from '../../shared/aiNudge'
 import { type FinderDeps, childPath, findBinary } from './binaryFinder'
-import { classifyActivity } from './idle'
+import { type ScreenReading, classifyActivity } from './idle'
 import { loadAiSettings, saveAiSettings } from './settings'
 import { fillPlaceholders, loadCustomCommand, parseCommandLine, saveCustomCommand } from './customCommand'
 import { type ProgramCapabilities, buildClientArgs, parseHelpFlags, parseVersion } from './launchArgs'
-import { aiPaths, writeMcpConfig } from './mcpConfig'
+import { aiPaths, defaultWorkspace, writeMcpConfig } from './mcpConfig'
 import type { AiSessionManager, LaunchSpec } from './sessionManager'
 
 export interface ServiceDeps {
@@ -49,6 +50,8 @@ export interface ServiceDeps {
   confirmCustom: (commandLine: string) => Promise<boolean>
   /** Idle-check and nudge timing (default: the product's numbers). */
   timing?: AiTiming
+  /** Clock for the confirmation rate limit (ms). */
+  now?: () => number
 }
 
 /** Two nudges closer than this are one too many, whatever the renderer asks (the renderer is not trusted to count). */
@@ -91,12 +94,13 @@ export class AiService {
   private readonly run: NonNullable<ServiceDeps['run']>
   private readonly paths: ReturnType<typeof aiPaths>
   private customDialogOpen = false
+  private lastConfirmAt: number | null = null
   private settings: AiSettings | null = null
   private readonly timing: AiTiming
 
   constructor(private readonly deps: ServiceDeps) {
     this.run = deps.run ?? runProgram
-    this.paths = aiPaths(deps.dataDir)
+    this.paths = aiPaths(deps.dataDir, defaultWorkspace(deps.env, deps.finder.platform, deps.finder.home))
     this.timing = deps.timing ?? DEFAULT_TIMING
   }
 
@@ -133,27 +137,33 @@ export class AiService {
         typedMsAgo: null,
         ageMs: null,
         nudges: 0,
+        dialog: null,
+        autoMode: false,
         settings,
         timing: this.timing
       }
     }
+    const snap = await this.deps.manager.screen()
     const now = this.deps.manager.now()
     const quietMs = Math.max(0, now - facts.lastOutputAt)
     const typedMsAgo = facts.lastInputAt === null ? null : Math.max(0, now - facts.lastInputAt)
+    const state = classifyActivity({
+      quietMs,
+      typedMsAgo,
+      lines: snap?.lines ?? [],
+      idleMs: this.timing.idleMs,
+      typingMs: this.timing.typingMs
+    })
     return {
       running: true,
       sessionId: facts.id,
-      state: classifyActivity({
-        quietMs,
-        typedMsAgo,
-        tail: facts.tail,
-        idleMs: this.timing.idleMs,
-        typingMs: this.timing.typingMs
-      }),
+      state,
       quietMs,
       typedMsAgo,
       ageMs: Math.max(0, now - facts.startedAt),
       nudges: facts.nudges,
+      dialog: state === 'dialog' ? (snap?.reading.dialog ?? 'question') : null,
+      autoMode: this.deps.manager.facts()?.autoMode ?? false,
       settings,
       timing: this.timing
     }
@@ -178,11 +188,28 @@ export class AiService {
     if (!req.manual) {
       const state = (await this.activity()).state
       if (state === 'typing') return { ok: false, code: 'typing' }
+      if (state === 'dialog') return { ok: false, code: 'dialog' }
       if (state !== 'idle') return { ok: false, code: 'busy' }
     }
-    return this.deps.manager.sendLine(buildNudgeMessage(req.runId))
-      ? { ok: true }
-      : { ok: false, code: 'failed' }
+    // The screen is read again right before the text is typed and right before Enter (see `sendLine`). An
+    // automatic nudge needs a quiet input box; "Devam ettir" also goes through while the program works (the
+    // line is queued by it), but never into a question and never without a visible input box.
+    const allow = (reading: ScreenReading): boolean =>
+      reading.kind === 'ready' || (req.manual && reading.kind === 'working')
+    const result = await this.deps.manager.sendLine(buildNudgeMessage(req.runId), allow)
+    if (result.ok) return { ok: true }
+    if (result.reading?.kind === 'dialog') return { ok: false, code: 'dialog' }
+    switch (result.reason) {
+      case 'no_session':
+        return { ok: false, code: 'no_session' }
+      case 'typed':
+        return { ok: false, code: 'typing' }
+      case 'refused':
+      case 'busy':
+        return { ok: false, code: 'busy' }
+      default:
+        return { ok: false, code: 'failed' }
+    }
   }
 
   private get knownDirs(): readonly string[] {
@@ -400,6 +427,10 @@ export class AiService {
     const parsed = parseCommandLine(trimmed)
     if (!parsed.ok) return { ok: false, message: parsed.message }
     if (this.customDialogOpen) return { ok: false, message: 'Bir onay penceresi zaten açık.' }
+    const now = (this.deps.now ?? Date.now)()
+    if (this.lastConfirmAt !== null && now - this.lastConfirmAt < AI_LIMITS.commandConfirmGapMs) {
+      return { ok: false, message: 'Çok sık denendi. Birkaç saniye sonra yeniden dene.' }
+    }
     this.customDialogOpen = true
     try {
       if (!(await this.deps.confirmCustom(trimmed))) {
@@ -411,6 +442,7 @@ export class AiService {
       return { ok: false, message: `Kaydedilemedi: ${err instanceof Error ? err.message : String(err)}` }
     } finally {
       this.customDialogOpen = false
+      this.lastConfirmAt = (this.deps.now ?? Date.now)()
     }
   }
 }

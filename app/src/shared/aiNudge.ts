@@ -83,7 +83,10 @@ export interface AiNudgeRequest {
 
 export type AiNudgeResult =
   | { ok: true }
-  | { ok: false; code: 'invalid' | 'disabled' | 'no_session' | 'busy' | 'typing' | 'too_soon' | 'failed' }
+  | {
+      ok: false
+      code: 'invalid' | 'disabled' | 'no_session' | 'busy' | 'typing' | 'too_soon' | 'dialog' | 'failed'
+    }
 
 export function parseNudgeRequest(raw: unknown): AiNudgeRequest | null {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null
@@ -133,7 +136,11 @@ export const DEFAULT_TIMING: AiTiming = {
   staleMs: 120_000
 }
 
-export type AiActivityState = 'none' | 'busy' | 'idle' | 'typing'
+/** `dialog`: the program shows a question or menu and waits for the USER's answer; the app never types then. */
+export type AiActivityState = 'none' | 'busy' | 'idle' | 'typing' | 'dialog'
+
+/** What the question is about: "trust this folder" is explained in its own words, anything else is "a question". */
+export type AiDialogKind = 'trust' | 'question'
 
 /** What the main process can tell about the live session. Ages are computed there (one clock). */
 export interface AiActivity {
@@ -148,6 +155,10 @@ export interface AiActivity {
   ageMs: number | null
   /** Nudges the app typed into this session so far. */
   nudges: number
+  /** Set while `state` is `dialog`. */
+  dialog: AiDialogKind | null
+  /** The program's footer said it runs without asking for approval (seen at any time in this session; a guess). */
+  autoMode: boolean
   settings: AiSettings
   timing: AiTiming
 }

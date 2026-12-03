@@ -7,6 +7,7 @@ import type { CadaiBridge } from '../../shared/bridge'
 import { AI_TEXT } from '../state/aiText'
 import type { AiOutputBuffer } from '../state/aiOutput'
 import { sanitizePaste } from '../state/aiPaste'
+import { writeInChunks } from '../state/aiWrite'
 import { mirrorInlineStyles } from './cspStyles'
 
 export type TerminalBridge = Pick<CadaiBridge, 'aiWrite' | 'aiResize' | 'aiOpenLink' | 'copyText'>
@@ -128,7 +129,7 @@ export function AiTerminal({ sessionId, live, buffer, bridge, focusNow, confirmP
 
     // Keystrokes -> the live session (ignored when it ended).
     const dataSub = t.onData((d) => {
-      if (liveRef.current) void bridge.aiWrite(sessionId, d)
+      if (liveRef.current) void writeInChunks((piece) => bridge.aiWrite(sessionId, piece), d)
     })
     const resizeSub = t.onResize(({ cols, rows }) => {
       if (liveRef.current) void bridge.aiResize(sessionId, cols, rows)

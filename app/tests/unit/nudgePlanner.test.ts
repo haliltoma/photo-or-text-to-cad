@@ -129,6 +129,8 @@ const idle = (over: Partial<AiActivity> = {}, state: AiActivityState = 'idle'): 
   typedMsAgo: null,
   ageMs: 100_000,
   nudges: 0,
+  dialog: state === 'dialog' ? 'question' : null,
+  autoMode: false,
   settings: { autoResume: true, lean: true },
   timing: DEFAULT_TIMING,
   ...over
@@ -168,6 +170,15 @@ describe('planNudge', () => {
       why: 'user-typing'
     })
     expect(planNudge({ now: 4000, run, activity: idle(), memory: EMPTY_MEMORY })).toEqual({ action: 'nudge' })
+  })
+
+  it('a question on the terminal: never a nudge, whatever the clock says', () => {
+    for (const now of [0, 4000, 600_000]) {
+      expect(planNudge({ now, run, activity: idle({}, 'dialog'), memory: EMPTY_MEMORY })).toEqual({
+        action: 'none',
+        why: 'dialog'
+      })
+    }
   })
 
   it("not when the AI's own call caused the stop, nor when the cause is unknown", () => {
@@ -286,6 +297,12 @@ describe('agentHealth: what the waiting screen may say', () => {
   it('idle and nobody does anything about it (setting off): idle, with a button; never "resuming"', () => {
     const off = idle({ settings: { autoResume: false, lean: true } })
     expect(agentHealth({ ...base, activity: off })).toBe('idle')
+  })
+
+  it('a question on the terminal is "asking", before stale or exhausted', () => {
+    const asking = idle({ quietMs: 500_000 }, 'dialog')
+    expect(agentHealth({ ...base, activity: asking, waitedMs: 600_000 })).toBe('asking')
+    expect(agentHealth({ ...base, activity: asking, exhausted: true })).toBe('asking')
   })
 
   it('nudges used up: does not answer', () => {

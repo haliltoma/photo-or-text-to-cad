@@ -187,14 +187,14 @@
     },
     "Calibration": {
       "additionalProperties": false,
-      "description": "User-measured limits of one printer + material; overrides the generic defaults.\n\nBridging, overhang and clearance have no universal thresholds (research 05): these\nvalues come from calibration prints and are stored per (machine, filament).",
+      "description": "User-measured limits of one printer + material; overrides the generic defaults.\n\nBridging, overhang and clearance have no universal thresholds (research 05): these\nvalues come from calibration prints and are stored per (machine, filament). Only values\nmarked ``measured`` count; an unmeasured calibration always carries the conservative\ndefaults, whatever it was given, so a loose number never hides a finding.",
       "properties": {
         "filament": {
           "$ref": "#/$defs/ProfileRef"
         },
         "hole_shrink_mm": {
-          "maximum": 1.0,
-          "minimum": -1.0,
+          "maximum": 0.5,
+          "minimum": -0.5,
           "title": "Hole Shrink Mm",
           "type": "number"
         },
@@ -202,15 +202,15 @@
           "$ref": "#/$defs/ProfileRef"
         },
         "max_bridge_mm": {
-          "maximum": 200,
-          "minimum": 1,
+          "maximum": 50.0,
+          "minimum": 5.0,
           "title": "Max Bridge Mm",
           "type": "number"
         },
         "max_overhang_deg": {
           "description": "From vertical",
-          "maximum": 85,
-          "minimum": 20,
+          "maximum": 60.0,
+          "minimum": 30.0,
           "title": "Max Overhang Deg",
           "type": "number"
         },
@@ -220,8 +220,8 @@
           "type": "boolean"
         },
         "min_clearance_mm": {
-          "maximum": 2.0,
-          "minimum": 0.05,
+          "maximum": 1.0,
+          "minimum": 0.1,
           "title": "Min Clearance Mm",
           "type": "number"
         }

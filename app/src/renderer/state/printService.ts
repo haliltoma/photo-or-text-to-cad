@@ -255,7 +255,9 @@ export class PrintService {
         // Already running (another client started it): just watch.
       } else {
         if (unsupported(err)) this.set({ support: 'no' })
-        else this.deps.notify(err instanceof ApiError ? err.display : 'Dilimleyici kurulumu başlatılamadı.')
+        else if (this.silent && err instanceof ApiError && err.code === 'decision_key_required') {
+          // The automatic install waits quietly: the banner already says the service has to be restarted.
+        } else this.deps.notify(err instanceof ApiError ? err.display : 'Dilimleyici kurulumu başlatılamadı.')
         return false
       }
     }

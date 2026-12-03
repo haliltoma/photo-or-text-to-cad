@@ -39,6 +39,8 @@ const activity = (state: AiActivityState, over: Partial<AiActivity> = {}): AiAct
   typedMsAgo: state === 'typing' ? 100 : null,
   ageMs: 60_000,
   nudges: 0,
+  dialog: state === 'dialog' ? 'question' : null,
+  autoMode: false,
   settings: { autoResume: true, lean: true },
   timing: DEFAULT_TIMING,
   ...over
@@ -129,6 +131,13 @@ describe('useAutoResume (the nudge loop, with a fake terminal and a fake clock)'
     expect(hook.result.current.sent).toBe(1)
   })
 
+  it('a question on the terminal: nothing is sent however long it lasts, and the health is "asking"', async () => {
+    const { bridge, hook } = setup(waitingAfter('answer'), activity('dialog', { quietMs: 90_000 }))
+    await tick(120_000)
+    expect(bridge.aiNudge).not.toHaveBeenCalled()
+    expect(hook.result.current.health).toBe('asking')
+  })
+
   it('without a session the loop says so and sends nothing', async () => {
     const { bridge, hook } = setup(waitingAfter('answer'), { ...activity('none'), running: false })
     await tick(5000)
@@ -175,6 +184,16 @@ describe('DockAgent: the honest states', () => {
     expect(screen.getByTestId('agent-ai-running')).toHaveTextContent('Yapay zekâ çalışıyor.')
     expect(screen.getByTestId('agent-last-activity')).toHaveTextContent('son etkinlik: 12 sn önce')
     expect(screen.getByTestId('agent-elapsed')).toHaveTextContent('00:00')
+    expect(screen.queryByTestId('agent-stuck')).toBeNull()
+  })
+
+  it('asking: a question waits for the user; the terminal is offered, "Devam ettir" is not', () => {
+    renderDock(view({ health: 'asking', activity: activity('dialog', { dialog: 'trust' }) }))
+    const box = screen.getByTestId('agent-asking')
+    expect(box).toHaveAttribute('role', 'alert')
+    expect(box).toHaveTextContent('Yapay zekâ senden bir onay bekliyor: terminale bak.')
+    expect(box).toHaveTextContent('bu klasöre güvenip güvenmediğini soruyor')
+    expect(screen.queryByTestId('agent-resume')).toBeNull()
     expect(screen.queryByTestId('agent-stuck')).toBeNull()
   })
 

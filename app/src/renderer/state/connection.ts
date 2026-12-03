@@ -9,10 +9,12 @@ export interface ConnectionState {
   healthFailures: number
   /** Why the daemon is down (process exit, bad handshake, ...). */
   message: string | null
+  /** The daemon runs without a decision key for this app (an AI client started it); its own mode. */
+  keyless: 'optional' | 'required' | null
 }
 
 export type ConnectionAction =
-  | { type: 'daemon'; state: 'starting' | 'up' | 'down'; message?: string }
+  | { type: 'daemon'; state: 'starting' | 'up' | 'down'; message?: string; keyless?: 'optional' | 'required' }
   | { type: 'health'; result: ConnectionState['health'] }
   | { type: 'stream'; state: ConnectionState['stream'] }
 
@@ -21,7 +23,8 @@ export const initialConnection: ConnectionState = {
   health: 'unknown',
   stream: 'none',
   healthFailures: 0,
-  message: null
+  message: null,
+  keyless: null
 }
 
 export function connectionReducer(state: ConnectionState, action: ConnectionAction): ConnectionState {
@@ -33,7 +36,8 @@ export function connectionReducer(state: ConnectionState, action: ConnectionActi
         health: 'unknown',
         stream: 'none',
         healthFailures: 0,
-        message: action.message ?? null
+        message: action.message ?? null,
+        keyless: action.keyless ?? null
       }
     case 'health': {
       const healthFailures = action.result === 'failed' ? state.healthFailures + 1 : 0

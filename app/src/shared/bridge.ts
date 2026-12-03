@@ -18,8 +18,33 @@ export interface DaemonInfo {
   token: string
 }
 
+/**
+ * Set when the daemon that answers is one this app did not start, so the app has no decision key for it
+ * (an AI client started it first). `mode` is the daemon's own `decision_key` setting: with `required` the
+ * user's decisions are refused until it is restarted by the app.
+ */
+export interface KeylessDaemon {
+  mode: 'optional' | 'required'
+}
+
 export type DaemonState =
-  { status: 'starting' } | { status: 'up'; info: DaemonInfo } | { status: 'down'; message: string }
+  | { status: 'starting' }
+  | { status: 'up'; info: DaemonInfo; keyless?: KeylessDaemon }
+  | { status: 'down'; message: string }
+
+/** A user decision the renderer asks the main process to send (the main process adds the decision key). */
+export interface DecideRequest {
+  method: 'POST' | 'PUT'
+  /** An absolute daemon path such as `/v1/runs/<id>/answers`; only the decision routes are accepted. */
+  path: string
+  body?: unknown
+}
+
+/** The daemon's reply. `status` 0 = it could not be sent; `body` is JSON text with the daemon's `error` shape. */
+export interface DecideResult {
+  status: number
+  body: string
+}
 
 /** Outcome of a deliverable action. Messages are Turkish and safe to show. */
 export type DeliverableResult = { ok: true } | { ok: false; cancelled?: boolean; message: string }
@@ -30,6 +55,15 @@ export interface CadaiBridge {
   getDaemon(): Promise<DaemonState>
   /** Kills a dead/hung daemon if needed, starts a new one and resolves with the new state. */
   restartDaemon(): Promise<DaemonState>
+  /**
+   * Sends one of the user's decisions (answer, waive, settings, print setup, dropped input files...) through the
+   * main process, which adds the decision key. The key never reaches the renderer.
+   */
+  decide(request: DecideRequest): Promise<DecideResult>
+  /** The user chose "Şimdi yeniden başlat": the app restarts the background service itself and so gets its key. */
+  takeOverDaemon(): Promise<DaemonState>
+  /** Native "choose a folder" dialog; resolves the absolute path, or `null` when the user cancels. */
+  pickFolder(): Promise<string | null>
   /** Fires on every daemon state change after the first `getDaemon`. Returns an unsubscribe function. */
   onDaemonState(cb: (state: DaemonState) => void): () => void
   /** Absolute local path of a dropped/selected file (File.path no longer exists in Electron). */
@@ -79,6 +113,9 @@ export interface CadaiBridge {
 export const IPC = {
   getDaemon: 'daemon:get',
   restartDaemon: 'daemon:restart',
+  takeOverDaemon: 'daemon:take-over',
+  decide: 'daemon:decide',
+  pickFolder: 'folder:pick',
   daemonState: 'daemon:state',
   revealDeliverable: 'deliverable:reveal',
   saveDeliverable: 'deliverable:save',

@@ -91,3 +91,149 @@ describe('API client', () => {
     expect(calls[0]!.url).toBe('http://127.0.0.1:5000/v1/runs/r1/artifacts?kind=glb&current=true')
   })
 })
+
+describe("API client: the user's decisions go through the main process", () => {
+  function withBridge(reply: { status: number; body: string }) {
+    const sent: { method: string; path: string; body?: unknown }[] = []
+    const direct: string[] = []
+    const client = createClient({
+      baseUrl: 'http://127.0.0.1:5000',
+      token: 'secret-token-value',
+      fetch: (async (url: RequestInfo | URL) => {
+        direct.push(String(url))
+        return json(200, { ok: true })
+      }) as typeof fetch,
+      decide: async (req) => {
+        sent.push(req)
+        return reply
+      }
+    })
+    return { client, sent, direct }
+  }
+  const ok = { status: 200, body: '{"run_id":"r1","revision":3,"status":"running"}' }
+
+  it.each([
+    [
+      'answer',
+      (c: ReturnType<typeof withBridge>['client']) => c.answer('r1', { q: 'a' }),
+      'POST',
+      '/v1/runs/r1/answers'
+    ],
+    [
+      'waive',
+      (c: ReturnType<typeof withBridge>['client']) => c.waive('r1', 'numeric_verify', ['v'], 'ok'),
+      'POST',
+      '/v1/runs/r1/waive'
+    ],
+    [
+      'putSettings',
+      (c: ReturnType<typeof withBridge>['client']) => c.putSettings({ human_decisions: 'app_only' }),
+      'PUT',
+      '/v1/settings'
+    ],
+    [
+      'putRunOptions',
+      (c: ReturnType<typeof withBridge>['client']) => c.putRunOptions('r1', true),
+      'PUT',
+      '/v1/runs/r1/options'
+    ],
+    [
+      'startSlicerUpdate',
+      (c: ReturnType<typeof withBridge>['client']) => c.startSlicerUpdate(),
+      'POST',
+      '/v1/print/slicer/update'
+    ],
+    [
+      'addInput (a dropped file)',
+      (c: ReturnType<typeof withBridge>['client']) =>
+        c.addInput('r1', { kind: 'file', path: '/Users/x/a.stl' }),
+      'POST',
+      '/v1/runs/r1/inputs'
+    ],
+    [
+      'putAllowedFolders',
+      (c: ReturnType<typeof withBridge>['client']) => c.putAllowedFolders(['/Users/x/parts']),
+      'PUT',
+      '/v1/settings/allowed-folders'
+    ]
+  ])('%s is sent by the main process, not by fetch', async (_n, call, method, path) => {
+    const { client, sent, direct } = withBridge(ok)
+    await call(client)
+    expect(direct).toEqual([])
+    expect(sent).toHaveLength(1)
+    expect(sent[0]).toMatchObject({ method, path })
+  })
+
+  it('PUT /v1/print/setup and /v1/print/calibration are decisions too', async () => {
+    const { client, sent, direct } = withBridge({ status: 200, body: '{}' })
+    await client.putPrintSetup({
+      machine: { vendor: 'V', name: 'M' },
+      filament: { vendor: 'V', name: 'F' },
+      process: { vendor: 'V', name: 'P' },
+      confirmed: true
+    } as never)
+    expect(sent.map((s) => s.path)).toEqual(['/v1/print/setup'])
+    expect(direct).toEqual([])
+  })
+
+  it('reads and non-decision writes still go straight to the daemon', async () => {
+    const { client, sent, direct } = withBridge(ok)
+    await client.getSettings()
+    await client.advance('r1')
+    await client.getAllowedFolders()
+    expect(sent).toEqual([])
+    expect(direct).toEqual([
+      'http://127.0.0.1:5000/v1/settings',
+      'http://127.0.0.1:5000/v1/runs/r1/advance',
+      'http://127.0.0.1:5000/v1/settings/allowed-folders'
+    ])
+  })
+
+  it('carries the body as an object and returns the daemon JSON', async () => {
+    const { client, sent } = withBridge(ok)
+    expect(await client.answer('r1', { q: 'a' })).toEqual({ run_id: 'r1', revision: 3, status: 'running' })
+    expect(sent[0]!.body).toEqual({ answers: { q: 'a' } })
+  })
+
+  it('403 decision_key_required becomes a clear Turkish message, never a silent failure', async () => {
+    const { client } = withBridge({
+      status: 403,
+      body: JSON.stringify({
+        error: { code: 'decision_key_required', message: 'decision not possible', hint: 'start the app' }
+      })
+    })
+    const err = await client.answer('r1', { q: 'a' }).catch((e: unknown) => e)
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err).toMatchObject({ status: 403, code: 'decision_key_required' })
+    expect((err as ApiError).display).toMatch(/yeniden başlat/i)
+    expect((err as ApiError).display).not.toMatch(/decision not possible|start the app/)
+  })
+
+  it('passes other daemon errors through', async () => {
+    const { client } = withBridge({
+      status: 409,
+      body: JSON.stringify({ error: { code: 'conflict', message: 'busy', hint: null } })
+    })
+    expect(await client.answer('r1', {}).catch((e: unknown) => e)).toMatchObject({
+      status: 409,
+      code: 'conflict'
+    })
+  })
+
+  it("status 0 (could not be sent) is a network error with the main process's words", async () => {
+    const { client } = withBridge({
+      status: 0,
+      body: JSON.stringify({ error: { code: 'network', message: 'Arka plan hizmeti çalışmıyor.' } })
+    })
+    expect(await client.putRunOptions('r1', true).catch((e: unknown) => e)).toMatchObject({
+      status: 0,
+      code: 'network'
+    })
+  })
+
+  it('without a bridge (tests, a browser) decisions use fetch with the token as before', async () => {
+    const { client, calls } = setup(() => json(200, { human_decisions: 'app_only' }))
+    await client.putSettings({ human_decisions: 'app_only' })
+    expect(calls[0]!.url).toBe('http://127.0.0.1:5000/v1/settings')
+  })
+})

@@ -37,6 +37,8 @@ interface Props {
   onRerun: (station: StationId) => Promise<boolean>
   onWaive: (station: StationId, checkIds: string[], reason: string) => Promise<boolean>
   onAnswer: (answers: Record<string, string>) => Promise<boolean>
+  /** Why the user's decisions (answers, "uyarıyı kabul et") are passive right now; `null` when they work. */
+  decisionBlock?: string | null
   onCancel: () => void
   onNewRun: () => void
   onInvalid: (message: string) => void
@@ -62,6 +64,7 @@ export function Dock({
   onRerun,
   onWaive,
   onAnswer,
+  decisionBlock = null,
   onCancel,
   onNewRun,
   onInvalid,
@@ -95,6 +98,7 @@ export function Dock({
             enabled={enabled}
             onRetry={onRetry}
             onRerun={onRerun}
+            decisionBlock={decisionBlock}
             onWaive={(ids, reason) => onWaive(station, ids, reason)}
           />
         )
@@ -108,7 +112,7 @@ export function Dock({
               run={run}
               station={station}
               questions={b.questions}
-              enabled={enabled}
+              enabled={enabled && decisionBlock === null}
               onSubmit={onAnswer}
               onInvalid={onInvalid}
             />

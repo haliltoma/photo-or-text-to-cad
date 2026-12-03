@@ -6,6 +6,7 @@ import { type DaemonState, type DeliverableResult, IPC } from '../shared/bridge'
 import { resolveAppFile } from './appPath'
 import { resolveDaemonCommand } from './config'
 import { DaemonManager } from './daemon'
+import { registerDecisionIpc } from './decisionProxy'
 import { dataDirFor, resolveDeliverable } from './deliverables'
 import { buildCsp } from './csp'
 import { withGuideSetting, withSlicerSetting } from './guideSetting'
@@ -165,6 +166,19 @@ app.whenReady().then(() => {
   ipcMain.handle(IPC.restartDaemon, async (event): Promise<DaemonState> => {
     if (!fromRenderer(event)) return { status: 'down', message: 'forbidden' }
     return daemon.restart()
+  })
+  // The user's decisions go through the main process so the decision key stays here (see decisionProxy.ts).
+  registerDecisionIpc({ ipcMain, isRendererUrl, daemon, fetch: (...a) => fetch(...a) })
+  ipcMain.handle(IPC.pickFolder, async (event): Promise<string | null> => {
+    if (!fromRenderer(event)) return null
+    const options: Electron.OpenDialogOptions = {
+      title: 'Yapay zekânın dosya alabileceği klasörü seç',
+      properties: ['openDirectory']
+    }
+    const choice = window
+      ? await dialog.showOpenDialog(window, options)
+      : await dialog.showOpenDialog(options)
+    return choice.canceled ? null : (choice.filePaths[0] ?? null)
   })
   ipcMain.handle(
     IPC.revealDeliverable,

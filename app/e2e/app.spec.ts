@@ -61,6 +61,7 @@ test('(f) the renderer cannot reach Node, and only the narrow bridge crosses', a
       'aiStop',
       'aiWrite',
       'copyText',
+      'decide',
       'getDaemon',
       'getMcpLaunch',
       'onAiData',
@@ -68,9 +69,11 @@ test('(f) the renderer cannot reach Node, and only the narrow bridge crosses', a
       'onDaemonState',
       'openSource',
       'pathForFile',
+      'pickFolder',
       'restartDaemon',
       'revealDeliverable',
-      'saveDeliverableAs'
+      'saveDeliverableAs',
+      'takeOverDaemon'
     ],
     electronGlobal: 'undefined',
     inlineScript: 'blocked',

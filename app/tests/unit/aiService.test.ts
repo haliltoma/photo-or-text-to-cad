@@ -27,10 +27,13 @@ function setup(
     help?: string
     confirm?: boolean
     platform?: NodeJS.Platform
+    now?: () => number
   } = {}
 ) {
   const dataDir = mkdtempSync(join(tmpdir(), 'cadai-aisvc-'))
   dirs.push(dataDir)
+  const workspace = mkdtempSync(join(tmpdir(), 'cadai-aiwork-'))
+  dirs.push(workspace)
   const files = new Set(over.files ?? ['/bin/aibin', '/opt/bin/uv'])
   const spawned: LaunchSpec[] = []
   const manager = new AiSessionManager({
@@ -42,7 +45,12 @@ function setup(
     emitData: () => {},
     emitExit: () => {}
   })
-  const env: NodeJS.ProcessEnv = { PATH: '/bin:/opt/bin', HOME: '/home/u', ...over.env }
+  const env: NodeJS.ProcessEnv = {
+    PATH: '/bin:/opt/bin',
+    HOME: '/home/u',
+    CADAI_AI_WORKSPACE: workspace,
+    ...over.env
+  }
   const finder: FinderDeps = {
     env,
     platform: over.platform ?? 'darwin',
@@ -61,9 +69,10 @@ function setup(
     manager,
     mcpLaunch: () => resolveMcpLaunch('/work/app', { CADAI_DATA_DIR: dataDir }, 'darwin', () => true),
     run,
-    confirmCustom
+    confirmCustom,
+    now: over.now
   })
-  return { service, manager, spawned, dataDir, run, confirmCustom, env }
+  return { service, manager, spawned, dataDir, workspace, run, confirmCustom, env }
 }
 
 // The program is pointed at a fake binary the way the end-to-end tests do: CADAI_AI_BIN.
@@ -120,7 +129,7 @@ describe('status', () => {
 
 describe('start (embedded client)', () => {
   it('builds the launch: program, args, workspace, environment', async () => {
-    const { service, spawned, dataDir } = setup({
+    const { service, spawned, workspace, dataDir } = setup({
       env: {
         ...WITH_BIN,
         ANTHROPIC_BASE_URL: 'https://glm.example/api',
@@ -134,7 +143,10 @@ describe('start (embedded client)', () => {
     expect(r.ok).toBe(true)
     const spec = spawned[0]!
     expect(spec.file).toBe('/bin/aibin')
-    expect(spec.cwd).toBe(join(dataDir, 'ai', 'workspace'))
+    expect(spec.cwd).toBe(workspace)
+    expect(spec.cwd.startsWith(dataDir)).toBe(false) // not next to the daemon's door file
+    expect(spec.args).not.toContain('--add-dir') // the data folder is never opened to the program
+    expect(spec.args.join(' ')).not.toContain('daemon.json')
     expect(spec.args[0]).toBe('Bir plaka yap')
     expect(spec.args).toContain('--mcp-config')
     expect(spec.args[spec.args.indexOf('--mcp-config') + 1]).toBe(join(dataDir, 'ai', 'cadai-mcp.json'))
@@ -237,6 +249,25 @@ describe('custom command', () => {
     expect(confirmCustom).not.toHaveBeenCalled()
   })
 
+  it('the confirmation may open once per 10 s: a loop of requests gets no second dialog', async () => {
+    const clock = { t: 5000 }
+    const { service, confirmCustom } = setup({ confirm: false, now: () => clock.t })
+    expect(await service.saveCustomCommand('/bin/aibin')).toMatchObject({ ok: false, cancelled: true })
+    clock.t += 9999
+    expect(await service.saveCustomCommand('/bin/aibin')).toMatchObject({ ok: false })
+    expect(confirmCustom).toHaveBeenCalledTimes(1)
+    clock.t += 1
+    expect(await service.saveCustomCommand('/bin/aibin')).toMatchObject({ ok: false, cancelled: true })
+    expect(confirmCustom).toHaveBeenCalledTimes(2)
+  })
+
+  it('a line with too many arguments or a hidden character never reaches the dialog', async () => {
+    const { service, confirmCustom } = setup()
+    expect(await service.saveCustomCommand(`/bin/aibin ${'a '.repeat(25)}`)).toMatchObject({ ok: false })
+    expect(await service.saveCustomCommand('/bin/aibin\t--x')).toMatchObject({ ok: false })
+    expect(confirmCustom).not.toHaveBeenCalled()
+  })
+
   it('only one confirmation dialog at a time', async () => {
     const { service, confirmCustom } = setup()
     let release!: () => void
@@ -250,7 +281,7 @@ describe('custom command', () => {
   })
 
   it('starts the saved command as an argument array with {mcp_config} filled; shell syntax stays literal', async () => {
-    const { service, spawned, dataDir } = setup()
+    const { service, spawned, dataDir, workspace } = setup()
     const line = '/bin/aibin --cfg {mcp_config} "a;b" && rm -rf / $(id) `id`'
     expect(await service.saveCustomCommand(line)).toMatchObject({ ok: true })
     expect((await service.status()).clients[1]).toMatchObject({ available: true, detail: line })
@@ -269,7 +300,7 @@ describe('custom command', () => {
       '`id`'
     ])
     expect(spec.client).toBe('custom')
-    expect(spec.cwd).toBe(join(dataDir, 'ai', 'workspace'))
+    expect(spec.cwd).toBe(workspace)
   })
 
   it('a program name with a directory part that is not absolute is refused; an unknown one is "not found"', async () => {

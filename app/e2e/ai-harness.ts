@@ -16,6 +16,8 @@ export interface FakeRecord {
 
 export interface AiLaunched extends Launched {
   dataDir: string
+  /** The folder the fake AI program runs in (outside `dataDir`). */
+  workspace: string
   record: string
   /** Everything the fake wrote down (JSON lines), oldest first. */
   events(): FakeRecord[]
@@ -37,11 +39,15 @@ export async function launchAi(
 ): Promise<AiLaunched> {
   const dataDir = realpathSync(mkdtempSync(join(tmpdir(), 'cadai-ai-data-')))
   dirs.push(dataDir)
+  // The program's working folder is outside the data folder (it is not the app's data); a private one per launch.
+  const workspace = realpathSync(mkdtempSync(join(tmpdir(), 'cadai-ai-work-')))
+  dirs.push(workspace)
   const record = join(dataDir, 'fake-ai-record.jsonl')
   const h = await launch(
     scenario,
     {
       CADAI_DATA_DIR: dataDir,
+      CADAI_AI_WORKSPACE: workspace,
       CADAI_AI_BIN: FAKE_AI,
       FAKE_AI_RECORD: record,
       FAKE_USER_SETTING: 'from-the-users-environment',
@@ -64,6 +70,7 @@ export async function launchAi(
   return {
     ...h,
     dataDir,
+    workspace,
     record,
     events,
     start: () => events().find((e) => e.event === 'start'),

@@ -10,14 +10,21 @@ import type { AiResume, AiSettings } from './aiNudge'
 export const AI_LIMITS = {
   /** Longest first message (characters, after cleaning). */
   initialPromptChars: 4000,
-  /** Longest single write to the terminal (a large paste). */
-  writeChars: 100_000,
+  /** Longest single write to the terminal; a larger paste is split into pieces of this size by the renderer. */
+  writeChars: 16_384,
+  /** Most characters the renderer may write per window (a paste is far below it; a runaway page is not). */
+  writeBudgetChars: 400_000,
+  writeWindowMs: 10_000,
   cols: { min: 2, max: 500 },
   rows: { min: 1, max: 200 },
   /** Output the main process keeps for a renderer that (re)connects. */
   replayBytes: 128 * 1024,
   /** Longest custom command line. */
   commandChars: 2000,
+  /** Most arguments after the program name; more is refused, never cut off (the user must see all of them). */
+  commandArgs: 24,
+  /** The native confirmation of a custom command may open this often (ms). */
+  commandConfirmGapMs: 10_000,
   /** Longest link the terminal may ask to open. */
   linkChars: 2000
 } as const
