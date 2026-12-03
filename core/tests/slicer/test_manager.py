@@ -94,12 +94,15 @@ def env(tmp_path, srv):
     return Env(tmp_path, srv, ["2.5.3", "2.5.2", "2.5.1"])
 
 
-def test_check_latest_reports_newest_stable_and_marks_untested_platform(env):
+def test_check_latest_reports_newest_stable_and_the_tested_platform_state(env):
     c = env.manager.check_latest()
     assert c.latest and c.latest.version == "2.5.3" and c.latest.digest == "published"
     assert c.update_available and [x.version for x in c.candidates] == ["2.5.3", "2.5.2", "2.5.1"]
-    assert c.platform == "win-x64" and c.platform_tested is False
-    assert any("denenmedi" in n for n in c.notes)
+    assert c.platform == "win-x64" and c.platform_tested is True  # run for real in CI
+    assert not any("denenmedi" in n for n in c.notes)
+    env.manager.platform = "win-arm64"  # not run anywhere: the user is told
+    again = env.manager.check_latest()
+    assert again.platform_tested is False and any("denenmedi" in n for n in again.notes)
 
 
 def test_install_downloads_verifies_and_unpacks(env):

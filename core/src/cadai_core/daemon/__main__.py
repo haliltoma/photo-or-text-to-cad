@@ -300,6 +300,7 @@ async def _serve(
         daemon.hub.close()  # end SSE streams so shutdown does not wait for them
         server.should_exit = True
 
+    daemon.on_shutdown = stop  # POST /v1/shutdown
     restore_signals = install_shutdown_signals(loop, stop)
 
     pid = os.getpid()

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json
 import os
-import stat
 from pathlib import Path
 
 import pytest
 
 from cadai_core.daemon import gate
+from cadai_core.daemon._perms import describe_acl, is_owner_only
 
 INFO = {"port": 1234, "token": "t" * 43, "pid": 4242, "version": "1"}
 
@@ -18,7 +18,7 @@ def test_write_gate_is_owner_only_atomic_and_replaces(tmp_path: Path) -> None:
     gate.write_gate(tmp_path, INFO)
     gate.write_gate(tmp_path, {**INFO, "port": 99})
     path = gate.gate_path(tmp_path)
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert is_owner_only(path), describe_acl(path)
     assert json.loads(path.read_text())["port"] == 99
     assert [p.name for p in tmp_path.iterdir()] == ["daemon.json"]  # no temp leftovers
 

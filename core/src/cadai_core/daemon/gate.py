@@ -10,6 +10,7 @@ closes the race of two daemons starting in the same instant.
 from __future__ import annotations
 
 import contextlib
+import errno
 import json
 import os
 import sys
@@ -22,10 +23,13 @@ from typing import Any
 
 import psutil
 
+from cadai_core.daemon._perms import make_owner_only
+
 try:
     import fcntl
-except ImportError:  # pragma: no cover - Windows: the health probe alone decides
+except ImportError:  # Windows: msvcrt byte-range locking does the same job
     fcntl = None  # type: ignore[assignment]
+    import msvcrt
 
 GATE_NAME = "daemon.json"
 LOCK_NAME = "daemon.lock"
@@ -53,8 +57,10 @@ def write_gate(data_dir: Path, info: dict[str, Any]) -> None:
     path = gate_path(data_dir)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".daemon.", suffix=".tmp")
     try:
-        if hasattr(os, "fchmod"):  # not on Windows, where mkstemp's file is already private
+        if hasattr(os, "fchmod"):
             os.fchmod(fd, 0o600)
+        else:  # Windows: an ACL for the current user alone
+            make_owner_only(tmp)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(info, f)
             f.flush()
@@ -137,18 +143,23 @@ class DaemonLock:
         self._fd: int | None = None
 
     def acquire(self) -> bool:
-        """False when another daemon holds it. Platforms without ``flock`` always succeed."""
-        if fcntl is None:  # pragma: no cover
-            return True
+        """False when another daemon holds it (``flock`` on POSIX, ``msvcrt.locking`` on Windows;
+        both are released by the OS when the process dies)."""
         fd = os.open(self._path, os.O_RDWR | os.O_CREAT, 0o600)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if fcntl is not None:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            else:
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
         except BlockingIOError:
             os.close(fd)
             return False
-        except OSError:  # filesystem without flock support: fall back to the health probe
+        except OSError as exc:
             os.close(fd)
-            return True
+            # Windows: EACCES/EDEADLK = locked elsewhere; anything else (a filesystem without
+            # lock support) falls back to the health probe
+            return not (fcntl is None and exc.errno in (errno.EACCES, errno.EDEADLK))
         self._fd = fd
         return True
 

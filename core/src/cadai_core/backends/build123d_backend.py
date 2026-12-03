@@ -50,7 +50,6 @@ import json
 import math
 import os
 import stat
-import sys
 import tempfile
 import time
 from collections.abc import Mapping, Sequence
@@ -72,9 +71,13 @@ from cadai_core.backends.sandbox import (
     SandboxResult,
     SandboxUnavailable,
     default_sandbox,
+    get_sandbox_policy,
+    sandbox_status,
 )
+from cadai_core.backends.worker_cmd import is_default, worker_command
 
 WORKER = Path(__file__).resolve().parent / "_worker.py"
+_worker_argv = worker_command  # the ``worker_command`` constructor argument shadows the name
 MODEL_FILE = "model.py"
 STEP_FILE = "model.step"
 STL_FILE = "model.stl"
@@ -436,6 +439,8 @@ class Build123dBackend(GeometryBackend):
         sandbox: Sandbox | None = None,
         require_strong_sandbox: bool = True,
         allow_weak_sandbox: bool = False,
+        sandbox_policy: str | None = None,
+        worker_command: Sequence[str] | None = None,
         mesh_tolerance_mm: float = 0.01,
         mesh_angular_tolerance_rad: float = 0.1,
         memory_mb: int = 2048,
@@ -463,29 +468,77 @@ class Build123dBackend(GeometryBackend):
                 "require_strong_sandbox=False no longer enables weak mode; "
                 "pass allow_weak_sandbox=True to run model code without kernel isolation"
             )
+        if sandbox_policy not in (None, "strong_only", "allow_limited"):
+            raise ValueError("sandbox_policy must be 'strong_only' or 'allow_limited'")
         self.allow_weak_sandbox = allow_weak_sandbox
-        self.unavailable_reason: str | None = None
-        self.sandbox: Sandbox | None
-        if sandbox is None:
-            try:
-                sandbox = default_sandbox(require_strong=not allow_weak_sandbox)
-            except SandboxUnavailable as exc:
-                self.unavailable_reason = str(exc)
-        if sandbox is not None and sandbox.mode is SandboxMode.WEAK and not allow_weak_sandbox:
-            self.unavailable_reason = "only a WEAK sandbox was supplied"
-            sandbox = None
-        self.sandbox = sandbox
-        if self.sandbox is None:
-            self.unavailable_reason = (
-                f"no kernel sandbox available ({self.unavailable_reason}); model code was NOT "
-                "run. Pass allow_weak_sandbox=True to run it with child-process limits only "
-                "(no file, network or process isolation)."
-            )
+        #: argv that runs one worker job (None: CADAI_WORKER_COMMAND, else this interpreter)
+        self._worker_command = list(worker_command) if worker_command is not None else None
+        #: None: follow the user's process-wide choice (daemon settings) at every call.
+        self._policy_arg = sandbox_policy
+        self._sandbox_arg = sandbox
+        self._sandbox_set = False  # assigned by hand (tests, embedders): then it stays
+        self._sandbox_value: Sandbox | None = None
+        self._unavailable_set: str | None = None
         self.mesh_tolerance_mm = mesh_tolerance_mm
         self.mesh_angular_tolerance_rad = mesh_angular_tolerance_rad
         self.memory_mb = memory_mb
         self.max_disk_mb = max_disk_mb
         self.max_files = max_files
+
+    # ------------------------------------------------------------------ sandbox choice
+
+    @property
+    def effective_policy(self) -> str:
+        """``allow_limited`` when this backend or the user's setting allows limited mode."""
+        if self.allow_weak_sandbox:
+            return "allow_limited"
+        return self._policy_arg or get_sandbox_policy()
+
+    @property
+    def limited_acknowledged(self) -> bool:
+        """True when limited mode was chosen on purpose through the policy (not the legacy
+        ``allow_weak_sandbox`` flag): the build station then accepts it with a warning."""
+        return (self._policy_arg or get_sandbox_policy()) == "allow_limited"
+
+    def _resolve(self) -> tuple[Sandbox | None, str | None]:
+        if self._sandbox_set:
+            return self._sandbox_value, self._unavailable_set
+        policy = self.effective_policy
+        reason: str | None = None
+        sb = self._sandbox_arg
+        if sb is None:
+            try:
+                sb = default_sandbox(require_strong=policy != "allow_limited")
+            except SandboxUnavailable as exc:
+                reason = str(exc)
+        if sb is not None and sb.mode is SandboxMode.WEAK and policy != "allow_limited":
+            reason = "only a WEAK sandbox was supplied"
+            sb = None
+        if sb is None:
+            hint = sandbox_status().hint_tr
+            reason = (
+                f"no kernel sandbox available ({reason}); model code was NOT run. "
+                "Pass allow_weak_sandbox=True (child-process limits only), or the user can allow "
+                "limited mode in the app (sandbox_policy=allow_limited)."
+                + (f" {hint}" if hint else "")
+            )
+        return sb, reason
+
+    @property
+    def sandbox(self) -> Sandbox | None:
+        return self._resolve()[0]
+
+    @sandbox.setter
+    def sandbox(self, value: Sandbox | None) -> None:
+        self._sandbox_set, self._sandbox_value = True, value
+
+    @property
+    def unavailable_reason(self) -> str | None:
+        return self._resolve()[1]
+
+    @unavailable_reason.setter
+    def unavailable_reason(self, value: str | None) -> None:
+        self._unavailable_set = value
 
     # ------------------------------------------------------------------ plumbing
 
@@ -505,11 +558,12 @@ class Build123dBackend(GeometryBackend):
     ) -> tuple[dict[str, Any] | None, SandboxResult]:
         sandbox = self._require_sandbox()
         safe_fs.write_new_file(scratch / "job.json", json.dumps(job).encode("utf-8"))
+        argv = _worker_argv(self._worker_command)
         run = sandbox.run(
-            [sys.executable, "-I", str(WORKER)],
+            argv,
             cwd=scratch,
             write_dirs=write_dirs,
-            read_dirs=read_dirs,
+            read_dirs=read_dirs if is_default(argv) else (*read_dirs, Path(argv[0]).resolve().parent),
             limits=SandboxLimits(
                 timeout_s=timeout_s,
                 memory_mb=self.memory_mb,
@@ -529,6 +583,11 @@ class Build123dBackend(GeometryBackend):
             return f"build timed out after {timeout_s:g}s and was killed"
         if run.killed_for == "memory":
             return f"build exceeded the memory limit (peak {run.peak_rss_mb:.0f} MB) and was killed"
+        if run.killed_for == "seccomp":
+            return (
+                "the sandbox could not confirm its seccomp filter was active, so the run was "
+                "refused and its result discarded"
+            )
         if run.killed_for == "processes":
             return "script tried to start child processes and was killed"
         if run.killed_for == "disk":

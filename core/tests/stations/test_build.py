@@ -67,7 +67,12 @@ def test_a_valid_source_passes_and_publishes_everything_later_stations_read(rig:
         "build.mesh",
         "build.mesh.clean",
     }
-    assert all(c.status is CheckStatus.PASSED for c in checks.values())
+    # limited mode (Windows CI) reports build.sandbox as a visible, non-required warning
+    assert all(
+        c.status is CheckStatus.PASSED
+        for c in checks.values()
+        if not (c.id == "build.sandbox" and not c.required)
+    )
     kinds = {a.kind for a in (rig.store.get_artifacts(rig.rid).values()) if a.station is S.BUILD}
     assert {
         ArtifactKind.CAD_SOURCE,
@@ -173,7 +178,10 @@ def test_a_timeout_fails_cleanly(store, clock, backend, brief) -> None:
 def test_a_source_that_tries_to_escape_is_blocked_and_the_station_survives(
     store, clock, brief, tmp_path: Path
 ) -> None:
-    rig = Rig(store, clock, Build123dBackend())
+    backend = Build123dBackend()
+    if backend.sandbox is None or backend.sandbox.mode.value == "weak":
+        pytest.skip("limited mode runs model code without file isolation, by design")
+    rig = Rig(store, clock, backend)
     rig.start(brief)
     victim = tmp_path / "escaped.txt"
     run_build(rig, f'open({str(victim)!r}, "w").write("x")\n' + GOLDEN)
@@ -185,7 +193,9 @@ def test_a_source_that_tries_to_escape_is_blocked_and_the_station_survives(
 
 
 def test_a_weak_sandbox_fails_build_sandbox_and_is_not_waivable(store, clock, brief) -> None:
-    weak = Build123dBackend(sandbox=WeakSandbox("test control"), allow_weak_sandbox=True)
+    weak = Build123dBackend(
+        sandbox=WeakSandbox("test control"), allow_weak_sandbox=True, sandbox_policy="strong_only"
+    )
     rig = Rig(store, clock, weak)
     rig.start(brief)
     run_build(rig, GOLDEN)
@@ -249,3 +259,35 @@ def test_a_backend_exception_is_a_crashed_attempt_not_a_gate_failure(store, cloc
 def test_bad_constructor_arguments_are_refused(backend) -> None:
     with pytest.raises(ValueError):
         BuildStation(backend, timeout_s=0)
+
+
+def test_limited_mode_chosen_by_the_user_is_accepted_with_a_visible_warning(
+    store, clock, brief
+) -> None:
+    from cadai_core.backends.sandbox import LIMITED_WARNING_TR
+
+    limited = Build123dBackend(sandbox=WeakSandbox("test"), sandbox_policy="allow_limited")
+    rig = Rig(store, clock, limited)
+    rig.start(brief)
+    run_build(rig, GOLDEN)
+    assert rig.status(S.BUILD) == "passed"
+    check = rig.checks(S.BUILD)["build.sandbox"]
+    assert check.status is CheckStatus.NOT_CHECKED and not check.required
+    assert check.message == LIMITED_WARNING_TR and check.actual == "weak"
+
+
+def test_the_policy_decides_per_call_and_the_default_is_strong_only(tmp_path) -> None:
+    from cadai_core.backends import sandbox as sbmod
+
+    backend = Build123dBackend(sandbox=WeakSandbox("test"))
+    before = sbmod.get_sandbox_policy()
+    sbmod.set_sandbox_policy("strong_only")
+    src = "from build123d import *\nresult = Box(1, 1, 1)\n"
+    try:
+        assert backend.sandbox is None and "NOT run" in (backend.unavailable_reason or "")
+        assert not backend.build(src, tmp_path / "a").ok
+        sbmod.set_sandbox_policy("allow_limited")  # the user's switch, no new backend needed
+        assert backend.sandbox is not None
+        assert backend.build(src, tmp_path / "b").ok
+    finally:
+        sbmod.set_sandbox_policy(before)

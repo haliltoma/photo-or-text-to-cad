@@ -113,6 +113,10 @@ class LazyGeometryBackend(GeometryBackend):
     def sandbox(self) -> Any:
         return getattr(self.backend, "sandbox", None)
 
+    @property
+    def limited_acknowledged(self) -> bool:
+        return bool(getattr(self.backend, "limited_acknowledged", False))
+
     def build(
         self,
         source: str,

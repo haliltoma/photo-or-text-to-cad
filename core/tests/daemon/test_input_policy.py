@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import os
 import struct
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+
+from tests.conftest import no_fifo
 
 from .conftest import Rig
 
@@ -60,7 +63,9 @@ def test_every_allowed_file_extension_is_accepted(
 
 @pytest.mark.parametrize("name", [
     "tool.exe", "run.sh", "x.py", "lib.so", "a.zip", "key.pem", "noext", "x.stl.exe", "x.bin",
-    "id_rsa", "part.stl.",
+    "id_rsa",
+    pytest.param("part.stl.", marks=pytest.mark.skipif(
+        sys.platform == "win32", reason="Windows drops the trailing dot: the file IS part.stl")),
 ])
 def test_other_file_extensions_are_refused_with_the_allowed_list(
     make_rig: Callable[..., Rig], tmp_path: Path, home: Path, name: str
@@ -220,6 +225,7 @@ def test_a_harmless_symlink_is_followed_and_the_real_file_is_copied(
     assert add(rig, rid, "file", link).status_code == 201
 
 
+@no_fifo
 def test_directories_and_special_files_are_not_regular_files(
     make_rig: Callable[..., Rig], tmp_path: Path, home: Path
 ) -> None:

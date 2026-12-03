@@ -144,8 +144,8 @@ class DaemonLink:
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=errlog,
-                start_new_session=True,
                 close_fds=True,
+                **_detached(),
             )
         self._children.append(proc)
         deadline = time.monotonic() + self.startup_timeout

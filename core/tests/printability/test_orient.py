@@ -50,7 +50,8 @@ def test_t_part_flipped_needs_no_support_and_the_suggestion_finds_it(run):
     assert better.chosen.support_volume_mm3 == 0
     assert better.chosen.overhang_area_mm2 == 0
     flipped = _by_label(rep, "+Z yüzü")  # bar flat on the bed, stem up
-    assert flipped.support_volume_mm3 == 0 and flipped.rpy_deg[0] == pytest.approx(180)
+    # +180 and -180 degrees are the same flip; the sign of zero differs between platforms
+    assert flipped.support_volume_mm3 == 0 and abs(flipped.rpy_deg[0]) == pytest.approx(180)
     assert sug.id in next(f for f in rep.findings if f.kind.value == "overhang").suggestion_ids
 
 

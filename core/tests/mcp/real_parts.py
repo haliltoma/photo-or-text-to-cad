@@ -145,7 +145,10 @@ async def drive(
     await say(mcp, "line", action="add_input", run_id=rid, input={"kind": "text", "text": text})
     model_only(mcp, rid)
     await say(mcp, "line", action="advance", run_id=rid)
-    state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45)
+    # detail="full": a work request already printed in an earlier reply (an ``advance`` on a
+    # fast or slow machine) reads "(same request as before)" in a plain wait. That is by
+    # design for the AI, which saw the text; the helper wants the text whatever the timing.
+    state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45, detail="full")
     for _ in range(max_steps):
         status = state.data["status"]
         if status == "completed":
@@ -184,7 +187,7 @@ async def drive(
         else:
             seen.stops.append(state.text)
             raise AssertionError(f"part {part} stopped: {state.text}")
-        state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45)
+        state = await say(mcp, "line", action="wait", run_id=rid, timeout_s=45, detail="full")
     return state, rid, seen
 
 

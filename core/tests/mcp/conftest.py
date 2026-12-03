@@ -77,11 +77,26 @@ def daemon_processes(data_dir: Path) -> list[psutil.Process]:
         cmd = proc.info["cmdline"] or []
         if str(data_dir) in cmd and any("cadai_core" in part for part in cmd):
             found.append(proc)
-    return found
+    # on Windows a venv's python.exe starts the interpreter as a child: count the daemon once
+    if sys.platform != "win32":
+        return found
+    by_pid = {p.pid: p for p in found}
+
+    def relaunch(p: psutil.Process) -> bool:
+        try:
+            parent = by_pid.get(p.ppid())
+        except psutil.Error:  # it just exited
+            return False
+        if parent is None:
+            return False
+        args = parent.info["cmdline"][1:]
+        return bool(args) and (p.info["cmdline"] or [])[-len(args) :] == args
+
+    return [p for p in found if not relaunch(p)]
 
 
 def _kill_all(data_dir: Path) -> None:
-    for sig in (signal.SIGTERM, signal.SIGKILL):
+    for sig in (signal.SIGTERM, getattr(signal, "SIGKILL", signal.SIGTERM)):
         procs = daemon_processes(data_dir)
         for p in procs:
             with contextlib.suppress(psutil.Error):
@@ -93,6 +108,9 @@ def _kill_all(data_dir: Path) -> None:
 def data_dir(tmp_path: Path) -> Iterator[Path]:
     path = tmp_path / "data"
     path.mkdir()
+    if os.environ.get("CADAI_CI_ALLOW_LIMITED") == "1":
+        # the daemon is a child process: it reads the user's saved choice from its data dir
+        (path / "settings.json").write_text('{"sandbox_policy": "allow_limited"}', encoding="utf-8")
     yield path
     _kill_all(path)
     assert daemon_processes(path) == []

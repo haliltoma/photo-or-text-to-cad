@@ -9,6 +9,7 @@ import logging
 import os
 import re
 import shutil
+import sys
 import uuid
 from collections.abc import AsyncIterator, Callable, Collection, Iterator, Mapping, Sequence
 from pathlib import Path
@@ -22,6 +23,12 @@ from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
+from cadai_core.backends.sandbox import (
+    LIMITED_WARNING_TR,
+    get_sandbox_policy,
+    sandbox_status,
+    set_sandbox_policy,
+)
 from cadai_core.contracts import (
     SCHEMA_VERSION,
     Artifact,
@@ -30,6 +37,7 @@ from cadai_core.contracts import (
     Run,
     StationId,
 )
+from cadai_core.daemon._perms import warnings as perms_warnings
 from cadai_core.daemon._version import __version__
 from cadai_core.daemon.activity import DEFAULT_CLIENT_TTL, Activity
 from cadai_core.daemon.allowed_folders import AllowedFolders
@@ -54,6 +62,7 @@ from cadai_core.daemon.input_policy import (
 from cadai_core.daemon.preview import Previewer, PreviewError
 from cadai_core.daemon.ready import Readiness
 from cadai_core.daemon.security import SecurityMiddleware
+from cadai_core.daemon.settings_file import load_settings, save_settings
 from cadai_core.daemon.summary import build_summary, intake_open, valid_actions, waivable_hint
 from cadai_core.daemon.user_decisions import (
     DEFAULT_KEY_MODE,
@@ -152,7 +161,8 @@ _WAIVE_EXAMPLE = '{"station": "visual_verify", "check_ids": ["finish"], "reason"
 
 
 class SettingsBody(_Body):
-    human_decisions: Literal["app_only", "relay"]
+    human_decisions: Literal["app_only", "relay"] | None = None
+    sandbox_policy: Literal["strong_only", "allow_limited"] | None = None
 
 
 class FoldersBody(_Body):
@@ -259,6 +269,8 @@ class Daemon:
         self.decision_key = new_decision_key()
         self.decision_key_mode = DEFAULT_KEY_MODE
         self.allowed_folders = allowed_folders or AllowedFolders(store.root)
+        #: Set by the process that runs the server (``daemon/__main__``): ends it gracefully.
+        self.on_shutdown: Callable[[], None] | None = None
 
     def require_user(
         self, request: Request, key: str, *, triggered: bool = True, detail: str = ""
@@ -402,6 +414,7 @@ def create_app(
     decision_key_mode: str = DEFAULT_KEY_MODE,
     decision_key: str | None = None,
     allowed_input_dirs: Sequence[Path] = (),
+    sandbox_policy: str | None = None,
 ) -> Starlette:
     """Build the daemon app. ``port`` is the port clients use; it fixes the Host allow-list.
 
@@ -431,6 +444,10 @@ def create_app(
     d.decision_key_mode = decision_key_mode
     if decision_key is not None:
         d.decision_key = decision_key
+    # the user's sandbox choice: explicit argument, else what the app saved, else the safe default
+    set_sandbox_policy(
+        sandbox_policy or load_settings(data_dir).get("sandbox_policy") or get_sandbox_policy()
+    )
 
     # ---- read endpoints
 
@@ -592,17 +609,45 @@ def create_app(
 
     # ---- settings
 
+    def _settings_doc() -> dict[str, Any]:
+        st = sandbox_status()
+        return {
+            "human_decisions": d.human_decisions,
+            "sandbox_policy": get_sandbox_policy(),
+            "sandbox": {
+                "platform": sys.platform,
+                "strong": st.strong,
+                "strong_mode": st.strong_mode,
+                "reason": st.reason or None,
+                "hint": st.hint_tr or None,
+                "limited_warning": LIMITED_WARNING_TR,
+            },
+            "warnings": perms_warnings(),
+        }
+
     async def get_settings(request: Request) -> Response:
         # decision_key: whether decisions need the key ("required") or only check it if sent
-        return JSONResponse(
-            {"human_decisions": d.human_decisions, "decision_key": d.decision_key_mode}
-        )
+        doc = await d.io(_settings_doc)
+        return JSONResponse({**doc, "decision_key": d.decision_key_mode})
 
     async def put_settings(request: Request) -> Response:
         d.require_user(request, "settings")
-        body = await _parse(request, SettingsBody, '{"human_decisions": "app_only"}')
-        d.human_decisions = body.human_decisions
-        return JSONResponse({"human_decisions": d.human_decisions})
+        body = await _parse(
+            request,
+            SettingsBody,
+            '{"human_decisions": "app_only", "sandbox_policy": "strong_only"}',
+        )
+        if body.human_decisions is None and body.sandbox_policy is None:
+            raise invalid_request(
+                "invalid settings: give human_decisions and/or sandbox_policy",
+                'Example: {"sandbox_policy": "allow_limited"}',
+            )
+        if body.human_decisions is not None:
+            d.human_decisions = body.human_decisions
+        if body.sandbox_policy is not None:
+            set_sandbox_policy(body.sandbox_policy)
+            await d.io(save_settings, data_dir, {"sandbox_policy": body.sandbox_policy})
+        return JSONResponse(await d.io(_settings_doc))
 
     def _folders_body() -> dict[str, Any]:
         return {
@@ -621,6 +666,17 @@ def create_app(
         except InputRejected as exc:
             raise invalid_request(exc.message, exc.hint) from None
         return JSONResponse(await d.io(_folders_body))
+
+    async def shutdown(request: Request) -> Response:
+        """The polite stop request for platforms without a usable SIGTERM (Windows: SIGTERM is
+        TerminateProcess). Token, Host and Origin checks as everywhere; the user's decision
+        (MCP: 403; with the decision key required, the key). Answers first, stops 0.3 s later."""
+        d.require_user(request, "shutdown")
+        stop = d.on_shutdown
+        if stop is None:
+            raise conflict("this daemon cannot stop itself through the API")
+        asyncio.get_running_loop().call_later(0.3, stop)
+        return JSONResponse({"stopping": True}, status_code=202)
 
     # ---- inputs
 
@@ -912,6 +968,7 @@ def create_app(
         Route("/v1/clients", list_clients),
         Route("/v1/settings", get_settings),
         Route("/v1/settings", put_settings, methods=["PUT"]),
+        Route("/v1/shutdown", shutdown, methods=["POST"]),
         Route("/v1/settings/allowed-folders", get_allowed_folders),
         Route("/v1/settings/allowed-folders", put_allowed_folders, methods=["PUT"]),
         Route("/v1/projects", list_projects),

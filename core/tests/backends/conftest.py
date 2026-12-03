@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import time
 from pathlib import Path
 
@@ -34,18 +35,25 @@ requires_kernel_sandbox = pytest.mark.skipif(
 )
 
 
+posix_only = pytest.mark.skipif(
+    sys.platform == "win32", reason="needs POSIX binaries, signals or process groups"
+)
+
+
 def wait_gone(pid: int, timeout: float = 5.0) -> bool:
     """True once no process of that id (and no member of its process group) is left."""
     end = time.monotonic() + timeout
     while time.monotonic() < end:
         alive = psutil.pid_exists(pid)
-        try:
+        group = False
+        if sys.platform != "win32":  # process groups: POSIX only (a Job Object holds the tree)
             import os
 
-            os.killpg(pid, 0)
-            group = True
-        except (ProcessLookupError, PermissionError):
-            group = False
+            try:
+                os.killpg(pid, 0)
+                group = True
+            except (ProcessLookupError, PermissionError):
+                pass
         if not alive and not group:
             return True
         time.sleep(0.05)

@@ -101,3 +101,20 @@ async def test_other_runs_do_not_share_the_short_answer() -> None:
     other.__dict__.update(b.__dict__)
     text, _ = await line(other, "wait")
     assert "then STOP" in text
+
+
+async def test_a_request_shown_in_the_advance_reply_is_a_pointer_in_the_next_wait() -> None:
+    """The timing the Windows runner hit: the station finishes before ``advance`` reads the
+    summary, so ``advance`` is the first reply to show the instructions in full. The AI has
+    them; the following ``wait`` is the pointer; ``detail=full`` gives the text again."""
+    state = s.waiting_agent()
+    state["revision"] = 3
+    d = FakeDaemon(state)
+    text = state["blocking"]["work"][0]["instructions"]
+    first, _ = await line(d, "advance")
+    assert text in first
+    again, data = await line(d, "wait")
+    assert text not in again and "same request as before" in again
+    assert data["blocking"]["work"][0]["instructions"].startswith("(same request")
+    full, data = await line(d, "wait", detail="full")
+    assert text in full and data["blocking"]["work"][0]["instructions"] == text

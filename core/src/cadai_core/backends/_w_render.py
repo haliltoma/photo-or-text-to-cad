@@ -355,11 +355,11 @@ def run(job: dict) -> dict:
     if ext in (".stl", ".3mf", ".glb", ".obj", ".ply"):
         mesh = trimesh.load(path, force="mesh", process=True)
     else:
-        from _w_analyze import stl_from_shape
+        from _w_analyze import ocp_call, stl_from_shape
         from build123d import import_step
 
         mesh = stl_from_shape(
-            import_step(path),
+            ocp_call(path, import_step),
             os.path.join(os.getcwd(), "render.stl"),
             job.get("tolerance", 0.02),
             job.get("angular_tolerance", 0.15),

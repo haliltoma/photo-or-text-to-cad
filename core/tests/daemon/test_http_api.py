@@ -32,7 +32,12 @@ def err(resp, status: int, code: str) -> dict:
 
 def test_health_shape(rig: Rig) -> None:
     body = rig.client.get("/v1/health").json()
-    assert body == {"status": "ok", "version": body["version"], "schema_version": 3, "ready": True}
+    assert body == {
+        "status": "ok",
+        "version": body["version"],
+        "schema_version": 3,
+        "ready": True,
+    }
 
 
 def test_project_lifecycle(rig: Rig) -> None:

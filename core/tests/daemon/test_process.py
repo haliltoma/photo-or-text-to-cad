@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import signal
-import stat
 import subprocess
 import sys
 import threading
@@ -17,6 +16,8 @@ from typing import IO, Any
 
 import httpx
 import pytest
+
+from cadai_core.daemon._perms import describe_acl, is_owner_only
 
 from .conftest import free_port
 
@@ -53,6 +54,27 @@ class Daemon:
         return self.proc.wait(timeout)
 
 
+def pids_of(proc: subprocess.Popen) -> set[int]:
+    """The process and its descendants: on Windows a venv's python.exe is only a launcher that
+    starts the interpreter that really runs the daemon (and prints its own pid)."""
+    import psutil
+
+    try:
+        return {proc.pid, *(c.pid for c in psutil.Process(proc.pid).children(recursive=True))}
+    except psutil.Error:
+        return {proc.pid}
+
+
+def stop_signal(proc: subprocess.Popen, sig: int = signal.SIGTERM) -> None:
+    """The polite stop request. On Windows ``send_signal(SIGTERM)`` would terminate the process
+    hard, so the console Ctrl+Break event (SIGBREAK in the daemon) is the equivalent; the child
+    is started in a process group of its own so the event reaches only it."""
+    if sys.platform == "win32":
+        proc.send_signal(signal.CTRL_BREAK_EVENT)
+    else:
+        proc.send_signal(sig)
+
+
 def _spawn(
     data_dir: Path | None, flags: tuple[str, ...], env: dict[str, str] | None, stderr_path: Path
 ) -> subprocess.Popen[str]:
@@ -68,6 +90,7 @@ def _spawn(
         stderr=stderr,
         text=True,
         env={**base, "PYTHONUNBUFFERED": "1", **(env or {})},
+        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
     )
 
 
@@ -141,9 +164,9 @@ def test_startup_prints_one_json_line_and_writes_the_gate_file(
     d = spawn("--demo-stations", "--parent-watch")
     assert set(d.info) == {"port", "token", "pid", "version"}
     assert isinstance(d.info["port"], int) and d.info["port"] > 0
-    assert len(d.info["token"]) >= 32 and d.info["pid"] == d.proc.pid
+    assert len(d.info["token"]) >= 32 and d.info["pid"] in pids_of(d.proc)
     assert json.loads(d.gate.read_text()) == d.info
-    assert stat.S_IMODE(d.gate.stat().st_mode) == 0o600
+    assert is_owner_only(d.gate), describe_acl(d.gate)
     assert [p.name for p in d.data_dir.iterdir() if p.name.startswith(".daemon")] == []
     health = httpx.get(f"http://127.0.0.1:{d.info['port']}/v1/health")
     assert health.status_code == 200 and health.json()["ready"] is True
@@ -282,7 +305,7 @@ def test_a_stale_gate_file_is_ignored_and_replaced(
     d = spawn("--demo-stations", data_dir=data)
     assert d.proc.poll() is None
     assert json.loads(d.gate.read_text()) == d.info
-    assert stat.S_IMODE(d.gate.stat().st_mode) == 0o600
+    assert is_owner_only(d.gate), describe_acl(d.gate)
 
 
 def test_a_gate_file_pointing_at_a_foreign_http_server_is_stale(
@@ -325,7 +348,7 @@ def test_signals_shut_down_cleanly_and_remove_the_gate_file(
     d = spawn("--demo-stations")
     c = d.client
     c.get("/v1/projects")
-    d.proc.send_signal(sig)
+    stop_signal(d.proc, sig)
     assert d.wait_exit() == 0
     assert not d.gate.exists()
     assert "Traceback" not in d.stderr()
@@ -340,7 +363,7 @@ def test_an_open_event_stream_does_not_block_shutdown(spawn: Callable[..., Daemo
         assert resp.status_code == 200
         lines = resp.iter_lines()
         next(lines)
-        d.proc.send_signal(signal.SIGTERM)
+        stop_signal(d.proc, signal.SIGTERM)
         assert d.wait_exit(10) == 0
         assert list(lines) is not None  # the stream ended
     assert not d.gate.exists()
@@ -392,7 +415,7 @@ def _interrupt_mid_station(spawn: Callable[..., Daemon], how: str) -> tuple[Path
         d.proc.kill()
         d.proc.wait(10)
     else:
-        d.proc.send_signal(signal.SIGTERM)
+        stop_signal(d.proc, signal.SIGTERM)
         assert d.wait_exit(15) == 0, "shutdown must not wait for the running station"
         assert not d.gate.exists()
     return d.data_dir, rid, d.info["token"]
@@ -560,7 +583,7 @@ def test_dropping_a_stream_in_the_middle_of_a_long_replay_is_quiet(
             next(lines)
             next(lines)  # leave while the server still has frames to replay
     time.sleep(0.5)
-    d.proc.send_signal(signal.SIGTERM)
+    stop_signal(d.proc, signal.SIGTERM)
     assert d.wait_exit() == 0
     assert d.stderr() == ""
 

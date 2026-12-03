@@ -23,6 +23,31 @@ from collections.abc import Collection
 from pathlib import Path
 
 _CHUNK = 1 << 20
+# Windows has no O_NOFOLLOW / O_NONBLOCK / O_CLOEXEC: links are rejected by an explicit lstat
+# (symlinks, junctions and any other reparse point), FIFOs do not exist, handles are made
+# non-inheritable with O_NOINHERIT, and O_BINARY stops the CRT from translating line ends.
+_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
+_CLOEXEC = getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOINHERIT", 0)
+_BINARY = getattr(os, "O_BINARY", 0)
+_REPARSE = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT
+
+
+def _entry_stat(entry: os.DirEntry) -> os.stat_result:
+    """``DirEntry.stat`` leaves ``st_nlink`` at 0 on Windows; ask the file system itself."""
+    return os.lstat(entry.path) if os.name == "nt" else entry.stat(follow_symlinks=False)
+
+
+def _reject_link(path: str | Path) -> None:
+    """Raise :class:`UnsafeFile` if ``path`` itself is a link (what O_NOFOLLOW does on POSIX)."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        raise
+    except OSError as exc:
+        raise UnsafeFile(f"cannot stat {os.path.basename(path)!r}: {exc.strerror}") from exc
+    if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & _REPARSE:
+        raise UnsafeFile(f"{os.path.basename(path)!r} is a link")
 
 
 class UnsafeFile(OSError):
@@ -30,7 +55,8 @@ class UnsafeFile(OSError):
 
 
 def _open_regular(path: str | Path, max_bytes: int, *, single_link: bool) -> int:
-    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+    flags = os.O_RDONLY | _NOFOLLOW | _NONBLOCK | _CLOEXEC | _BINARY
+    _reject_link(path)
     try:
         fd = os.open(path, flags)
     except FileNotFoundError:
@@ -70,7 +96,7 @@ def write_new_file(path: str | Path, data: bytes, mode: int = 0o600) -> None:
         pass
     else:
         raise UnsafeFile(f"{os.path.basename(path)!r} already exists")
-    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | _NOFOLLOW | _CLOEXEC | _BINARY
     fd = os.open(path, flags, mode)
     with os.fdopen(fd, "wb") as f:
         f.write(data)
@@ -90,7 +116,7 @@ def copy_regular_file(
             raise UnsafeFile(f"{os.path.basename(dst)!r} already exists")
         out_fd = os.open(
             dst,
-            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | _NOFOLLOW | _CLOEXEC | _BINARY,
             0o600,
         )
         copied = 0
@@ -131,10 +157,10 @@ def audit_dir(directory: Path, allowed: Collection[str], max_file_bytes: int) ->
     found: dict[str, int] = {}
     with os.scandir(directory) as it:
         for e in it:
-            st = e.stat(follow_symlinks=False)
+            st = _entry_stat(e)
             if e.name not in allowed:
                 raise UnsafeFile(f"unexpected entry {e.name!r} in the output directory")
-            if not stat.S_ISREG(st.st_mode):
+            if getattr(st, "st_file_attributes", 0) & _REPARSE or not stat.S_ISREG(st.st_mode):
                 kind = "a link" if stat.S_ISLNK(st.st_mode) else "not a regular file"
                 raise UnsafeFile(f"output {e.name!r} is {kind}")
             if st.st_nlink != 1:
@@ -181,7 +207,7 @@ def prepare_out_dir(directory: Path, known: Collection[str]) -> None:
     with os.scandir(directory) as it:
         entries = list(it)
     for e in entries:
-        est = e.stat(follow_symlinks=False)
+        est = _entry_stat(e)
         if e.name not in known or not stat.S_ISREG(est.st_mode) or est.st_nlink != 1:
             raise UnsafeFile(
                 f"output directory is not empty: {e.name!r} is not a leftover of a previous "

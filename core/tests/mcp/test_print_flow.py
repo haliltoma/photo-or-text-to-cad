@@ -312,6 +312,8 @@ async def test_the_trial_that_printed_petg_on_a_45_degree_bed_now_gets_the_right
             p for k, p in artifacts_of(mcp, flow.rid, "deliver").items() if k == "delivery_md"
         )
         text = md.read_text("utf-8")
+        # limited mode (Windows CI) legitimately adds its own warning lines to every report
+        text = "\n".join(ln for ln in text.splitlines() if "ınırlı kip" not in ln)
         assert "Tabla sıcaklığı: 90 °C (ilk katman 85 °C)" in text and "Uyarı" not in text
 
 
@@ -351,7 +353,6 @@ async def test_in_app_only_mode_the_ai_cannot_answer_the_users_decisions(
         # information questions would have been fine for the AI; settings are the app's too
         info = await mcp.call("project", action="list")
         assert not info.is_error
-        assert daemon_get(mcp, "/v1/settings") == {
-            "human_decisions": "app_only",
-            "decision_key": "optional",
-        }
+        got = daemon_get(mcp, "/v1/settings")
+        assert got["human_decisions"] == "app_only" and got["decision_key"] == "optional"
+        assert got["sandbox_policy"] in ("strong_only", "allow_limited")

@@ -7,7 +7,7 @@
 *Describe a part or drop a photo; get a measured, verified, printable 3D model.*
 
 ![durum](https://img.shields.io/badge/durum-alfa-orange)
-![platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)-informational)
+![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows%20(s%C4%B1n%C4%B1rl%C4%B1%20kip)-informational)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![electron](https://img.shields.io/badge/electron-45-9cf)
 
@@ -26,7 +26,7 @@ Farkı şurada: yapay zekânın ürettiği modele güvenmez. Model, on bir istas
 </div>
 
 > [!WARNING]
-> **Geliştirme aşamasında (alfa).** Yalnızca macOS (Apple Silicon) üzerinde geliştirildi ve denendi. Windows ve Linux henüz doğrulanmadı. Hiçbir parça henüz gerçek bir yazıcıda basılarak sınanmadı.
+> **Geliştirme aşamasında (alfa).** macOS (Apple Silicon) üzerinde geliştirildi. Çekirdek GitHub Actions'ta Linux (Ubuntu 22.04, x64) ve Windows (x64) üzerinde de sınandı (aşağıda ayrıntı); Windows'ta güçlü sandbox yoktur. Hiçbir parça henüz gerçek bir yazıcıda basılarak sınanmadı.
 
 ## Nasıl görünüyor
 
@@ -132,7 +132,12 @@ Gerçek OrcaSlicer gerektiren testler, dilimleyici önbelleği yoksa nedenini ya
 
 ## Bilinen sınırlar
 
-- **Windows ve Linux doğrulanmadı.** Model kodunu çalıştıran sandbox yalnızca macOS'ta güçlü kipte çalışır; diğer platformlarda çekirdek, güvenli olmadığı için model kodunu çalıştırmayı reddeder.
+- **Platform durumu.** Çekirdeğin testleri üç sistemde GitHub Actions'ta koşar (`.github/workflows/ci.yml`: hızlı, geometri, dilimleyici katmanları).
+  - **macOS (arm64):** güçlü sandbox (Seatbelt). Ana geliştirme ortamı.
+  - **Linux (x64; Ubuntu 22.04 ve 24.04 koşuldu):** güçlü sandbox bubblewrap ile (ağ yok, yalnızca çıktı dizinine yazma, ev dizini ve proje görünmez, seccomp). `bwrap` kurulu değilse ya da kullanıcı ad alanları kapalıysa (Ubuntu 24.04 varsayılanı: `kernel.apparmor_restrict_unprivileged_userns=1`) güçlü kip yoktur; çekirdek nedenini ve ipucunu bildirir ve model kodunu çalıştırmayı reddeder. OrcaSlicer 2.5.3 AppImage'i **glibc 2.38+ (Ubuntu 24.04 ve sonrası)** ister ve ekransız çalışır; ayrıca `libopengl0`, `libwebkit2gtk-4.1-0`, `libgtk-3-0` gerekir.
+  - **Windows (x64):** OrcaSlicer 2.5.3 taşınabilir zip'i kurulur ve CLI kipinde dilimler (üç üretici profiliyle duman testi geçti; 260 karakterlik yol sınırı için çalışma klasörü kısa tutulur). **Güçlü sandbox yoktur.** Model kodu yalnızca kullanıcı uygulamada "Sınırlı kip"i bilinçli olarak açarsa çalışır; bu kipte kod bu bilgisayarda kısıtsız dosya ve ağ erişimiyle çalışır (Job Object yalnızca süre, bellek, süreç sayısını sınırlar) ve her üretim raporu bunu uyarı olarak taşır. AppContainer tabanlı güçlü kip sonraki iş (`core/README.md`).
+  - Doğrulanmadı: Linux arm64, Windows arm64, musl tabanlı Linux (OCP tekerleği yok), macOS x64.
+  - Bilinen Windows sınırı: AI istemcisi MCP sunucusunun süreç ağacını sonlandırırsa daemon da kapanır; sonraki MCP çağrısı onu yeniden başlatır (veri kaybı yok).
 - **Fotoğraf yalnızca referanstır.** Yapay zekâ fotoğrafa bakar, ama ölçüler senden gelir. Fotoğraftan doğrudan 3D model üretimi henüz yok.
 - **Gerçek baskıyla doğrulanmadı.** Köprü, sarkma ve çarpılma eşikleri kalibrasyon baskılarıyla sınanmadı.
 - **Bazı şekiller ölçülemiyor.** Genel kenar yuvarlatma yarıçapları, geçme toleransı ve dişler doğrudan ölçülmez; raporda "kontrol edilmedi" olarak görünür.
@@ -147,7 +152,7 @@ cadai-maker is a desktop app (Electron + a Python core) in which an AI drives an
 
 Design rules: every check is *passed / failed / not checked* (an unmeasured check never counts as passed); nothing is printer-specific (printer, material and process come only from slicer profiles); approvals belong to the human, in the app; AI-written model code runs sandboxed; the AI can change only a small closed set of slicer settings.
 
-Status: alpha. Developed and tested on macOS (Apple Silicon) only; Windows and Linux are unverified; nothing has been validated on a physical printer yet. The UI and the reports are in Turkish.
+Status: alpha. Developed on macOS (Apple Silicon); the core is also tested in CI on Linux (Ubuntu, x64: strong bubblewrap sandbox) and Windows (x64: no strong sandbox, an explicit user-enabled "limited mode" only); nothing has been validated on a physical printer yet. The UI and the reports are in Turkish.
 </details>
 
 ## Üçüncü taraf yazılımlar

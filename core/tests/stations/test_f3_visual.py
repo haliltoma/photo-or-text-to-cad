@@ -378,6 +378,10 @@ class _NoSheet(GeometryBackend):
     def sandbox(self):
         return self.real.sandbox
 
+    @property
+    def limited_acknowledged(self):
+        return getattr(self.real, "limited_acknowledged", False)
+
     def build(self, source, out_dir, params=None, timeout_s=120.0):
         return self.real.build(source, out_dir, params, timeout_s)
 

@@ -26,6 +26,7 @@ from cadai_core.backends.sandbox import (
     SandboxResult,
     WeakSandbox,
 )
+from tests.conftest import no_fifo
 
 from .conftest import requires_kernel_sandbox
 from .test_sandbox import run_py
@@ -126,6 +127,7 @@ def test_non_empty_out_dir_is_rejected_but_own_leftovers_are_replaced(backend, t
 
 
 @requires_kernel_sandbox
+@no_fifo
 def test_source_directory_is_read_only_for_the_script(backend, tmp_path):
     out = tmp_path / "out"
     src = """
@@ -194,6 +196,7 @@ def test_hard_linked_output_is_rejected(tmp_path):
 
 
 @requires_kernel_sandbox
+@no_fifo
 def test_fifo_left_by_the_script_does_not_block_later_builds(backend, tmp_path):
     """esc3: a FIFO named model.py made the next build block forever."""
     out = tmp_path / "out"
@@ -210,6 +213,7 @@ result = Box(1, 1, 1)
     assert stat.S_ISREG(os.lstat(out / "model.py").st_mode)
 
 
+@no_fifo
 def test_preexisting_fifo_in_out_dir_does_not_block(backend, tmp_path):
     out = tmp_path / "out"
     out.mkdir()
@@ -218,6 +222,7 @@ def test_preexisting_fifo_in_out_dir_does_not_block(backend, tmp_path):
     assert not r.ok and "output directory" in r.error
 
 
+@no_fifo
 def test_fifo_as_model_input_is_rejected_without_blocking(backend, tmp_path):
     fifo = tmp_path / "m.step"
     os.mkfifo(fifo)
@@ -242,6 +247,7 @@ def test_link_as_model_input_is_rejected(backend, tmp_path):
         backend.measure(tmp_path / "x.exe")
 
 
+@no_fifo
 def test_safe_read_never_blocks_on_a_fifo(tmp_path):
     fifo = tmp_path / "f"
     os.mkfifo(fifo)
@@ -288,7 +294,7 @@ def test_deliver_rejects_links_wrong_magic_and_size(tmp_path):
 
 
 def test_weak_sandbox_is_refused_by_default(tmp_path):
-    backend = Build123dBackend(sandbox=WeakSandbox("test"))
+    backend = Build123dBackend(sandbox=WeakSandbox("test"), sandbox_policy="strong_only")
     out = tmp_path / "out"
     r = backend.build(BOX, out)
     assert not r.ok and "allow_weak_sandbox" in r.error and "NOT run" in r.error
@@ -307,10 +313,10 @@ def test_weak_mode_needs_an_explicit_name():
 
 
 def test_missing_kernel_sandbox_makes_default_backend_refuse_to_run(monkeypatch, tmp_path):
-    monkeypatch.setattr(sbmod, "_seatbelt_usable", lambda: False)
+    monkeypatch.setattr(sbmod, "sandbox_status", lambda: sbmod.SandboxStatus(None, "forced", ""))
     monkeypatch.setattr(sbmod, "_cached", {})
     marker = tmp_path / "ran"
-    backend = Build123dBackend()  # must not raise at construction
+    backend = Build123dBackend(sandbox_policy="strong_only")  # must not raise at construction
     r = backend.build(f"open({str(marker)!r}, 'w').write('x')\n" + BOX, tmp_path / "out")
     assert not r.ok and "no kernel sandbox" in r.error
     assert not marker.exists()
@@ -469,6 +475,7 @@ def test_sensitive_system_files_cannot_be_read(sandbox, tmp_path):
     assert "READ" not in r.stdout, r.stdout
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory layout")
 def test_read_surface_control_lists_directories_without_sandbox(weak, tmp_path):
     r = run_py(weak, LIST_CODE, tmp_path / "w", args=["/etc", "/private/var/db"])
     assert r.stdout.split()[0] == "LISTED"
@@ -521,9 +528,10 @@ def test_runtime_still_reads_what_it_needs(sandbox, tmp_path):
         print(open({str(extra / "in.txt")!r}).read(), time.localtime().tm_year > 2000)
     """
     scratch.mkdir()
-    r = sandbox.run(
-        [sys.executable, "-I", "-c", textwrap.dedent(code)], cwd=scratch, read_dirs=[extra]
-    )
+    (scratch / "s.py").write_text(textwrap.dedent(code), encoding="utf-8")
+    # a script file, not ``-c``: the Linux sandbox only runs what it can put its seccomp filter
+    # in front of, and refuses (killed_for == "seccomp") a command it cannot
+    r = sandbox.run([sys.executable, "-I", "s.py"], cwd=scratch, read_dirs=[extra])
     assert r.ok and r.stdout.split()[0] == "hello", r.stderr[-400:]
 
 
@@ -693,6 +701,7 @@ def test_malformed_worker_result_fails_cleanly_in_queries(tmp_path, name):
         backend.render(model, tmp_path / "o.png", RenderRequest())
 
 
+@no_fifo
 def test_result_file_that_is_a_link_or_fifo_is_rejected(tmp_path):
     victim = tmp_path / "v.json"
     victim.write_text('{"ok": true}')
