@@ -628,6 +628,8 @@ def _framework_app_binaries() -> list[str]:
 
 def _python_read_roots() -> list[Path]:
     roots = {Path(sys.prefix), Path(sys.base_prefix), Path(sys.exec_prefix)}
+    # a frozen binary: sys.executable is the app itself, its folder holds the runtime
+    roots.add(Path(sys.executable).resolve().parent)
     # Needed so the worker modules (and only they) can be imported.
     roots.add(Path(__file__).resolve().parent)
     return sorted(Path(os.path.realpath(r)) for r in roots)

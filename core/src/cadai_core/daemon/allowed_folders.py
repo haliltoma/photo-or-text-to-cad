@@ -17,6 +17,7 @@ import threading
 from collections.abc import Sequence
 from pathlib import Path
 
+from cadai_core.daemon._perms import make_owner_only
 from cadai_core.daemon.input_policy import MAX_ALLOWED_FOLDERS, InputRejected, check_allowed_folder
 
 FILE_NAME = "allowed_folders.json"
@@ -58,6 +59,8 @@ class AllowedFolders:
             try:
                 if hasattr(os, "fchmod"):
                     os.fchmod(fd, 0o600)
+                else:
+                    make_owner_only(tmp)
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.write(body)
                 os.replace(tmp, self._path)
