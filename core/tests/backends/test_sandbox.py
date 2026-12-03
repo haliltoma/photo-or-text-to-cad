@@ -816,6 +816,7 @@ def test_a_failed_probe_is_retried_after_a_minute_a_good_one_is_kept(monkeypatch
     assert sbmod._bwrap_probe()[0] == "/usr/bin/bwrap" and len(calls) == 2  # kept for good
 
 
+@posix_only
 def test_a_run_without_the_seccomp_proof_is_refused(tmp_path):
     """The worker must prove its filter was active; a wrapper that never installs one (here:
     no shim at all) gives no marker, and the result is not accepted."""
@@ -829,6 +830,7 @@ def test_a_run_without_the_seccomp_proof_is_refused(tmp_path):
     assert r.killed_for == "seccomp" and not r.ok and "not confirmed" in r.stderr
 
 
+@posix_only
 def test_a_forged_or_stale_marker_does_not_count(tmp_path):
     class Forger(sbmod.BwrapSandbox):
         def _wrap(self, argv, writes, reads, cwd, limits):
